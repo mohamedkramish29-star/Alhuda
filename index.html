@@ -420,7 +420,7 @@
   </div>
 
   <script>
-    const KEY = 'qest_book_v43';
+    const KEY = 'qest_book_v44';
     const BRAND_TITLE = 'الهــدي للتجاره و التقسيط';
     const STAMP_LABEL = 'الهـدي';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
@@ -536,7 +536,7 @@
     function go(tab, cuId = '') { state.tab = tab; if (cuId) state.preselectedCustomerId = cuId; save(); openDrawer(false); render(); }
     function toggleLang() { document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl'; }
     function resetDemo() {
-      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30','qest_book_v31','qest_book_v32','qest_book_v33','qest_book_v34','qest_book_v35','qest_book_v36','qest_book_v37','qest_book_v38','qest_book_v39','qest_book_v40','qest_book_v41','qest_book_v42','qest_book_v43'].forEach(k => localStorage.removeItem(k));
+      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30','qest_book_v31','qest_book_v32','qest_book_v33','qest_book_v34','qest_book_v35','qest_book_v36','qest_book_v37','qest_book_v38','qest_book_v39','qest_book_v40','qest_book_v41','qest_book_v42','qest_book_v43','qest_book_v44'].forEach(k => localStorage.removeItem(k));
       state = structuredClone(defaultState);
       state.tab = 'dashboard';
       vaultTransferFeedback = null;
@@ -579,7 +579,7 @@
     function openCustomerStatementModal(cuId) {
       const cu = state.customers.find(x => x.id === cuId); if (!cu) return;
       const cList = state.contracts.filter(c => c.customerId === cu.id || c.customer === cu.name);
-      const pList = state.payments.filter(p => p.customer === cu.name || cList.some(c => c.id === p.contractId));
+      const pList = state.payments.filter(p => (p.customer === cu.name || cList.some(c => c.id === p.contractId)) && p.kind !== 'cost');
       const total = cList.reduce((s, c) => s + c.total, 0);
       const paid = cList.reduce((s, c) => s + c.paid, 0);
       const rem = Math.max(total - paid, 0);
@@ -1178,7 +1178,9 @@
 
     function calcContractPreview() {
       const cash = Number(document.getElementById('ncCash')?.value || 0);
-      const cost = Number(document.getElementById('ncCost')?.value || 0);
+      const rawCost = Number(document.getElementById('ncCost')?.value || 0);
+      const outflowAmt = rawCost > 0 ? rawCost : cash;
+      const outflowLabel = rawCost > 0 ? 'خصم التكلفة من الخزنة' : 'خصم سعر الكاش من الخزنة';
       const down = Math.max(0, Number(document.getElementById('ncDown')?.value || 0));
       const rate = Number(document.getElementById('ncRate')?.value || 0);
       const months = Math.max(1, Number(document.getElementById('ncMonths')?.value || 12));
@@ -1190,8 +1192,8 @@
       const warnEl = document.getElementById('ncWarn');
 
       if (warnEl) {
-        if (cost > 0 && costVault && Number(costVault.balance || 0) < cost) {
-          warnEl.textContent = `تنبيه: تكلفة المنتج (${fmtNum(cost)} ج.م) أكبر من رصيد ${costVault.name} الحالي (${fmtNum(costVault.balance)} ج.م).`;
+        if (outflowAmt > 0 && costVault && Number(costVault.balance || 0) < outflowAmt) {
+          warnEl.textContent = `تنبيه: المبلغ المخصوم (${fmtNum(outflowAmt)} ج.م) أكبر من رصيد ${costVault.name} الحالي (${fmtNum(costVault.balance)} ج.م).`;
           warnEl.style.display = 'block';
         } else {
           warnEl.style.display = 'none';
@@ -1208,7 +1210,7 @@
       const markup = Math.round(base * (rate / 100));
       const total = basis === 'cash' ? Math.max(cash + markup - effDown, 0) : Math.round(base + markup);
       const monthly = Math.round(total / months);
-      const effCost = cost > 0 ? cost : cash;
+      const effCost = rawCost > 0 ? rawCost : cash;
       const estProfit = Math.round((effDown + total) - effCost);
       const sched = makeSchedule(startDate, months, total);
       const firstDate = sched[0]?.date || startDate;
@@ -1222,7 +1224,7 @@
         <div class="nc-preview-grid">
           <div class="nc-stat"><div class="k">المقدم</div><div class="v">${fmt(effDown)}</div></div>
           <div class="nc-stat"><div class="k">القسط الشهري</div><div class="v green">${fmt(monthly)}</div></div>
-          <div class="nc-stat"><div class="k">خصم التكلفة من الخزنة</div><div class="v" style="color:var(--danger)">${cost > 0 ? '- ' + fmtNum(cost) + ' ج.م' : '0 ج.م'}</div></div>
+          <div class="nc-stat"><div class="k">${outflowLabel}</div><div class="v" style="color:var(--danger)">${outflowAmt > 0 ? '- ' + fmtNum(outflowAmt) + ' ج.م' : '0 ج.م'}</div></div>
           <div class="nc-stat"><div class="k">إجمالي الأقساط</div><div class="v">${fmt(total)}</div></div>
           <div class="nc-stat" style="grid-column:span 2"><div class="k">الربح التقديري للعقد</div><div class="v green">${fmt(estProfit)}</div></div>
         </div>
@@ -1885,7 +1887,7 @@
         v.innerHTML = `
           <div class="card">
             <h2 class="nc-title">فتح عقد تقسيط جديد</h2>
-            <div class="nc-sub">سجّل بيانات العميل والمنتج، وهيتولد جدول الأقساط تلقائيًا وتنزل تكلفة المنتج من الخزنة.</div>
+            <div class="nc-sub">سجّل بيانات العميل والمنتج، وهيتولد جدول الأقساط تلقائيًا ويُخصم سعر الكاش أو التكلفة من الخزنة.</div>
             <label>اختيار عميل سابق (اختياري)</label>
             <select id="ncExistingCust" onchange="applyExistingCustomer(this.value)"><option value="">عميل جديد — اكتب بياناته تحت</option>${state.customers.map(cu => `<option value="${cu.id}" ${cu.id===state.preselectedCustomerId?'selected':''}>${cu.name} — ${cu.phone}</option>`).join('')}</select>
             <label>اسم العميل *</label><input id="ncName" value="${selCu ? selCu.name : ''}" placeholder="الاسم الثلاثي" />
@@ -1894,16 +1896,16 @@
             <label>المنتج *</label><input id="ncProd" placeholder="مثال: غسالة توشيبا 9 كيلو" oninput="calcContractPreview()" />
             <label>الزيادة بتتحسب على</label>
             <div class="nc-basis-group"><button type="button" class="nc-basis-btn ${basis==='remaining'?'active':''}" onclick="setNewContractBasis('remaining')">الباقي بعد المقدم</button><button type="button" class="nc-basis-btn ${basis==='cash'?'active':''}" onclick="setNewContractBasis('cash')">سعر الكاش كله</button></div>
-            <div class="grid-3"><div><label>الكاش *</label><input id="ncCash" class="calc-input num-left" type="number" min="0" oninput="calcContractPreview()" /></div><div><label>التكلفة (تُخصم من الخزنة)</label><input id="ncCost" class="calc-input num-left" type="number" min="0" oninput="calcContractPreview()" /></div><div><label>المقدم</label><input id="ncDown" class="calc-input num-left" type="number" min="0" value="0" oninput="calcContractPreview()" /></div></div>
+            <div class="grid-3"><div><label>الكاش * (يُخصم لو التكلفة فاضية)</label><input id="ncCash" class="calc-input num-left" type="number" min="0" oninput="calcContractPreview()" /></div><div><label>التكلفة (تُخصم أولاً)</label><input id="ncCost" class="calc-input num-left" type="number" min="0" oninput="calcContractPreview()" /></div><div><label>المقدم</label><input id="ncDown" class="calc-input num-left" type="number" min="0" value="0" oninput="calcContractPreview()" /></div></div>
             <div class="grid-2"><div><label>الزيادة %</label><input id="ncRate" class="calc-input num-left" type="number" step="0.1" value="25" oninput="calcContractPreview()" /></div><div><label>عدد الشهور</label><input id="ncMonths" class="calc-input num-left" type="number" min="1" value="12" oninput="calcContractPreview()" /></div></div>
             <div class="grid-2"><div><label>تاريخ أول قسط</label><input id="ncStartDate" class="calc-input num-left" type="date" value="2027-01-23" onchange="calcContractPreview()" /></div><div><label>خزنة استلام المقدم</label><select id="ncVault">${visibleVaults.map(x=>`<option value="${x.id}">${x.name} (${fmtNum(x.balance)} ج.م)</option>`).join('')}</select></div></div>
-            <label>خزنة خصم تكلفة المنتج</label>
+            <label>خزنة خصم الكاش / التكلفة</label>
             <select id="ncCostVault" onchange="calcContractPreview()">${visibleVaults.map(x=>`<option value="${x.id}">${x.name} (${fmtNum(x.balance)} ج.م)</option>`).join('')}</select>
             <label>ملاحظات العقد (اختياري)</label><input id="ncNotes" placeholder="إيصالات أمانة، ضمان، أو ملاحظات" />
             <div class="nc-preview" id="ncPreviewBox"></div>
             <div class="nc-warn" id="ncWarn" style="display:none"></div>
             <div class="nc-error" id="ncError" style="display:none"></div>
-            <button class="btn btn-primary" style="width:100%;margin-top:12px;padding:11px" onclick="saveContract()">حفظ العقد وخصم التكلفة</button>
+            <button class="btn btn-primary" style="width:100%;margin-top:12px;padding:11px" onclick="saveContract()">حفظ العقد وخصم المبلغ</button>
           </div>
         `;
         calcContractPreview();
@@ -1995,7 +1997,9 @@
       const prod = document.getElementById('ncProd').value.trim();
       const cash = Number(document.getElementById('ncCash').value || 0);
       const rawCost = Number(document.getElementById('ncCost').value || 0);
-      const cost = rawCost > 0 ? rawCost : cash;
+      const outflowAmt = rawCost > 0 ? rawCost : cash;
+      const outflowKind = rawCost > 0 ? 'تكلفة شراء' : 'سعر كاش';
+      const cost = outflowAmt;
       const down = Math.max(0, Number(document.getElementById('ncDown').value || 0));
       const rate = Number(document.getElementById('ncRate').value || 0);
       const months = Math.max(1, Number(document.getElementById('ncMonths').value || 12));
@@ -2025,11 +2029,11 @@
         state.payments.unshift({ id: 'p' + Date.now(), contractId: newId, vaultId: downVault.id, customer: name, amount: effDown, date: today(), vault: downVault.name + ' (مقدم)' });
       }
 
-      if (rawCost > 0) {
-        costVault.balance = Number(costVault.balance || 0) - rawCost;
-        state.payments.unshift({ id: 'pc' + Date.now(), contractId: newId, kind: 'cost', vaultId: costVault.id, customer: name, amount: rawCost, date: today(), vault: costVault.name + ' (تكلفة شراء)' });
-        state.ledger.unshift({ id: 'lc' + Date.now(), type: 'withdraw', amount: rawCost, date: today(), note: `تكلفة شراء عقد: ${prod} — ${name}`, vaultId: costVault.id, cancelled: false });
-        state.capital.withdrawn = Number(state.capital.withdrawn || 0) + rawCost;
+      if (outflowAmt > 0) {
+        costVault.balance = Number(costVault.balance || 0) - outflowAmt;
+        state.payments.unshift({ id: 'pc' + Date.now(), contractId: newId, kind: 'cost', vaultId: costVault.id, customer: name, amount: outflowAmt, date: today(), vault: `${costVault.name} (${outflowKind})` });
+        state.ledger.unshift({ id: 'lc' + Date.now(), type: 'withdraw', amount: outflowAmt, date: today(), note: `${outflowKind} عقد: ${prod} — ${name}`, vaultId: costVault.id, cancelled: false });
+        state.capital.withdrawn = Number(state.capital.withdrawn || 0) + outflowAmt;
       }
 
       state.contracts.unshift({ id: newId, customerId: cu.id, customer: name, phone, guarantorPhone, nid, product: prod, startDate: today(), cash, cost, down: effDown, total, paid: 0, months, basis, notes, costVaultId: costVault.id, status: 'active', schedule: makeSchedule(startDate, months, total) });
