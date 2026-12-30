@@ -438,7 +438,7 @@
   </div>
 
   <script>
-    const KEY = 'qest_book_v49_zero_fields';
+    const KEY = 'qest_book_v50_edit_installment_date';
     const BRAND_TITLE = 'الهــدي للتجاره و التقسيط';
     const STAMP_LABEL = 'الهـدي';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
@@ -1070,10 +1070,20 @@
       window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(text)}`, '_blank');
     }
 
+    function syncEditInstallmentDateInput(contractId) {
+      const c = state.contracts.find(x => x.id === contractId); if (!c) return;
+      const instNum = Number(document.getElementById('edInstSelect')?.value || 0);
+      const inp = document.getElementById('edInstDate');
+      const s = (c.schedule || []).find(x => Number(x.num) === instNum);
+      if (inp && s) inp.value = s.date || today();
+    }
+
     function openEditCustomerModal(contractId) {
       const c = state.contracts.find(x => x.id === contractId); if (!c) return;
+      const sched = c.schedule || [];
+      const defaultInst = sched.find(s => s.status !== 'paid') || sched[0] || null;
       document.getElementById('modalBody').innerHTML = `
-        <div class="row" style="padding-top:0"><strong>تعديل بيانات العميل</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>
+        <div class="row" style="padding-top:0"><strong>تعديل بيانات العميل وميعاد القسط</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>
         <label>اسم العميل</label><input id="edCustName" value="${c.customer || ''}" />
         <label>رقم الموبايل</label><input id="edCustPhone" class="calc-input num-left" value="${c.phone || ''}" />
         <label>موبايل الضامن</label><input id="edGuarantor" class="calc-input num-left" value="${c.guarantorPhone || ''}" />
@@ -1083,6 +1093,21 @@
           <option value="lawyer" ${c.status==='lawyer'?'selected':''}>عند المحامي</option>
           <option value="completed" ${c.status==='completed'?'selected':''}>خالص</option>
         </select>
+        ${sched.length ? `
+          <div style="margin-top:12px;padding-top:10px;border-top:1px dashed #dcd6ca">
+            <strong style="display:block;text-align:right;margin-bottom:4px">تعديل ميعاد القسط</strong>
+            <label>اختر القسط</label>
+            <select id="edInstSelect" onchange="syncEditInstallmentDateInput('${c.id}')">
+              ${sched.map(s => `<option value="${s.num}" ${defaultInst && s.num===defaultInst.num?'selected':''}>قسط #${s.num} — ${fmtNum(s.amount)} ج.م (${s.date})</option>`).join('')}
+            </select>
+            <label>الميعاد الجديد</label>
+            <input id="edInstDate" class="calc-input num-left" type="date" value="${defaultInst ? defaultInst.date : today()}" />
+            <label style="display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer">
+              <input id="edInstShiftFollowing" type="checkbox" style="width:auto" />
+              <span>ترحيل الأقساط التالية بنفس فرق الأيام</span>
+            </label>
+          </div>
+        ` : ''}
         <button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="saveEditedCustomer('${c.id}')">حفظ التعديلات</button>
       `;
       document.getElementById('modal').style.display = 'grid';
@@ -1101,6 +1126,30 @@
       if (phone) c.phone = phone;
       c.guarantorPhone = guarantorPhone;
       c.status = status;
+
+      const instNum = Number(document.getElementById('edInstSelect')?.value || 0);
+      const newInstDate = document.getElementById('edInstDate')?.value || '';
+      const shiftFollowing = Boolean(document.getElementById('edInstShiftFollowing')?.checked);
+      if (instNum && newInstDate && Array.isArray(c.schedule)) {
+        const target = c.schedule.find(s => Number(s.num) === instNum);
+        if (target && target.date !== newInstDate) {
+          const oldMs = new Date(target.date).getTime();
+          const newMs = new Date(newInstDate).getTime();
+          const diffDays = Math.round((newMs - oldMs) / 86400000);
+          target.date = newInstDate;
+          if (shiftFollowing && diffDays) {
+            c.schedule.forEach(s => {
+              if (Number(s.num) > instNum && s.status !== 'paid') {
+                const d = new Date(s.date);
+                d.setDate(d.getDate() + diffDays);
+                s.date = d.toISOString().slice(0, 10);
+              }
+            });
+          }
+          contractFeedback[c.id] = { ok: true, text: `تم تحديث بيانات العميل وميعاد القسط #${instNum} إلى ${newInstDate}.` };
+        }
+      }
+
       syncProfitsWithContracts();
       save(); closeModal(); render();
     }
@@ -1894,7 +1943,7 @@
               <span>·</span>
               <span>من ${startLabel}</span>
             </div>
-            <button class="cd-edit-link" onclick="openEditCustomerModal('${c.id}')">عدّل اسم العميل أو رقمه أو الضامن</button>
+            <button class="cd-edit-link" onclick="openEditCustomerModal('${c.id}')">عدّل اسم العميل أو رقمه أو الضامن أو ميعاد القسط</button>
             <div class="cd-actions">
               <button class="cd-btn-wa" onclick="sendWhatsAppReminder('${c.id}')"><span>💬</span><span>تذكير واتساب</span></button>
               <button class="cd-btn-soft" onclick="openReceiptModal('${c.id}')"><span>🖼️</span><span>صورة العقد</span></button>
