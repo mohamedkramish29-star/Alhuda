@@ -498,6 +498,7 @@
         { id: 'e2', type: 'أخرى', amount: 1000, date: '2026-12-02', vaultId: 'v1', note: 'محمد مصطفى', cancelled: true },
         { id: 'e3', type: 'أخرى', amount: 1000, date: '2026-12-02', vaultId: 'v1', note: 'محمد مصطفى', cancelled: true }
       ],
+      profits: [],
       payments: [],
       customers: [
         { id: 'cu2', name: 'حنان حاتم', phone: '01010500439', nid: '29604051203125', rating: 'new', idFront: '', idBack: '', guarantors: [] },
@@ -512,8 +513,44 @@
       preselectedCustomerId: ''
     };
 
+    function syncProfitsWithContracts() {
+      if (!Array.isArray(state.profits)) state.profits = [];
+      const byContract = new Map(state.profits.map(p => [p.contractId, p]));
+      state.contracts.forEach(c => {
+        const cost = Number(c.cost || c.cash || 0);
+        const down = Number(c.down || 0);
+        const total = Number(c.total || 0);
+        const paid = Number(c.paid || 0);
+        const totalProfit = Math.round((down + total) - cost);
+        const denom = down + total;
+        const downShare = denom > 0 ? totalProfit * (down / denom) : 0;
+        const paidShare = denom > 0 ? totalProfit * (paid / denom) : 0;
+        const realized = Math.max(0, Math.min(totalProfit, Math.round(downShare + paidShare)));
+        const existing = byContract.get(c.id);
+        if (!existing) {
+          state.profits.unshift({
+            id: 'pr_' + c.id,
+            contractId: c.id,
+            customer: c.customer,
+            product: c.product,
+            date: c.startDate || today(),
+            totalProfit,
+            realizedProfit: realized,
+            status: 'booked'
+          });
+        } else {
+          existing.customer = c.customer;
+          existing.product = c.product;
+          existing.totalProfit = totalProfit;
+          existing.realizedProfit = realized;
+          if (!existing.status) existing.status = 'booked';
+        }
+      });
+    }
+
     let state = JSON.parse(localStorage.getItem(KEY) || 'null') || structuredClone(defaultState);
     state.tab = 'dashboard';
+    syncProfitsWithContracts();
     const save = () => localStorage.setItem(KEY, JSON.stringify(state));
 
     function ensureCalcState() {
@@ -539,6 +576,7 @@
       ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30','qest_book_v31','qest_book_v32','qest_book_v33','qest_book_v34','qest_book_v35','qest_book_v36','qest_book_v37','qest_book_v38','qest_book_v39','qest_book_v40','qest_book_v41','qest_book_v42','qest_book_v43','qest_book_v44'].forEach(k => localStorage.removeItem(k));
       state = structuredClone(defaultState);
       state.tab = 'dashboard';
+      syncProfitsWithContracts();
       vaultTransferFeedback = null;
       save();
       openDrawer(false);
@@ -550,6 +588,50 @@
       document.getElementById('modalBody').innerHTML = `<div class="row" style="padding-top:0"><strong>توضيح</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div style="line-height:1.6;text-align:right">${txt}</div>`;
       document.getElementById('modal').style.display = 'grid';
     }
+
+    function openProfitsModal() {
+      syncProfitsWithContracts();
+      const activeProfits = (state.profits || []).filter(p => p.status !== 'cancelled');
+      const totalBooked = activeProfits.reduce((s, p) => s + Number(p.totalProfit || 0), 0);
+      const totalRealized = activeProfits.reduce((s, p) => s + Number(p.realizedProfit || 0), 0);
+      const totalPending = Math.max(0, totalBooked - totalRealized);
+      const expAllTimeTotal = state.expenses.filter(e => !e.cancelled).reduce((s, e) => s + Number(e.amount || 0), 0);
+      const netProfit = totalRealized - expAllTimeTotal;
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="row" style="padding-top:0"><strong>سجل الأرباح المسجلة</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>
+        <div class="calc-res-grid" style="margin-bottom:10px">
+          <div class="calc-res-box"><div class="k">إجمالي الأرباح المسجلة</div><div class="v green">${fmt(totalBooked)}</div></div>
+          <div class="calc-res-box"><div class="k">أرباح محققة</div><div class="v green">${fmt(totalRealized)}</div></div>
+          <div class="calc-res-box"><div class="k">أرباح متوقعة لسه</div><div class="v">${fmt(totalPending)}</div></div>
+          <div class="calc-res-box"><div class="k">صافي الربح بعد المصروفات</div><div class="v ${netProfit < 0 ? 'danger' : 'green'}">${fmtNum(netProfit)} ج.م</div></div>
+        </div>
+        <button class="btn btn-soft btn-sm" style="margin-bottom:10px" onclick="exportProfitsCSV()">تصدير سجل الأرباح CSV</button>
+        ${activeProfits.length ? activeProfits.map(p => {
+          const pending = Math.max(0, Number(p.totalProfit || 0) - Number(p.realizedProfit || 0));
+          return `
+            <div class="row">
+              <div style="text-align:right">
+                <strong>${p.customer}</strong> · ${p.product}
+                <div class="muted"><span class="num">${p.date}</span> · محقق: <span class="num">${fmtNum(p.realizedProfit)}</span> · متوقع: <span class="num">${fmtNum(pending)}</span></div>
+              </div>
+              <strong class="num" style="color:var(--primary)">+${fmtNum(p.totalProfit)} ج.م</strong>
+            </div>
+          `;
+        }).join('') : `<div class="muted">لا توجد أرباح مسجلة بعد.</div>`}
+      `;
+      document.getElementById('modal').style.display = 'grid';
+    }
+
+    function exportProfitsCSV() {
+      const rows = [['التاريخ', 'العميل', 'المنتج', 'الربح الكلي', 'الربح المحقق', 'الربح المتوقع', 'الحالة']];
+      (state.profits || []).forEach(p => {
+        const pending = Math.max(0, Number(p.totalProfit || 0) - Number(p.realizedProfit || 0));
+        rows.push([p.date, p.customer, p.product, p.totalProfit, p.realizedProfit, pending, p.status || 'booked']);
+      });
+      exportCSV('profits-ledger.csv', rows);
+    }
+
     function openRescheduleModal() {
       document.getElementById('modalBody').innerHTML = `<div class="row" style="padding-top:0"><strong>تأجيل قسط أو إعادة جدولة</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><label>اختر العقد</label><select id="rsC">${state.contracts.map(c=>`<option value="${c.id}">${c.customer} — ${c.product}</option>`).join('')}</select><label>ترحيل الأقساط المتبقية (بالأيام)</label><input id="rsDays" class="calc-input num-left" type="number" value="30" /><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="applyReschedule()">تطبيق الترحيل</button>`;
       document.getElementById('modal').style.display = 'grid';
@@ -635,6 +717,7 @@
         }
       });
       state.payments.forEach(p => { if (p.customer === oldName) p.customer = name; });
+      syncProfitsWithContracts();
       save(); closeModal(); render();
     }
 
@@ -923,6 +1006,7 @@
       if (phone) c.phone = phone;
       c.guarantorPhone = guarantorPhone;
       c.status = status;
+      syncProfitsWithContracts();
       save(); closeModal(); render();
     }
 
@@ -991,6 +1075,7 @@
       v.balance += amt;
       state.payments.unshift({ id: 'p' + Date.now(), contractId: c.id, instNum, vaultId: v.id, customer: c.customer, amount: amt, date: today(), vault: v.name });
 
+      syncProfitsWithContracts();
       save();
       closeModal();
       render();
@@ -1009,6 +1094,7 @@
       const v = state.vaults[0];
       v.balance += due;
       state.payments.unshift({ id: 'p' + Date.now(), contractId: c.id, instNum, vaultId: v.id, customer: c.customer, amount: due, date: today(), vault: v.name });
+      syncProfitsWithContracts();
       save();
       render();
       openReceiptModal(contractId, due, instNum);
@@ -1035,6 +1121,7 @@
       const v = state.vaults.find(x => x.id === vaultId) || state.vaults[0];
       v.balance -= paidAmt;
 
+      syncProfitsWithContracts();
       save();
       render();
     }
@@ -1226,7 +1313,7 @@
           <div class="nc-stat"><div class="k">القسط الشهري</div><div class="v green">${fmt(monthly)}</div></div>
           <div class="nc-stat"><div class="k">${outflowLabel}</div><div class="v" style="color:var(--danger)">${outflowAmt > 0 ? '- ' + fmtNum(outflowAmt) + ' ج.م' : '0 ج.م'}</div></div>
           <div class="nc-stat"><div class="k">إجمالي الأقساط</div><div class="v">${fmt(total)}</div></div>
-          <div class="nc-stat" style="grid-column:span 2"><div class="k">الربح التقديري للعقد</div><div class="v green">${fmt(estProfit)}</div></div>
+          <div class="nc-stat" style="grid-column:span 2"><div class="k">الربح المسجل فورًا للعقد</div><div class="v green">${fmt(estProfit)}</div></div>
         </div>
       `;
     }
@@ -1459,6 +1546,7 @@
     }
 
     function render() {
+      syncProfitsWithContracts();
       const brandLabel = state.store.name || BRAND_TITLE;
       document.getElementById('storeName').textContent = brandLabel;
       document.getElementById('drawerStoreName').textContent = brandLabel;
@@ -1473,14 +1561,20 @@
       const totalDown = state.contracts.reduce((s, c) => s + c.down, 0);
       const totalCashSales = state.contracts.reduce((s, c) => s + c.cash, 0);
       const workingCap = state.contracts.reduce((s, c) => s + (c.cost || c.cash), 0);
-      const expProfit = Math.max(totalInst - workingCap, 0);
+
+      const activeProfits = (state.profits || []).filter(p => p.status !== 'cancelled');
+      const totalBookedProfit = activeProfits.reduce((s, p) => s + Number(p.totalProfit || 0), 0);
+      const realizedProfit = activeProfits.reduce((s, p) => s + Number(p.realizedProfit || 0), 0);
+      const expProfit = Math.max(0, totalBookedProfit - realizedProfit);
+
       const currentMonthKey = today().slice(0, 7);
       const activeExpenses = state.expenses.filter(e => !e.cancelled);
       const currentMonthExpenses = activeExpenses.filter(e => (e.date || '').slice(0, 7) === currentMonthKey);
       const expTotal = currentMonthExpenses.reduce((s, e) => s + Number(e.amount || 0), 0);
       const expAllTimeTotal = activeExpenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const netProfit = realizedProfit - expAllTimeTotal;
       const inContractsPct = capTotal ? Math.min(100, (workingCap / capTotal) * 100) : 0;
-      const profitRatio = workingCap ? ((expProfit / workingCap) * 100).toFixed(1) : '0.0';
+      const profitRatio = workingCap ? ((totalBookedProfit / workingCap) * 100).toFixed(1) : '0.0';
       const collectedPct = totalInst ? Math.round((totalPaid / totalInst) * 100) : 0;
 
       const now = new Date(); now.setHours(0, 0, 0, 0);
@@ -1887,7 +1981,7 @@
         v.innerHTML = `
           <div class="card">
             <h2 class="nc-title">فتح عقد تقسيط جديد</h2>
-            <div class="nc-sub">سجّل بيانات العميل والمنتج، وهيتولد جدول الأقساط تلقائيًا ويُخصم سعر الكاش أو التكلفة من الخزنة.</div>
+            <div class="nc-sub">سجّل بيانات العميل والمنتج، وهيتولد جدول الأقساط تلقائيًا ويُسجّل الربح فورًا ويُخصم المبلغ من الخزنة.</div>
             <label>اختيار عميل سابق (اختياري)</label>
             <select id="ncExistingCust" onchange="applyExistingCustomer(this.value)"><option value="">عميل جديد — اكتب بياناته تحت</option>${state.customers.map(cu => `<option value="${cu.id}" ${cu.id===state.preselectedCustomerId?'selected':''}>${cu.name} — ${cu.phone}</option>`).join('')}</select>
             <label>اسم العميل *</label><input id="ncName" value="${selCu ? selCu.name : ''}" placeholder="الاسم الثلاثي" />
@@ -1905,7 +1999,7 @@
             <div class="nc-preview" id="ncPreviewBox"></div>
             <div class="nc-warn" id="ncWarn" style="display:none"></div>
             <div class="nc-error" id="ncError" style="display:none"></div>
-            <button class="btn btn-primary" style="width:100%;margin-top:12px;padding:11px" onclick="saveContract()">حفظ العقد وخصم المبلغ</button>
+            <button class="btn btn-primary" style="width:100%;margin-top:12px;padding:11px" onclick="saveContract()">حفظ العقد وتسجيل الربح</button>
           </div>
         `;
         calcContractPreview();
@@ -1958,7 +2052,7 @@
           <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">كلّم مين النهارده</strong><button class="pill-link" style="background:none;padding:0" onclick="go('collections')">كل التحصيل ←</button></div><div class="muted" style="margin-top:7px">${callList.length?callList.map(x=>`<div class="row"><strong>${fmt(x.amt)}</strong><span>${x.customer} · ${x.tag}</span></div>`).join(''):'مفيش حد عليه قسط النهارده ولا متأخر.'}</div></div>
           <div class="card"><strong style="font-size:14px;display:block;text-align:right">آخر الدفعات</strong><div class="muted" style="margin-top:7px">${state.payments.filter(p=>p.kind!=='cost').length?state.payments.filter(p=>p.kind!=='cost').slice(0,5).map(p=>`<div class="row"><strong class="num">+ ${fmtNum(p.amount)} ج.م</strong><span>${p.customer} · <span class="num">${p.date}</span></span></div>`).join(''):'لسه مفيش دفعات.'}</div></div>
           <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">فلوسك فين</strong><button class="pill-link" style="background:none;padding:0" onclick="go('capital')">رأس المال ←</button></div><div class="progress"><div class="seg-green" style="width:${inContractsPct}%"></div><div class="seg-gold" style="width:${Math.max(0,100-inContractsPct)}%"></div></div><div class="row"><strong>${fmt(capTotal)}</strong><span>إجمالي رأس المال</span></div><div class="row"><strong>${fmt(workingCap)}</strong><span>رأس المال العامل <button class="qmark" onclick="showTip('إجمالي تكلفة الأجهزة/المنتجات في العقود النشطة.')">?</button></span></div><div class="row"><strong>${fmt(liqTotal)}</strong><span>السيولة المتاحة <button class="qmark" onclick="showTip('مجموع أرصدة الخزن والمحافظ المتاحة.')">?</button></span></div><div class="row"><strong class="num">${profitRatio}%</strong><span>نسبة الربح من رأس المال العامل</span></div></div>
-          <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">أرباحك من أول ما بدأت</strong><button class="pill-link" style="background:none;padding:0" onclick="go('expenses')">المصروفات ←</button></div><div class="row"><strong>${fmt(0)}</strong><span>أرباح محققة</span></div><div class="row"><strong>${fmt(expAllTimeTotal)}</strong><span>المصروفات</span></div><div class="row"><strong class="num">${fmtNum(0-expAllTimeTotal)} ج.م</strong><span>صافي الربح</span></div><div class="row"><strong>${fmt(expProfit)}</strong><span>أرباح متوقعة لسه</span></div></div>
+          <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">أرباحك من أول ما بدأت</strong><div style="display:flex;gap:8px;align-items:center"><button class="pill-link" style="background:none;padding:0" onclick="openProfitsModal()">سجل الأرباح</button><button class="pill-link" style="background:none;padding:0" onclick="go('expenses')">المصروفات ←</button></div></div><div class="row"><strong>${fmt(totalBookedProfit)}</strong><span>إجمالي الأرباح المسجلة</span></div><div class="row"><strong>${fmt(realizedProfit)}</strong><span>أرباح محققة</span></div><div class="row"><strong>${fmt(expAllTimeTotal)}</strong><span>المصروفات</span></div><div class="row"><strong class="num ${netProfit < 0 ? 'danger' : ''}">${fmtNum(netProfit)} ج.م</strong><span>صافي الربح</span></div><div class="row"><strong>${fmt(expProfit)}</strong><span>أرباح متوقعة لسه</span></div></div>
           <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">أقساطك</strong><button class="pill-link" style="background:none;padding:0" onclick="go('contracts')"><span class="num">${state.contracts.length}</span> عقد نشط ←</button></div><div class="progress"><div class="seg-green" style="width:${collectedPct}%"></div></div><div class="row"><strong>${fmt(totalInst)}</strong><span>إجمالي الأقساط</span></div><div class="row"><strong>${fmt(totalPaid)}</strong><span>المحصّل</span></div><div class="row"><strong>${fmt(totalInst-totalPaid)}</strong><span>الباقي</span></div><div class="row"><strong>${fmt(totalDown)}</strong><span>المقدمات المدفوعة</span></div></div>
           <div class="card"><strong style="font-size:14px;display:block;text-align:right">الباقي حسب التأخير</strong><div class="progress"><div class="seg-green" style="width:100%"></div></div><div class="row"><strong>${fmt(notDueAmt)} <span class="muted">(<span class="num">${notDueCount}</span> قسط)</span></strong><span><span class="dot green"></span> لسه ما جاش معاده</span></div></div>
           <div class="card"><strong style="font-size:14px;display:block;text-align:right">التحصيل آخر 6 شهور</strong><div class="chart-6">${last6.map(m=>`<div class="bar-col"><div class="bar-val">${m.amt?fmtNum(m.amt):''}</div><div class="bar-fill green" style="height:${Math.max(4,(m.amt/max6)*78)}px"></div></div>`).join('')}</div><div class="bar-labels-6">${last6.map(m=>`<div>${m.label}</div>`).join('')}</div></div>
@@ -1976,6 +2070,7 @@
       if (c.paid >= c.total) c.status = 'completed';
       const v = state.vaults.find(x => x.id === vaultId) || state.vaults[0]; v.balance += amount;
       state.payments.unshift({ id: 'p' + Date.now(), contractId: c.id, vaultId: v.id, customer: c.customer, amount, date: today(), vault: v.name });
+      syncProfitsWithContracts();
       save(); render();
     }
     function payInstallment() {
@@ -2037,6 +2132,22 @@
       }
 
       state.contracts.unshift({ id: newId, customerId: cu.id, customer: name, phone, guarantorPhone, nid, product: prod, startDate: today(), cash, cost, down: effDown, total, paid: 0, months, basis, notes, costVaultId: costVault.id, status: 'active', schedule: makeSchedule(startDate, months, total) });
+
+      const totalProfit = Math.round((effDown + total) - cost);
+      const denom = effDown + total;
+      const realizedProfit = denom > 0 ? Math.round(totalProfit * (effDown / denom)) : 0;
+      if (!Array.isArray(state.profits)) state.profits = [];
+      state.profits.unshift({
+        id: 'pr_' + newId,
+        contractId: newId,
+        customer: name,
+        product: prod,
+        date: today(),
+        totalProfit,
+        realizedProfit,
+        status: 'booked'
+      });
+
       state.preselectedCustomerId = '';
       save();
       state.selectedContractId = newId;
@@ -2051,6 +2162,7 @@
       let rem = paid;
       for (const s of schedule) { if (rem <= 0) break; const t = Math.min(s.amount, rem); s.paid = t; rem -= t; if (s.paid >= s.amount) s.status = 'paid'; else if (s.paid > 0) s.status = 'partial'; }
       state.contracts.unshift({ id: 'c' + Date.now(), customer, phone, guarantorPhone: '', startDate: today(), cash: total, cost: total, down: 0, total, paid, months, status: paid >= total ? 'completed' : 'active', schedule });
+      syncProfitsWithContracts();
       save(); go('contracts');
     }
     function saveExpense() {
