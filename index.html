@@ -438,7 +438,7 @@
   </div>
 
   <script>
-    const KEY = 'qest_book_v51_capital_patched';
+    const KEY = 'qest_book_v52_vault_installments';
     const BRAND_TITLE = 'الهــدي للتجاره و التقسيط';
     const STAMP_LABEL = 'الهـدي';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
@@ -451,6 +451,7 @@
     const COMPARE_MONTHS = [3, 6, 9, 12, 15, 18, 24];
 
     let vaultTransferFeedback = null;
+    let vaultInstallmentFeedback = null;
     let contractFeedback = {};
     let rolloverFeedback = null;
 
@@ -482,6 +483,7 @@
       selectedContractId: '',
       selectedCustomerId: '',
       capMode: 'deposit',
+      vaultInstMode: 'contract',
       rolloverMonth: defaultRolloverMonth(),
       liabilities: 0,
       contractFilter: 'active',
@@ -499,6 +501,7 @@
         { id: 'v1', name: 'الخزنة (كاش)', type: 'كاش', primary: true, hidden: false, balance: 0 }
       ],
       transfers: [],
+      vaultInstallments: [],
       expenses: [],
       profits: [],
       payments: [],
@@ -568,12 +571,223 @@
       ...state,
       capital: { ...defaultState.capital, ...(state.capital || {}) },
       profitRollovers: Array.isArray(state.profitRollovers) ? state.profitRollovers : [],
+      vaultInstallments: Array.isArray(state.vaultInstallments) ? state.vaultInstallments : [],
+      vaultInstMode: state.vaultInstMode || 'contract',
       rolloverMonth: state.rolloverMonth || defaultRolloverMonth(),
       liabilities: Number(state.liabilities || 0)
     };
     state.tab = 'dashboard';
     syncProfitsWithContracts();
     const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+
+    function setVaultInstMode(mode) {
+      state.vaultInstMode = mode;
+      vaultInstallmentFeedback = null;
+      save();
+      render();
+    }
+
+    function onVaultContractChange(contractId) {
+      const c = state.contracts.find(x => x.id === contractId);
+      const hint = document.getElementById('viContractHint');
+      const amtInput = document.getElementById('viAmt');
+      if (!c) { if (hint) hint.textContent = ''; return; }
+      const rem = Math.max(Number(c.total || 0) - Number(c.paid || 0), 0);
+      const nxt = nextDue(c);
+      const nxtDue = nxt ? Math.max(Number(nxt.amount || 0) - Number(nxt.paid || 0), 0) : 0;
+      if (hint) {
+        hint.innerHTML = `العميل: <strong>${c.customer}</strong> · المنتج: <strong>${c.product}</strong> · الباقي: <strong class="num">${fmtNum(rem)} ج.م</strong>${nxt ? ` · القسط القادم #${nxt.num}: <strong class="num">${fmtNum(nxtDue)} ج.م</strong>` : ''}`;
+      }
+      if (amtInput && !amtInput.value && nxtDue > 0) amtInput.value = nxtDue;
+    }
+
+    function saveVaultInstallment() {
+      const mode = state.vaultInstMode || 'contract';
+      const vaultId = document.getElementById('viVault')?.value || 'v1';
+      const v = state.vaults.find(x => x.id === vaultId) || state.vaults[0];
+      const amt = Number(document.getElementById('viAmt')?.value || 0);
+      const date = document.getElementById('viDate')?.value || today();
+      const refNo = document.getElementById('viRef')?.value.trim() || '';
+      const note = document.getElementById('viNote')?.value.trim() || '';
+
+      if (!v || amt <= 0) {
+        vaultInstallmentFeedback = { ok: false, text: 'اختر الخزنة واكتب مبلغ أكبر من صفر.' };
+        render(); return;
+      }
+
+      if (mode === 'contract') {
+        const contractId = document.getElementById('viContract')?.value || '';
+        const c = state.contracts.find(x => x.id === contractId);
+        if (!c) {
+          vaultInstallmentFeedback = { ok: false, text: 'اختر عقدًا موجودًا لتسديد القسط عليه.' };
+          render(); return;
+        }
+        const rem = Math.max(Number(c.total || 0) - Number(c.paid || 0), 0);
+        const applied = Math.min(amt, rem);
+        if (applied <= 0) {
+          vaultInstallmentFeedback = { ok: false, text: 'هذا العقد خالص بالكامل بالفعل.' };
+          render(); return;
+        }
+
+        const firstUnpaid = nextDue(c);
+        const instNum = firstUnpaid ? firstUnpaid.num : null;
+
+        c.paid = Number(c.paid || 0) + applied;
+        let left = applied;
+        for (const s of (c.schedule || [])) {
+          if (left <= 0) break;
+          const need = Math.max(Number(s.amount || 0) - Number(s.paid || 0), 0);
+          const take = Math.min(need, left);
+          s.paid = Number(s.paid || 0) + take;
+          left -= take;
+          if (s.paid >= s.amount) s.status = 'paid';
+          else if (s.paid > 0) s.status = 'partial';
+        }
+        if (c.paid >= c.total) c.status = 'completed';
+
+        v.balance = Number(v.balance || 0) + applied;
+        const payId = 'pvi_' + Date.now();
+        state.payments.unshift({
+          id: payId,
+          contractId: c.id,
+          instNum,
+          vaultId: v.id,
+          customer: c.customer,
+          amount: applied,
+          date,
+          vault: `${v.name} (تسديد من الخزن)`
+        });
+
+        state.vaultInstallments.unshift({
+          id: 'vi_' + Date.now(),
+          mode: 'contract',
+          contractId: c.id,
+          paymentId: payId,
+          vaultId: v.id,
+          vaultName: v.name,
+          customer: c.customer,
+          product: c.product,
+          amount: applied,
+          date,
+          refNo,
+          note,
+          cancelled: false
+        });
+
+        syncProfitsWithContracts();
+        vaultInstallmentFeedback = { ok: true, text: `تم تسديد ${fmtNum(applied)} ج.م على عقد ${c.customer} وإضافتها إلى ${v.name}.` };
+        save(); render();
+        openReceiptModal(c.id, applied, instNum, 'إيصال تسديد قسط (من الخزن)');
+      } else {
+        const customer = document.getElementById('viPaperCustomer')?.value.trim() || '';
+        const phone = document.getElementById('viPaperPhone')?.value.trim() || '';
+        const product = document.getElementById('viPaperProduct')?.value.trim() || 'قسط ورقي';
+        const estCost = Math.max(0, Number(document.getElementById('viPaperCost')?.value || 0));
+
+        if (!customer) {
+          vaultInstallmentFeedback = { ok: false, text: 'اكتب اسم العميل للقسط الورقي.' };
+          render(); return;
+        }
+
+        v.balance = Number(v.balance || 0) + amt;
+        const payId = 'pvip_' + Date.now();
+        state.payments.unshift({
+          id: payId,
+          contractId: '',
+          vaultId: v.id,
+          customer,
+          amount: amt,
+          date,
+          vault: `${v.name} (قسط ورقي)`
+        });
+
+        const recId = 'vi_' + Date.now();
+        state.vaultInstallments.unshift({
+          id: recId,
+          mode: 'paper',
+          contractId: '',
+          paymentId: payId,
+          vaultId: v.id,
+          vaultName: v.name,
+          customer,
+          phone,
+          product,
+          estCost,
+          amount: amt,
+          date,
+          refNo,
+          note,
+          cancelled: false
+        });
+
+        vaultInstallmentFeedback = { ok: true, text: `تم تسجيل قسط ورقي بقيمة ${fmtNum(amt)} ج.م باسم ${customer} في ${v.name}.` };
+        save(); render();
+      }
+    }
+
+    function toggleVaultInstallmentCancel(id) {
+      const rec = state.vaultInstallments.find(x => x.id === id); if (!rec) return;
+      const v = state.vaults.find(x => x.id === rec.vaultId) || state.vaults[0];
+      if (!rec.cancelled) {
+        if (v && Number(v.balance || 0) < Number(rec.amount || 0)) {
+          vaultInstallmentFeedback = { ok: false, text: `لا يمكن الإلغاء لأن رصيد ${v.name} أقل من ${fmtNum(rec.amount)} ج.م.` };
+          render(); return;
+        }
+        rec.cancelled = true;
+        if (v) v.balance = Number(v.balance || 0) - Number(rec.amount || 0);
+        const pIdx = state.payments.findIndex(p => p.id === rec.paymentId);
+        if (pIdx !== -1) state.payments.splice(pIdx, 1);
+
+        if (rec.mode === 'contract' && rec.contractId) {
+          const c = state.contracts.find(x => x.id === rec.contractId);
+          if (c) {
+            c.paid = Math.max(0, Number(c.paid || 0) - Number(rec.amount || 0));
+            if (c.status === 'completed' && c.paid < c.total) c.status = 'active';
+            let refund = Number(rec.amount || 0);
+            for (let i = (c.schedule || []).length - 1; i >= 0 && refund > 0; i--) {
+              const s = c.schedule[i];
+              const take = Math.min(Number(s.paid || 0), refund);
+              s.paid = Number(s.paid || 0) - take;
+              refund -= take;
+              s.status = s.paid >= s.amount ? 'paid' : (s.paid > 0 ? 'partial' : 'pending');
+            }
+          }
+        }
+        vaultInstallmentFeedback = { ok: true, text: `تم إلغاء التسديد (${fmtNum(rec.amount)} ج.م).` };
+      } else {
+        rec.cancelled = false;
+        if (v) v.balance = Number(v.balance || 0) + Number(rec.amount || 0);
+        state.payments.unshift({
+          id: rec.paymentId || ('pvi_' + Date.now()),
+          contractId: rec.contractId || '',
+          vaultId: rec.vaultId,
+          customer: rec.customer,
+          amount: rec.amount,
+          date: rec.date,
+          vault: `${rec.vaultName || 'الخزنة'} (${rec.mode === 'paper' ? 'قسط ورقي' : 'تسديد من الخزن'})`
+        });
+        if (rec.mode === 'contract' && rec.contractId) {
+          const c = state.contracts.find(x => x.id === rec.contractId);
+          if (c) {
+            const applied = Math.min(Number(rec.amount || 0), Math.max(c.total - c.paid, 0));
+            c.paid += applied;
+            let left = applied;
+            for (const s of (c.schedule || [])) {
+              if (left <= 0) break;
+              const need = Math.max(s.amount - (s.paid || 0), 0);
+              const take = Math.min(need, left);
+              s.paid = (s.paid || 0) + take;
+              left -= take;
+              s.status = s.paid >= s.amount ? 'paid' : (s.paid > 0 ? 'partial' : 'pending');
+            }
+            if (c.paid >= c.total) c.status = 'completed';
+          }
+        }
+        vaultInstallmentFeedback = { ok: true, text: `تمت إعادة تفعيل التسديد (${fmtNum(rec.amount)} ج.م).` };
+      }
+      syncProfitsWithContracts();
+      save(); render();
+    }
 
     function getMonthNetProfit(monthKey) {
       const bookedProfit = (state.profits || [])
@@ -661,6 +875,7 @@
       state.store = keptStore;
       state.tab = 'dashboard';
       vaultTransferFeedback = null;
+      vaultInstallmentFeedback = null;
       contractFeedback = {};
       rolloverFeedback = null;
       save();
@@ -2250,6 +2465,10 @@
         const selectableVaults = state.vaults.filter(x => !x.hidden || x.primary);
         const vaultOptionsFrom = selectableVaults.map(x => `<option value="${x.id}">${x.name} (${fmtNum(x.balance)} ج.م)</option>`).join('');
         const vaultOptionsTo = selectableVaults.map((x, idx) => `<option value="${x.id}" ${idx===0?'selected':''}>${x.name}</option>`).join('');
+        const viMode = state.vaultInstMode || 'contract';
+        const activeContracts = state.contracts.filter(c => c.status !== 'completed');
+        const firstContract = activeContracts[0] || state.contracts[0];
+
         v.innerHTML = `
           <div>
             <h1 class="vaults-title">الخزن</h1>
@@ -2261,6 +2480,56 @@
             ${primaryVault ? `<div class="vault-card"><div class="vault-top"><div class="vault-name">${primaryVault.name}</div><span class="vault-type">${vaultTypeBadge(primaryVault.type)}</span></div><div class="vault-bal">${fmt(primaryVault.balance)}</div><div class="vault-sub">الخزنة الأساسية</div></div>` : ''}
             ${otherVaults.map(x => `<div class="vault-card"><div class="vault-top"><div class="vault-name">${x.name}</div><span class="vault-type">${vaultTypeBadge(x.type)}</span></div><div class="vault-bal">${fmt(x.balance)}</div><button class="vault-link" onclick="toggleVaultHidden('${x.id}')">${x.hidden ? 'رجّعها' : 'اخفيها من الاختيارات'}</button></div>`).join('')}
           </div>
+
+          <div class="vault-form-card">
+            <h2 class="vault-form-title">تسديد أقساط (ورقية / غير مسجلة)</h2>
+            <div class="mode-toggle">
+              <button type="button" class="mode-btn ${viMode==='paper'?'active':''}" onclick="setVaultInstMode('paper')">قسط ورقي (مش متسجل)</button>
+              <button type="button" class="mode-btn ${viMode==='contract'?'active':''}" onclick="setVaultInstMode('contract')">ربط بعقد موجود</button>
+            </div>
+            ${viMode === 'contract' ? `
+              <label>اختر العقد</label>
+              <select id="viContract" onchange="onVaultContractChange(this.value)">
+                ${state.contracts.length
+                  ? state.contracts.map(c => `<option value="${c.id}">${c.customer} — ${c.product} (باقي ${fmtNum(Math.max(c.total - c.paid, 0))} ج.م)</option>`).join('')
+                  : `<option value="">لا توجد عقود مسجلة — اختر قسط ورقي</option>`}
+              </select>
+              <div class="vault-hint-bar" id="viContractHint"></div>
+            ` : `
+              <label>اسم العميل *</label><input id="viPaperCustomer" placeholder="مثال: محمود حسن" />
+              <div class="grid-2">
+                <div><label>موبايل العميل (اختياري)</label><input id="viPaperPhone" class="calc-input num-left" placeholder="01xxxxxxxxx" /></div>
+                <div><label>المنتج / البيان</label><input id="viPaperProduct" placeholder="مثال: ثلاجة ورقية" /></div>
+              </div>
+              <label>أصل / تكلفة تقديرية (اختياري)</label><input id="viPaperCost" class="calc-input num-left" type="number" min="0" placeholder="0" />
+            `}
+            <div class="grid-2">
+              <div><label>المبلغ المحصّل *</label><input id="viAmt" class="calc-input num-left" type="number" min="1" /></div>
+              <div><label>التاريخ</label><input id="viDate" class="calc-input num-left" type="date" value="${today()}" /></div>
+            </div>
+            <label>استلمت في خزنة</label>
+            <select id="viVault">${vaultOptionsTo}</select>
+            <div class="grid-2">
+              <div><label>رقم إيصال / مرجع (اختياري)</label><input id="viRef" placeholder="مثال: دفتر 3 - ص 12" /></div>
+              <div><label>ملاحظة (اختياري)</label><input id="viNote" placeholder="سداد قسط متأخر من الورق" /></div>
+            </div>
+            ${vaultInstallmentFeedback ? `<div class="${vaultInstallmentFeedback.ok ? 'vault-msg-ok' : 'vault-msg-err'}">${vaultInstallmentFeedback.text}</div>` : ''}
+            <button class="btn btn-primary vault-submit" onclick="saveVaultInstallment()">سجّل تسديد القسط في الخزنة</button>
+          </div>
+
+          <div class="vault-form-card">
+            <h2 class="vault-form-title">سجل تسديدات الأقساط من الخزن (<span class="num">${state.vaultInstallments.length}</span>)</h2>
+            ${state.vaultInstallments.length ? state.vaultInstallments.map(rec => `
+              <div class="tr-item ${rec.cancelled ? 'cancelled' : ''}">
+                <button class="tr-cancel-btn" onclick="toggleVaultInstallmentCancel('${rec.id}')">${rec.cancelled ? 'اتلغى' : 'إلغاء'}</button>
+                <div style="flex:1">
+                  <div class="tr-main">+ ${fmt(rec.amount)} · ${rec.customer} (${rec.mode === 'paper' ? 'ورقي' : 'عقد'})</div>
+                  <div class="tr-meta">${formatDateAr(rec.date)} · ${rec.vaultName || 'الخزنة'}${rec.product ? ' · ' + rec.product : ''}${rec.refNo ? ' · مرجع: ' + rec.refNo : ''}${rec.note ? ' · ' + rec.note : ''}</div>
+                </div>
+              </div>
+            `).join('') : `<div class="muted">لا توجد تسديدات أقساط مسجلة من الخزن بعد.</div>`}
+          </div>
+
           <div class="vault-form-card">
             <h2 class="vault-form-title">تحويل بين الخزن</h2>
             <label>من</label><select id="trFrom" onchange="updateTransferSourceInfo()">${vaultOptionsFrom}</select>
@@ -2284,6 +2553,7 @@
           </div>
         `;
         updateTransferSourceInfo();
+        if (viMode === 'contract' && firstContract) onVaultContractChange(firstContract.id);
       } else if (state.tab === 'capital') {
         const mKey = state.rolloverMonth || defaultRolloverMonth();
         const mStats = getMonthNetProfit(mKey);
@@ -2548,72 +2818,63 @@
       if (!cu) { cu = { id: 'cu' + Date.now(), name, phone, nid, rating: 'new', idFront: '', idBack: '', guarantors: [] }; state.customers.unshift(cu); }
 
       const newId = 'c' + Date.now();
-      const downVault = state.vaults.find(x => x.id === vaultId) || state.vaults[0];
-      const costVault = state.vaults.find(x => x.id === costVaultId) || state.vaults[0];
+      const contract = {
+        id: newId, customerId: cu.id, customer: name, phone, guarantorPhone, nid, product: prod,
+        cash, cost, down: effDown, rate, months, total, paid: 0, startDate, status: 'active', notes,
+        guarantors: guarantorPhone ? [{ name: 'ضامن العقد', phone: guarantorPhone }] : [],
+        guarantees: { receipts: 0, checks: 0, returned: false },
+        lawyer: { amount: total, note: '', hearingDate: '' },
+        payoff: { discountPct: 0, vaultId },
+        schedule: makeSchedule(startDate, months, total)
+      };
+      state.contracts.unshift(contract);
 
+      const vDown = state.vaults.find(x => x.id === vaultId) || state.vaults[0];
+      const vCost = state.vaults.find(x => x.id === costVaultId) || state.vaults[0];
       if (effDown > 0) {
-        downVault.balance = Number(downVault.balance || 0) + effDown;
-        state.payments.unshift({ id: 'p' + Date.now(), contractId: newId, vaultId: downVault.id, customer: name, amount: effDown, date: today(), vault: downVault.name + ' (مقدم)' });
+        vDown.balance = Number(vDown.balance || 0) + effDown;
+        state.payments.unshift({ id: 'pd' + Date.now(), contractId: newId, vaultId: vDown.id, customer: name, amount: effDown, date: today(), vault: `${vDown.name} (مقدم)` });
       }
-
       if (outflowAmt > 0) {
-        costVault.balance = Number(costVault.balance || 0) - outflowAmt;
-        state.payments.unshift({ id: 'pc' + Date.now(), contractId: newId, kind: 'cost', vaultId: costVault.id, customer: name, amount: outflowAmt, date: today(), vault: `${costVault.name} (${outflowKind})` });
+        vCost.balance = Number(vCost.balance || 0) - outflowAmt;
+        state.payments.unshift({ id: 'pc' + Date.now(), contractId: newId, vaultId: vCost.id, kind: 'cost', customer: name, amount: outflowAmt, date: today(), vault: `${vCost.name} (${outflowKind}: ${prod})` });
       }
 
-      state.contracts.unshift({ id: newId, customerId: cu.id, customer: name, phone, guarantorPhone, nid, product: prod, startDate: today(), cash, cost, down: effDown, total, paid: 0, months, basis, notes, costVaultId: costVault.id, status: 'active', guarantors: guarantorPhone ? [{ name: 'ضامن', phone: guarantorPhone }] : [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: total, note: '', hearingDate: '' }, payoff: { discountPct: 0, vaultId: 'v1' }, schedule: makeSchedule(startDate, months, total) });
-
-      const totalProfit = Math.round((effDown + total) - cost);
-      if (!Array.isArray(state.profits)) state.profits = [];
-      state.profits.unshift({
-        id: 'pr_' + newId,
-        contractId: newId,
-        customer: name,
-        product: prod,
-        date: today(),
-        totalProfit,
-        status: 'booked'
-      });
+      const bookedProfit = Math.round((effDown + total) - cost);
+      state.profits.unshift({ id: 'pr_' + newId, contractId: newId, customer: name, product: prod, date: startDate, totalProfit: bookedProfit, status: 'booked' });
 
       state.preselectedCustomerId = '';
-      save();
-      state.selectedContractId = newId;
-      go('contract-details');
-      openReceiptModal(newId, effDown || total);
-    }
-    function saveImportedContract() {
-      const customer = document.getElementById('imName').value.trim(), phone = document.getElementById('imPhone').value.trim(), product = document.getElementById('imProd').value.trim();
-      const total = Number(document.getElementById('imTotal').value || 0), paid = Number(document.getElementById('imPaid').value || 0), months = Math.max(1, Number(document.getElementById('imMonths').value || 1));
-      if (!customer || !phone || !product || total <= 0) return;
-      const schedule = makeSchedule(today(), months, total);
-      let rem = paid;
-      for (const s of schedule) { if (rem <= 0) break; const t = Math.min(s.amount, rem); s.paid = t; rem -= t; if (s.paid >= s.amount) s.status = 'paid'; else if (s.paid > 0) s.status = 'partial'; }
-      state.contracts.unshift({ id: 'c' + Date.now(), customer, phone, guarantorPhone: '', startDate: today(), cash: total, cost: total, down: 0, total, paid, months, status: paid >= total ? 'completed' : 'active', guarantors: [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: Math.max(total - paid, 0), note: '', hearingDate: '' }, payoff: { discountPct: 0, vaultId: 'v1' }, schedule });
-      syncProfitsWithContracts();
-      save(); go('contracts');
-    }
-    function saveExpense() {
-      const type = document.getElementById('expType').value;
-      const amount = Number(document.getElementById('expAmt').value || 0);
-      const date = document.getElementById('expDate').value || today();
-      const vaultId = document.getElementById('expVault').value || 'v1';
-      const note = document.getElementById('expNote').value.trim();
-      if (!type || amount <= 0) return;
-      const v = state.vaults.find(x => x.id === vaultId) || state.vaults[0];
-      v.balance -= amount;
-      state.expenses.unshift({ id: 'e' + Date.now(), type, amount, date, vaultId: v.id, note, cancelled: false });
+      state.tab = 'contracts';
       save(); render();
     }
+    function saveImportedContract() {
+      const name = document.getElementById('imName').value.trim(), phone = document.getElementById('imPhone').value.trim(), prod = document.getElementById('imProd').value.trim();
+      const total = Number(document.getElementById('imTotal').value || 0), paid = Number(document.getElementById('imPaid').value || 0), months = Math.max(1, Number(document.getElementById('imMonths').value || 1));
+      if (!name || !prod || total <= 0) return;
+      const newId = 'c' + Date.now();
+      const contract = {
+        id: newId, customer: name, phone, guarantorPhone: '', product: prod, cash: total, cost: total, down: 0, months, total, paid,
+        startDate: today(), status: paid >= total ? 'completed' : 'active',
+        guarantors: [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: Math.max(total - paid, 0), note: '', hearingDate: '' }, payoff: { discountPct: 0, vaultId: 'v1' },
+        schedule: makeSchedule(today(), months, total)
+      };
+      state.contracts.unshift(contract);
+      state.profits.unshift({ id: 'pr_' + newId, contractId: newId, customer: name, product: prod, date: today(), totalProfit: 0, status: 'booked' });
+      state.tab = 'contracts'; save(); render();
+    }
     function saveCapitalTx() {
-      const amt = Number(document.getElementById('capAmt').value || 0);
-      const date = document.getElementById('capDate').value || today();
-      const vaultId = document.getElementById('capVault').value || 'v1';
-      const note = document.getElementById('capNote').value.trim();
-      if (!amt) return;
+      const amt = Number(document.getElementById('capAmt').value || 0), date = document.getElementById('capDate').value || today(), vaultId = document.getElementById('capVault').value, note = document.getElementById('capNote').value.trim();
+      if (amt <= 0) return;
       const v = state.vaults.find(x => x.id === vaultId) || state.vaults[0];
-      if (state.capMode === 'deposit') { state.capital.deposited += amt; v.balance += amt; }
-      else { state.capital.withdrawn += amt; v.balance -= amt; }
+      if (state.capMode === 'deposit') { state.capital.deposited += amt; v.balance += amt; } else { state.capital.withdrawn += amt; v.balance -= amt; }
       state.ledger.unshift({ id: 'l' + Date.now(), type: state.capMode, amount: amt, date, note, vaultId: v.id, cancelled: false });
+      save(); render();
+    }
+    function saveExpense() {
+      const type = document.getElementById('expType').value, amt = Number(document.getElementById('expAmt').value || 0), date = document.getElementById('expDate').value || today(), vaultId = document.getElementById('expVault').value, note = document.getElementById('expNote').value.trim();
+      if (!type || amt <= 0) return;
+      const v = state.vaults.find(x => x.id === vaultId) || state.vaults[0]; v.balance -= amt;
+      state.expenses.unshift({ id: 'e' + Date.now(), type, amount: amt, date, vaultId: v.id, note, cancelled: false });
       save(); render();
     }
     function saveStoreSettings() {
@@ -2622,7 +2883,7 @@
       state.store.address = document.getElementById('stAddr').value.trim();
       state.store.receiptNote = document.getElementById('stNote').value.trim();
       state.liabilities = Math.max(0, Number(document.getElementById('stLiab')?.value || 0));
-      save(); go('dashboard');
+      save(); render();
     }
 
     ensureBrandLogoLoaded();
