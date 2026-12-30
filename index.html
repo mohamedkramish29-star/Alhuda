@@ -438,7 +438,7 @@
   </div>
 
   <script>
-    const KEY = 'qest_book_v50_edit_installment_date';
+    const KEY = 'qest_book_v51_capital_patched';
     const BRAND_TITLE = 'الهــدي للتجاره و التقسيط';
     const STAMP_LABEL = 'الهـدي';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
@@ -452,6 +452,13 @@
 
     let vaultTransferFeedback = null;
     let contractFeedback = {};
+    let rolloverFeedback = null;
+
+    function defaultRolloverMonth() {
+      const d = new Date();
+      d.setMonth(d.getMonth() - 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
 
     function formatDateAr(iso) {
       if (!iso) return '';
@@ -475,6 +482,8 @@
       selectedContractId: '',
       selectedCustomerId: '',
       capMode: 'deposit',
+      rolloverMonth: defaultRolloverMonth(),
+      liabilities: 0,
       contractFilter: 'active',
       customerRatingFilter: 'all',
       searchQuery: '',
@@ -483,7 +492,8 @@
       calc: { basis: 'remaining', product: '', cash: '', cost: '', down: '', downMode: 'amount', months: '', rates: { 3: '', 6: '', 9: '', 12: '', 15: '', 18: '', 24: '' } },
       unlimited: false,
       store: { name: BRAND_TITLE, phone: '', address: '', notes: '', receiptNote: '', logoDataUrl: '' },
-      capital: { deposited: 0, withdrawn: 0 },
+      capital: { deposited: 0, withdrawn: 0, rolledProfits: 0 },
+      profitRollovers: [],
       ledger: [],
       vaults: [
         { id: 'v1', name: 'الخزنة (كاش)', type: 'كاش', primary: true, hidden: false, balance: 0 }
@@ -553,9 +563,76 @@
     }
 
     let state = JSON.parse(localStorage.getItem(KEY) || 'null') || structuredClone(defaultState);
+    state = {
+      ...structuredClone(defaultState),
+      ...state,
+      capital: { ...defaultState.capital, ...(state.capital || {}) },
+      profitRollovers: Array.isArray(state.profitRollovers) ? state.profitRollovers : [],
+      rolloverMonth: state.rolloverMonth || defaultRolloverMonth(),
+      liabilities: Number(state.liabilities || 0)
+    };
     state.tab = 'dashboard';
     syncProfitsWithContracts();
     const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+
+    function getMonthNetProfit(monthKey) {
+      const bookedProfit = (state.profits || [])
+        .filter(p => p.status !== 'cancelled' && (p.date || '').slice(0, 7) === monthKey)
+        .reduce((s, p) => s + Number(p.totalProfit || 0), 0);
+      const expenses = (state.expenses || [])
+        .filter(e => !e.cancelled && (e.date || '').slice(0, 7) === monthKey)
+        .reduce((s, e) => s + Number(e.amount || 0), 0);
+      return { bookedProfit, expenses, netProfit: bookedProfit - expenses };
+    }
+
+    function rolloverMonthProfit() {
+      const monthKey = (document.getElementById('rollMonthInput')?.value || state.rolloverMonth || '').slice(0, 7);
+      if (!monthKey) return;
+      state.rolloverMonth = monthKey;
+
+      const existing = state.profitRollovers.find(r => r.month === monthKey && !r.cancelled);
+      if (existing) {
+        rolloverFeedback = { ok: false, text: `تم ترحيل أرباح شهر ${monthKey} مسبقًا (${fmtNum(existing.amount)} ج.م).` };
+        render(); return;
+      }
+
+      const { netProfit } = getMonthNetProfit(monthKey);
+      if (netProfit <= 0) {
+        rolloverFeedback = { ok: false, text: `لا يوجد صافي ربح موجب قابل للترحيل لشهر ${monthKey}.` };
+        render(); return;
+      }
+
+      state.capital.rolledProfits = Number(state.capital.rolledProfits || 0) + netProfit;
+      state.profitRollovers.unshift({
+        id: 'ro_' + Date.now(),
+        month: monthKey,
+        amount: netProfit,
+        date: today(),
+        cancelled: false
+      });
+      state.ledger.unshift({
+        id: 'l_ro_' + Date.now(),
+        type: 'rollover',
+        month: monthKey,
+        amount: netProfit,
+        date: today(),
+        note: `ترحيل صافي أرباح ${monthKey} إلى رأس المال`,
+        vaultId: state.vaults[0]?.id || 'v1',
+        cancelled: false
+      });
+      rolloverFeedback = { ok: true, text: `تم ترحيل ${fmtNum(netProfit)} ج.م من أرباح ${monthKey} إلى رأس المال.` };
+      save(); render();
+    }
+
+    function toggleRolloverCancel(id) {
+      const ro = state.profitRollovers.find(x => x.id === id); if (!ro) return;
+      ro.cancelled = !ro.cancelled;
+      const sign = ro.cancelled ? -1 : 1;
+      state.capital.rolledProfits = Math.max(0, Number(state.capital.rolledProfits || 0) - ro.amount * sign);
+      const led = state.ledger.find(l => l.type === 'rollover' && l.month === ro.month);
+      if (led) led.cancelled = ro.cancelled;
+      save(); render();
+    }
 
     function ensureCalcState() {
       if (!state.calc || typeof state.calc !== 'object') {
@@ -585,6 +662,7 @@
       state.tab = 'dashboard';
       vaultTransferFeedback = null;
       contractFeedback = {};
+      rolloverFeedback = null;
       save();
       openDrawer(false);
       render();
@@ -1371,7 +1449,7 @@
         exportCSV('expenses.csv', rows);
       } else if (kind === 'capital') {
         const rows = [['التاريخ', 'النوع', 'المبلغ', 'الخزنة', 'ملاحظة', 'الحالة']];
-        (state.ledger || []).forEach(l => rows.push([l.date, l.type === 'deposit' ? 'إيداع' : 'سحب', l.amount, vaultName(l.vaultId), l.note || '', l.cancelled ? 'ملغي' : 'ساري']));
+        (state.ledger || []).forEach(l => rows.push([l.date, l.type === 'deposit' ? 'إيداع' : (l.type === 'rollover' ? 'ترحيل أرباح' : 'سحب'), l.amount, vaultName(l.vaultId), l.note || '', l.cancelled ? 'ملغي' : 'ساري']));
         exportCSV('capital-ledger.csv', rows);
       }
     }
@@ -1679,6 +1757,7 @@
       const sign = l.cancelled ? -1 : 1;
       const v = state.vaults.find(x => x.id === l.vaultId) || state.vaults[0];
       if (l.type === 'deposit') { state.capital.deposited -= l.amount * sign; v.balance -= l.amount * sign; }
+      else if (l.type === 'rollover') { state.capital.rolledProfits = Math.max(0, Number(state.capital.rolledProfits || 0) - l.amount * sign); }
       else { state.capital.withdrawn -= l.amount * sign; v.balance += l.amount * sign; }
       save(); render();
     }
@@ -1699,13 +1778,17 @@
       renderDrawer();
       document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab || (state.tab === 'contract-details' && b.dataset.tab === 'contracts') || (state.tab === 'customer-details' && b.dataset.tab === 'contracts')));
 
-      const capTotal = state.capital.deposited - state.capital.withdrawn;
+      const baseCap = Number(state.capital.deposited || 0) - Number(state.capital.withdrawn || 0);
+      const rolledProfits = Number(state.capital.rolledProfits || 0);
+      const capTotal = baseCap + rolledProfits;
       const liqTotal = state.vaults.reduce((s, v) => s + Number(v.balance || 0), 0);
       const totalInst = state.contracts.reduce((s, c) => s + c.total, 0);
       const totalPaid = state.contracts.reduce((s, c) => s + c.paid, 0);
+      const remainingReceivables = Math.max(0, totalInst - totalPaid);
       const totalDown = state.contracts.reduce((s, c) => s + c.down, 0);
       const totalCashSales = state.contracts.reduce((s, c) => s + c.cash, 0);
-      const workingCap = state.contracts.reduce((s, c) => s + (c.cost || c.cash), 0);
+      const inContractsCost = state.contracts.reduce((s, c) => s + (c.cost || c.cash), 0);
+      const workingCap = (liqTotal + remainingReceivables) - Number(state.liabilities || 0);
 
       const activeProfits = (state.profits || []).filter(p => p.status !== 'cancelled');
       const totalBookedProfit = activeProfits.reduce((s, p) => s + Number(p.totalProfit || 0), 0);
@@ -1717,8 +1800,8 @@
       const expTotal = currentMonthExpenses.reduce((s, e) => s + Number(e.amount || 0), 0);
       const expAllTimeTotal = activeExpenses.reduce((s, e) => s + Number(e.amount || 0), 0);
       const netProfit = totalBookedProfit - expAllTimeTotal;
-      const inContractsPct = capTotal ? Math.min(100, (workingCap / capTotal) * 100) : 0;
-      const profitRatio = workingCap ? ((totalBookedProfit / workingCap) * 100).toFixed(1) : '0.0';
+      const inContractsPct = capTotal ? Math.min(100, (inContractsCost / capTotal) * 100) : 0;
+      const profitRatio = inContractsCost ? ((totalBookedProfit / inContractsCost) * 100).toFixed(1) : '0.0';
       const collectedPct = totalInst ? Math.round((totalPaid / totalInst) * 100) : 0;
 
       const now = new Date(); now.setHours(0, 0, 0, 0);
@@ -2202,15 +2285,36 @@
         `;
         updateTransferSourceInfo();
       } else if (state.tab === 'capital') {
+        const mKey = state.rolloverMonth || defaultRolloverMonth();
+        const mStats = getMonthNetProfit(mKey);
+        const isRolled = state.profitRollovers.some(r => r.month === mKey && !r.cancelled);
         v.innerHTML = `
           <div>
             <div class="cap-top"><h1 class="cap-title">رأس المال</h1><div class="col-actions"><button class="pill-link" onclick="go('vaults')">الخزن ←</button><button class="pill-link" onclick="go('profits-expenses')">الأرباح والمصروفات ←</button></div></div>
-            <div class="cap-desc">سجّل كل فلوس بتحطها في الشغل أو بتسحبها منه، والداشبورد بيحسب السيولة ورأس المال العامل لوحده.</div>
+            <div class="cap-desc">رأس المال = (الإيداعات − السحوبات الشخصية) + الأرباح المرحّلة نهاية كل شهر. فتح العقود لا ينقص رأس المال.</div>
           </div>
           <div class="cap-stats">
             <div class="cap-stat"><div class="lbl">إجمالي رأس المال</div><div class="val">${fmtNum(capTotal)}<br>ج.م</div></div>
-            <div class="cap-stat"><div class="lbl">إجمالي الإيداع</div><div class="val">${fmtNum(state.capital.deposited)}<br>ج.م</div></div>
-            <div class="cap-stat"><div class="lbl">إجمالي السحب</div><div class="val danger">${fmtNum(state.capital.withdrawn)}<br>ج.م</div></div>
+            <div class="cap-stat"><div class="lbl">رأس المال العامل</div><div class="val">${fmtNum(workingCap)}<br>ج.م</div></div>
+            <div class="cap-stat"><div class="lbl">أرباح مُرحّلة</div><div class="val">${fmtNum(rolledProfits)}<br>ج.م</div></div>
+          </div>
+          <div class="cap-card">
+            <div class="row" style="padding-top:0"><span>الإيداعات</span><strong>${fmt(state.capital.deposited)}</strong></div>
+            <div class="row"><span>السحوبات الشخصية</span><strong class="danger">- ${fmtNum(state.capital.withdrawn)} ج.م</strong></div>
+            <div class="row"><span>أقساط متبقية تحت التحصيل</span><strong>${fmt(remainingReceivables)}</strong></div>
+            <div class="row" style="padding-bottom:0"><span>الالتزامات قصيرة الأجل</span><strong>${fmt(state.liabilities)}</strong></div>
+          </div>
+          <div class="cap-card">
+            <h2 class="cap-card-title">ترحيل أرباح نهاية الشهر إلى رأس المال</h2>
+            <label>اختر الشهر</label>
+            <input id="rollMonthInput" class="calc-input num-left" type="month" value="${mKey}" onchange="state.rolloverMonth=this.value;rolloverFeedback=null;save();render()" />
+            <div class="row"><span>أرباح العقود المسجلة للشهر</span><strong>${fmt(mStats.bookedProfit)}</strong></div>
+            <div class="row"><span>مصروفات الشهر</span><strong class="danger">- ${fmtNum(mStats.expenses)} ج.م</strong></div>
+            <div class="row"><span>صافي ربح الشهر</span><strong style="color:var(--primary)">${fmt(mStats.netProfit)}</strong></div>
+            ${rolloverFeedback ? `<div class="${rolloverFeedback.ok ? 'vault-msg-ok' : 'vault-msg-err'}">${rolloverFeedback.text}</div>` : ''}
+            <button class="btn btn-primary cap-submit" ${isRolled ? 'disabled style="opacity:.6"' : ''} onclick="rolloverMonthProfit()">
+              ${isRolled ? 'تم ترحيل هذا الشهر ✓' : 'ترحيل صافي ربح الشهر إلى رأس المال'}
+            </button>
           </div>
           <div class="cap-card">
             <h2 class="cap-card-title">حركة جديدة</h2>
@@ -2225,8 +2329,20 @@
             <button class="btn btn-primary cap-submit" onclick="saveCapitalTx()">سجّل الحركة</button>
           </div>
           <div class="cap-card">
+            <h2 class="cap-card-title">سجل ترحيلات الأرباح الشهرية (<span class="num">${state.profitRollovers.length}</span>)</h2>
+            ${state.profitRollovers.length ? state.profitRollovers.map(r => `
+              <div class="ledger-item ${r.cancelled ? 'cancelled' : ''}">
+                <button class="ledger-action" onclick="toggleRolloverCancel('${r.id}')">${r.cancelled ? 'إعادة' : 'إلغاء'}</button>
+                <div style="flex:1">
+                  <div class="ledger-amt pos">+ ${fmtNum(r.amount)} ج.م</div>
+                  <div class="ledger-meta">شهر <span class="num">${r.month}</span> · ${formatDateAr(r.date)}</div>
+                </div>
+              </div>
+            `).join('') : `<div class="muted">لا توجد ترحيلات شهرية بعد.</div>`}
+          </div>
+          <div class="cap-card">
             <h2 class="cap-card-title">سجل الحركات (<span class="num">${state.ledger.length}</span>)</h2>
-            ${state.ledger.length ? state.ledger.map(l => { const isPos = l.type === 'deposit'; return `<div class="ledger-item ${l.cancelled ? 'cancelled' : ''}"><button class="ledger-action" onclick="toggleLedgerCancel('${l.id}')">${l.cancelled ? 'اتلغت' : 'إلغاء'}</button><div style="flex:1"><div class="ledger-amt ${isPos ? 'pos' : 'neg'}">${isPos ? '+' : '-'} ${fmtNum(l.amount)} ج.م</div><div class="ledger-meta">${formatDateAr(l.date)}${l.note ? ' · ' + l.note : ''}</div></div></div>`; }).join('') : `<div class="muted">لا توجد حركات مسجلة بعد.</div>`}
+            ${state.ledger.length ? state.ledger.map(l => { const isPos = l.type !== 'withdraw'; return `<div class="ledger-item ${l.cancelled ? 'cancelled' : ''}"><button class="ledger-action" onclick="toggleLedgerCancel('${l.id}')">${l.cancelled ? 'اتلغت' : 'إلغاء'}</button><div style="flex:1"><div class="ledger-amt ${isPos ? 'pos' : 'neg'}">${isPos ? '+' : '-'} ${fmtNum(l.amount)} ج.م</div><div class="ledger-meta">${formatDateAr(l.date)}${l.note ? ' · ' + l.note : ''}</div></div></div>`; }).join('') : `<div class="muted">لا توجد حركات مسجلة بعد.</div>`}
           </div>
         `;
       } else if (state.tab === 'customers') {
@@ -2285,7 +2401,7 @@
           { kind: 'installments', title: 'كل الأقساط', desc: 'جدول الأقساط كامل لكل العقود: المدفوع والباقي والجاي.' },
           { kind: 'payments', title: 'التحصيلات', desc: 'كل مبلغ اتحصّل: التاريخ والعميل والخزنة.' },
           { kind: 'expenses', title: 'المصروفات', desc: 'كل المصروفات بالبند والخزنة.' },
-          { kind: 'capital', title: 'حركة رأس المال', desc: 'الإضافات والسحب من رأس المال.' }
+          { kind: 'capital', title: 'حركة رأس المال', desc: 'الإضافات والسحب وترحيل الأرباح من رأس المال.' }
         ];
         v.innerHTML = `<div><h1 style="margin:0;font-size:21px;font-weight:900;text-align:right">تصدير Excel</h1></div>${cards.map(c=>`<div class="export-card"><div class="export-head"><span>📄</span><span>${c.title}</span></div><div class="export-desc">${c.desc}</div><button class="export-link" onclick="exportSheet('${c.kind}')">تنزيل ملف Excel ↓</button></div>`).join('')}`;
       } else if (state.tab === 'new-contract') {
@@ -2295,7 +2411,7 @@
         v.innerHTML = `
           <div class="card">
             <h2 class="nc-title">فتح عقد تقسيط جديد</h2>
-            <div class="nc-sub">سجّل بيانات العميل والمنتج، وهيتولد جدول الأقساط تلقائيًا ويُسجّل الربح فورًا ويُخصم المبلغ من الخزنة.</div>
+            <div class="nc-sub">سجّل بيانات العميل والمنتج، وهيتولد جدول الأقساط تلقائيًا ويُسجّل الربح فورًا ويُخصم المبلغ من الخزنة (بدون إنقاص رأس المال).</div>
             <label>اختيار عميل سابق (اختياري)</label>
             <select id="ncExistingCust" onchange="applyExistingCustomer(this.value)"><option value="">عميل جديد — اكتب بياناته تحت</option>${state.customers.map(cu => `<option value="${cu.id}" ${cu.id===state.preselectedCustomerId?'selected':''}>${cu.name} — ${cu.phone}</option>`).join('')}</select>
             <label>اسم العميل *</label><input id="ncName" value="${selCu ? selCu.name : ''}" placeholder="الاسم الثلاثي" />
@@ -2331,6 +2447,7 @@
             <label>الموبايل</label><input id="stPhone" class="calc-input num-left" value="${state.store.phone||''}" />
             <label>العنوان</label><input id="stAddr" value="${state.store.address||''}" />
             <label>ملاحظة ثابتة على الإيصالات</label><input id="stNote" value="${state.store.receiptNote||''}" />
+            <label>الالتزامات قصيرة الأجل (لرأس المال العامل)</label><input id="stLiab" class="calc-input num-left" type="number" min="0" value="${state.liabilities||0}" />
             <label>لوجو / ختم المحل (صورة PNG/JPG)</label>
             <input type="file" accept="image/*" onchange="handleLogoUpload(this.files[0])" />
             ${state.store.logoDataUrl ? `<div class="row" style="margin-top:8px"><span>تم حفظ اللوجو/الختم</span><button type="button" class="btn btn-outline btn-sm" onclick="state.store.logoDataUrl='';window.__loadedBrandLogo=null;save();render()">إزالة</button></div>` : ''}
@@ -2366,7 +2483,7 @@
           </div>
           <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">كلّم مين النهارده</strong><button class="pill-link" style="background:none;padding:0" onclick="go('collections')">كل التحصيل ←</button></div><div class="muted" style="margin-top:7px">${callList.length?callList.map(x=>`<div class="row"><strong>${fmt(x.amt)}</strong><span>${x.customer} · ${x.tag}</span></div>`).join(''):'مفيش حد عليه قسط النهارده ولا متأخر.'}</div></div>
           <div class="card"><strong style="font-size:14px;display:block;text-align:right">آخر الدفعات</strong><div class="muted" style="margin-top:7px">${state.payments.filter(p=>p.kind!=='cost').length?state.payments.filter(p=>p.kind!=='cost').slice(0,5).map(p=>`<div class="row"><strong class="num">+ ${fmtNum(p.amount)} ج.م</strong><span>${p.customer} · <span class="num">${p.date}</span></span></div>`).join(''):'لسه مفيش دفعات.'}</div></div>
-          <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">فلوسك فين</strong><button class="pill-link" style="background:none;padding:0" onclick="go('capital')">رأس المال ←</button></div><div class="progress"><div class="seg-green" style="width:${inContractsPct}%"></div><div class="seg-gold" style="width:${Math.max(0,100-inContractsPct)}%"></div></div><div class="row"><strong>${fmt(capTotal)}</strong><span>إجمالي رأس المال</span></div><div class="row"><strong>${fmt(workingCap)}</strong><span>رأس المال العامل <button class="qmark" onclick="showTip('إجمالي تكلفة الأجهزة/المنتجات في العقود النشطة.')">?</button></span></div><div class="row"><strong>${fmt(liqTotal)}</strong><span>السيولة المتاحة <button class="qmark" onclick="showTip('مجموع أرصدة الخزن والمحافظ المتاحة.')">?</button></span></div><div class="row"><strong class="num">${profitRatio}%</strong><span>نسبة الربح من رأس المال العامل</span></div></div>
+          <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">فلوسك فين</strong><button class="pill-link" style="background:none;padding:0" onclick="go('capital')">رأس المال ←</button></div><div class="progress"><div class="seg-green" style="width:${inContractsPct}%"></div><div class="seg-gold" style="width:${Math.max(0,100-inContractsPct)}%"></div></div><div class="row"><strong>${fmt(capTotal)}</strong><span>إجمالي رأس المال <button class="qmark" onclick="showTip('(الإيداعات − السحوبات الشخصية) + الأرباح المرحّلة شهريًا.')">?</button></span></div><div class="row"><strong>${fmt(workingCap)}</strong><span>رأس المال العامل <button class="qmark" onclick="showTip('السيولة في الخزن + الأقساط المتبقية − الالتزامات قصيرة الأجل.')">?</button></span></div><div class="row"><strong>${fmt(liqTotal)}</strong><span>السيولة المتاحة <button class="qmark" onclick="showTip('مجموع أرصدة الخزن والمحافظ المتاحة.')">?</button></span></div><div class="row"><strong class="num">${profitRatio}%</strong><span>نسبة الربح من تكلفة العقود</span></div></div>
           <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">أرباحك من أول ما بدأت</strong><button class="pill-link" style="background:none;padding:0" onclick="go('profits-expenses')">الأرباح والمصروفات ←</button></div><div class="row"><strong>${fmt(totalBookedProfit)}</strong><span>إجمالي الأرباح المسجلة</span></div><div class="row"><strong>${fmt(expAllTimeTotal)}</strong><span>المصروفات</span></div><div class="row"><strong class="num ${netProfit < 0 ? 'danger' : ''}">${fmtNum(netProfit)} ج.م</strong><span>صافي الربح</span></div></div>
           <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">أقساطك</strong><button class="pill-link" style="background:none;padding:0" onclick="go('contracts')"><span class="num">${state.contracts.length}</span> عقد نشط ←</button></div><div class="progress"><div class="seg-green" style="width:${collectedPct}%"></div></div><div class="row"><strong>${fmt(totalInst)}</strong><span>إجمالي الأقساط</span></div><div class="row"><strong>${fmt(totalPaid)}</strong><span>المحصّل</span></div><div class="row"><strong>${fmt(totalInst-totalPaid)}</strong><span>الباقي</span></div><div class="row"><strong>${fmt(totalDown)}</strong><span>المقدمات المدفوعة</span></div></div>
           <div class="card"><strong style="font-size:14px;display:block;text-align:right">الباقي حسب التأخير</strong><div class="progress"><div class="seg-green" style="width:100%"></div></div><div class="row"><strong>${fmt(notDueAmt)} <span class="muted">(<span class="num">${notDueCount}</span> قسط)</span></strong><span><span class="dot green"></span> لسه ما جاش معاده</span></div></div>
@@ -2442,8 +2559,6 @@
       if (outflowAmt > 0) {
         costVault.balance = Number(costVault.balance || 0) - outflowAmt;
         state.payments.unshift({ id: 'pc' + Date.now(), contractId: newId, kind: 'cost', vaultId: costVault.id, customer: name, amount: outflowAmt, date: today(), vault: `${costVault.name} (${outflowKind})` });
-        state.ledger.unshift({ id: 'lc' + Date.now(), type: 'withdraw', amount: outflowAmt, date: today(), note: `${outflowKind} عقد: ${prod} — ${name}`, vaultId: costVault.id, cancelled: false });
-        state.capital.withdrawn = Number(state.capital.withdrawn || 0) + outflowAmt;
       }
 
       state.contracts.unshift({ id: newId, customerId: cu.id, customer: name, phone, guarantorPhone, nid, product: prod, startDate: today(), cash, cost, down: effDown, total, paid: 0, months, basis, notes, costVaultId: costVault.id, status: 'active', guarantors: guarantorPhone ? [{ name: 'ضامن', phone: guarantorPhone }] : [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: total, note: '', hearingDate: '' }, payoff: { discountPct: 0, vaultId: 'v1' }, schedule: makeSchedule(startDate, months, total) });
@@ -2506,6 +2621,7 @@
       state.store.phone = document.getElementById('stPhone').value.trim();
       state.store.address = document.getElementById('stAddr').value.trim();
       state.store.receiptNote = document.getElementById('stNote').value.trim();
+      state.liabilities = Math.max(0, Number(document.getElementById('stLiab')?.value || 0));
       save(); go('dashboard');
     }
 
