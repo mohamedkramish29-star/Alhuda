@@ -108,7 +108,7 @@
     .cap-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 26px; padding: 22px 20px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
     .cap-card-title { margin: 0 0 14px; font-size: 23px; font-weight: 900; text-align: right; color: #161b18; }
 
-    /* ترتيب صريح ومضمون: شمال = سحب، يمين = إيداع */
+    /* ترتيب صريح في LTR: العنصر الأول شمال، العنصر الثاني يمين */
     .mode-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 4px 0 14px; direction: ltr; }
     .mode-btn { border: none; border-radius: 16px; padding: 15px 12px; font-weight: 800; font-size: 16px; cursor: pointer; background: #f2ede3; color: #1b221e; direction: rtl; }
     .mode-btn.active { background: var(--primary); color: #fff; }
@@ -266,7 +266,7 @@
   </div>
 
   <script>
-    const KEY = 'qest_book_v23';
+    const KEY = 'qest_book_v24';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
     const fmt = n => fmtNum(n) + ' ج.م';
     const today = () => new Date().toISOString().slice(0, 10);
@@ -345,7 +345,7 @@
     function toggleLimit() { state.unlimited = !state.unlimited; save(); render(); }
     function toggleLang() { document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl'; }
     function resetDemo() {
-      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23'].forEach(k => localStorage.removeItem(k));
+      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24'].forEach(k => localStorage.removeItem(k));
       state = structuredClone(defaultState);
       save();
       openDrawer(false);
@@ -611,9 +611,9 @@
 
           <div class="cap-card">
             <h2 class="cap-card-title">حركة جديدة</h2>
-            <div class="mode-toggle">
-              <button type="button" class="mode-btn ${state.capMode==='withdraw'?'active':''}" onclick="state.capMode='withdraw';render()">سحب (خدت فلوس)</button>
+            <div class="mode-toggle" data-cap-mode="${state.capMode}">
               <button type="button" class="mode-btn ${state.capMode==='deposit'?'active':''}" onclick="state.capMode='deposit';render()">إيداع (حطيت فلوس)</button>
+              <button type="button" class="mode-btn ${state.capMode==='withdraw'?'active':''}" onclick="state.capMode='withdraw';render()">سحب (خدت فلوس)</button>
             </div>
             <label>المبلغ</label>
             <input id="capAmt" type="number" placeholder="" />
