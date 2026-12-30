@@ -218,12 +218,13 @@
     /* شاشة المصروفات */
     .exp-title { margin: 0; font-size: 22px; font-weight: 900; line-height: 1.15; text-align: right; color: #161b18; }
     .exp-desc { color: #676d68; font-size: 12px; line-height: 1.55; text-align: right; margin-top: 6px; }
-    .exp-cap-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+    .exp-cap-row { display: flex; justify-content: flex-end; margin-top: 8px; gap: 7px; flex-wrap: wrap; }
     .exp-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .exp-stat { background: #fff; border: 1px solid #e7e2d8; border-radius: 16px; padding: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.02); }
     .exp-stat .lbl { color: #6c736d; font-size: 11.5px; font-weight: 700; margin-bottom: 6px; text-align: right; }
     .exp-stat .val { font-size: 15.5px; font-weight: 900; color: #161b18; direction: ltr; unicode-bidi: isolate; text-align: left; }
     .exp-stat .val.red { color: var(--danger); }
+    .exp-stat .val.green { color: var(--primary); }
     .exp-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 18px; padding: 15px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
     .exp-card-title { margin: 0 0 8px; font-size: 15.5px; font-weight: 900; text-align: right; color: #161b18; }
     .exp-submit { width: 100%; margin-top: 12px; padding: 11px; border-radius: 13px; font-size: 13px; font-weight: 900; }
@@ -586,40 +587,6 @@
 
     function showTip(txt) {
       document.getElementById('modalBody').innerHTML = `<div class="row" style="padding-top:0"><strong>توضيح</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div style="line-height:1.6;text-align:right">${txt}</div>`;
-      document.getElementById('modal').style.display = 'grid';
-    }
-
-    function openProfitsModal() {
-      syncProfitsWithContracts();
-      const activeProfits = (state.profits || []).filter(p => p.status !== 'cancelled');
-      const totalBooked = activeProfits.reduce((s, p) => s + Number(p.totalProfit || 0), 0);
-      const totalRealized = activeProfits.reduce((s, p) => s + Number(p.realizedProfit || 0), 0);
-      const totalPending = Math.max(0, totalBooked - totalRealized);
-      const expAllTimeTotal = state.expenses.filter(e => !e.cancelled).reduce((s, e) => s + Number(e.amount || 0), 0);
-      const netProfit = totalRealized - expAllTimeTotal;
-
-      document.getElementById('modalBody').innerHTML = `
-        <div class="row" style="padding-top:0"><strong>سجل الأرباح المسجلة</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>
-        <div class="calc-res-grid" style="margin-bottom:10px">
-          <div class="calc-res-box"><div class="k">إجمالي الأرباح المسجلة</div><div class="v green">${fmt(totalBooked)}</div></div>
-          <div class="calc-res-box"><div class="k">أرباح محققة</div><div class="v green">${fmt(totalRealized)}</div></div>
-          <div class="calc-res-box"><div class="k">أرباح متوقعة لسه</div><div class="v">${fmt(totalPending)}</div></div>
-          <div class="calc-res-box"><div class="k">صافي الربح بعد المصروفات</div><div class="v ${netProfit < 0 ? 'danger' : 'green'}">${fmtNum(netProfit)} ج.م</div></div>
-        </div>
-        <button class="btn btn-soft btn-sm" style="margin-bottom:10px" onclick="exportProfitsCSV()">تصدير سجل الأرباح CSV</button>
-        ${activeProfits.length ? activeProfits.map(p => {
-          const pending = Math.max(0, Number(p.totalProfit || 0) - Number(p.realizedProfit || 0));
-          return `
-            <div class="row">
-              <div style="text-align:right">
-                <strong>${p.customer}</strong> · ${p.product}
-                <div class="muted"><span class="num">${p.date}</span> · محقق: <span class="num">${fmtNum(p.realizedProfit)}</span> · متوقع: <span class="num">${fmtNum(pending)}</span></div>
-              </div>
-              <strong class="num" style="color:var(--primary)">+${fmtNum(p.totalProfit)} ج.م</strong>
-            </div>
-          `;
-        }).join('') : `<div class="muted">لا توجد أرباح مسجلة بعد.</div>`}
-      `;
       document.getElementById('modal').style.display = 'grid';
     }
 
@@ -1240,6 +1207,7 @@
         { type: 'link', tab: 'contracts', ico: '☰', label: 'العقود' },
         { type: 'link', tab: 'customers', ico: '👥', label: 'العملاء' },
         { type: 'section', label: 'الفلوس' },
+        { type: 'link', tab: 'profits-expenses', ico: '📊', label: 'الأرباح والمصروفات' },
         { type: 'link', tab: 'capital', ico: '📈', label: 'رأس المال' },
         { type: 'link', tab: 'vaults', ico: '💳', label: 'الخزن' },
         { type: 'link', tab: 'expenses', ico: '🧾', label: 'المصروفات' },
@@ -1572,7 +1540,8 @@
       const currentMonthExpenses = activeExpenses.filter(e => (e.date || '').slice(0, 7) === currentMonthKey);
       const expTotal = currentMonthExpenses.reduce((s, e) => s + Number(e.amount || 0), 0);
       const expAllTimeTotal = activeExpenses.reduce((s, e) => s + Number(e.amount || 0), 0);
-      const netProfit = realizedProfit - expAllTimeTotal;
+      const netFromBookedProfit = totalBookedProfit - expAllTimeTotal;
+      const netFromRealizedProfit = realizedProfit - expAllTimeTotal;
       const inContractsPct = capTotal ? Math.min(100, (workingCap / capTotal) * 100) : 0;
       const profitRatio = workingCap ? ((totalBookedProfit / workingCap) * 100).toFixed(1) : '0.0';
       const collectedPct = totalInst ? Math.round((totalPaid / totalInst) * 100) : 0;
@@ -1610,7 +1579,62 @@
 
       const v = document.getElementById('view');
 
-      if (state.tab === 'customer-details') {
+      if (state.tab === 'profits-expenses') {
+        const vaultName = id => (state.vaults.find(x => x.id === id) || {}).name || 'الخزنة (كاش)';
+        v.innerHTML = `
+          <div>
+            <h1 class="exp-title">الأرباح والمصروفات</h1>
+            <div class="exp-desc">أرباح العقود بتتسجل تلقائيًا أول ما تفتح عقد تقسيط جديد، والمصروفات بتتخصم منها عشان يظهر صافي الربح.</div>
+            <div class="exp-cap-row">
+              <button class="pill-link" onclick="go('new-contract')">+ عقد جديد</button>
+              <button class="pill-link" onclick="go('expenses')">+ مصروف جديد</button>
+              <button class="pill-link" onclick="exportProfitsCSV()">تصدير الأرباح CSV</button>
+            </div>
+          </div>
+
+          <div class="exp-stats">
+            <div class="exp-stat"><div class="lbl">أرباح العقود المسجلة</div><div class="val green">${fmt(totalBookedProfit)}</div></div>
+            <div class="exp-stat"><div class="lbl">المصروفات (النشطة)</div><div class="val red">- ${fmtNum(expAllTimeTotal)} ج.م</div></div>
+            <div class="exp-stat"><div class="lbl">صافي الربح (من الإجمالي)</div><div class="val ${netFromBookedProfit < 0 ? 'red' : 'green'}">${fmtNum(netFromBookedProfit)} ج.م</div></div>
+            <div class="exp-stat"><div class="lbl">صافي الربح (المحقق فقط)</div><div class="val ${netFromRealizedProfit < 0 ? 'red' : 'green'}">${fmtNum(netFromRealizedProfit)} ج.م</div></div>
+          </div>
+
+          <div class="exp-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <h2 class="exp-card-title" style="margin:0">أرباح العقود (<span class="num">${activeProfits.length}</span>)</h2>
+              <span class="muted">متوقع: <strong class="num">${fmtNum(expProfit)}</strong></span>
+            </div>
+            ${activeProfits.length ? activeProfits.map(p => {
+              const pending = Math.max(0, Number(p.totalProfit || 0) - Number(p.realizedProfit || 0));
+              return `
+                <div class="exp-item" onclick="openSchedule('${p.contractId}')" style="cursor:pointer">
+                  <strong class="num" style="color:var(--primary)">+ ${fmtNum(p.totalProfit)} ج.م</strong>
+                  <div style="flex:1">
+                    <div class="exp-main">${p.customer} · ${p.product}</div>
+                    <div class="exp-meta">${formatDateAr(p.date)} · محقق: <span class="num">${fmtNum(p.realizedProfit)}</span> · متوقع: <span class="num">${fmtNum(pending)}</span></div>
+                  </div>
+                </div>
+              `;
+            }).join('') : `<div class="muted">لا توجد أرباح عقود مسجلة بعد.</div>`}
+          </div>
+
+          <div class="exp-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <h2 class="exp-card-title" style="margin:0">المصروفات المخصومة (<span class="num">${state.expenses.length}</span>)</h2>
+              <button class="pill-link" style="background:none;padding:0" onclick="go('expenses')">إدارة المصروفات ←</button>
+            </div>
+            ${state.expenses.length ? state.expenses.map(e => `
+              <div class="exp-item ${e.cancelled ? 'cancelled' : ''}">
+                <button class="exp-cancel-btn" onclick="toggleExpenseCancel('${e.id}')">${e.cancelled ? 'اتلغى' : 'إلغاء'}</button>
+                <div style="flex:1">
+                  <div class="exp-main">- ${fmt(e.amount)} · ${e.type}</div>
+                  <div class="exp-meta">${formatDateAr(e.date)} · ${vaultName(e.vaultId)}${e.note ? ' · ' + e.note : ''}</div>
+                </div>
+              </div>
+            `).join('') : `<div class="muted">لا توجد مصروفات مسجلة بعد.</div>`}
+          </div>
+        `;
+      } else if (state.tab === 'customer-details') {
         const cu = state.customers.find(x => x.id === state.selectedCustomerId) || state.customers[0];
         if (!cu) { go('customers'); return; }
         const cList = state.contracts.filter(c => c.customerId === cu.id || c.customer === cu.name);
@@ -1824,8 +1848,8 @@
         v.innerHTML = `
           <div>
             <h1 class="exp-title">المصروفات</h1>
-            <div class="exp-desc">سجّل مصاريف الشغل (إعلانات، شحن، إيجار...). بتتخصم من السيولة، والداشبورد بيحسب صافي الربح بعدها. السحب الشخصي سجّله في رأس المال.</div>
-            <div class="exp-cap-row"><button class="pill-link" onclick="go('capital')">رأس المال ←</button></div>
+            <div class="exp-desc">سجّل مصاريف الشغل (إعلانات، شحن، إيجار...). بتتخصم من السيولة والأرباح، وبيظهر صافي الربح في خانة الأرباح والمصروفات.</div>
+            <div class="exp-cap-row"><button class="pill-link" onclick="go('profits-expenses')">الأرباح والمصروفات ←</button><button class="pill-link" onclick="go('capital')">رأس المال ←</button></div>
           </div>
           <div class="exp-stats">
             <div class="exp-stat"><div class="lbl">أكبر بند الشهر ده</div><div class="val" style="text-align:right;direction:rtl">${topType ? topType[0] : '—'}</div></div>
@@ -1890,7 +1914,7 @@
         const ledgerCount = Math.max(state.ledger.length, 17);
         v.innerHTML = `
           <div>
-            <div class="cap-top"><h1 class="cap-title">رأس المال</h1><div class="col-actions"><button class="pill-link" onclick="go('vaults')">الخزن ←</button><button class="pill-link" onclick="go('expenses')">المصروفات ←</button></div></div>
+            <div class="cap-top"><h1 class="cap-title">رأس المال</h1><div class="col-actions"><button class="pill-link" onclick="go('vaults')">الخزن ←</button><button class="pill-link" onclick="go('profits-expenses')">الأرباح والمصروفات ←</button></div></div>
             <div class="cap-desc">سجّل كل فلوس بتحطها في الشغل أو بتسحبها منه، والداشبورد بيحسب السيولة ورأس المال العامل لوحده.</div>
           </div>
           <div class="cap-stats">
@@ -2052,7 +2076,7 @@
           <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">كلّم مين النهارده</strong><button class="pill-link" style="background:none;padding:0" onclick="go('collections')">كل التحصيل ←</button></div><div class="muted" style="margin-top:7px">${callList.length?callList.map(x=>`<div class="row"><strong>${fmt(x.amt)}</strong><span>${x.customer} · ${x.tag}</span></div>`).join(''):'مفيش حد عليه قسط النهارده ولا متأخر.'}</div></div>
           <div class="card"><strong style="font-size:14px;display:block;text-align:right">آخر الدفعات</strong><div class="muted" style="margin-top:7px">${state.payments.filter(p=>p.kind!=='cost').length?state.payments.filter(p=>p.kind!=='cost').slice(0,5).map(p=>`<div class="row"><strong class="num">+ ${fmtNum(p.amount)} ج.م</strong><span>${p.customer} · <span class="num">${p.date}</span></span></div>`).join(''):'لسه مفيش دفعات.'}</div></div>
           <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">فلوسك فين</strong><button class="pill-link" style="background:none;padding:0" onclick="go('capital')">رأس المال ←</button></div><div class="progress"><div class="seg-green" style="width:${inContractsPct}%"></div><div class="seg-gold" style="width:${Math.max(0,100-inContractsPct)}%"></div></div><div class="row"><strong>${fmt(capTotal)}</strong><span>إجمالي رأس المال</span></div><div class="row"><strong>${fmt(workingCap)}</strong><span>رأس المال العامل <button class="qmark" onclick="showTip('إجمالي تكلفة الأجهزة/المنتجات في العقود النشطة.')">?</button></span></div><div class="row"><strong>${fmt(liqTotal)}</strong><span>السيولة المتاحة <button class="qmark" onclick="showTip('مجموع أرصدة الخزن والمحافظ المتاحة.')">?</button></span></div><div class="row"><strong class="num">${profitRatio}%</strong><span>نسبة الربح من رأس المال العامل</span></div></div>
-          <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">أرباحك من أول ما بدأت</strong><div style="display:flex;gap:8px;align-items:center"><button class="pill-link" style="background:none;padding:0" onclick="openProfitsModal()">سجل الأرباح</button><button class="pill-link" style="background:none;padding:0" onclick="go('expenses')">المصروفات ←</button></div></div><div class="row"><strong>${fmt(totalBookedProfit)}</strong><span>إجمالي الأرباح المسجلة</span></div><div class="row"><strong>${fmt(realizedProfit)}</strong><span>أرباح محققة</span></div><div class="row"><strong>${fmt(expAllTimeTotal)}</strong><span>المصروفات</span></div><div class="row"><strong class="num ${netProfit < 0 ? 'danger' : ''}">${fmtNum(netProfit)} ج.م</strong><span>صافي الربح</span></div><div class="row"><strong>${fmt(expProfit)}</strong><span>أرباح متوقعة لسه</span></div></div>
+          <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">أرباحك من أول ما بدأت</strong><button class="pill-link" style="background:none;padding:0" onclick="go('profits-expenses')">الأرباح والمصروفات ←</button></div><div class="row"><strong>${fmt(totalBookedProfit)}</strong><span>إجمالي الأرباح المسجلة</span></div><div class="row"><strong>${fmt(realizedProfit)}</strong><span>أرباح محققة</span></div><div class="row"><strong>${fmt(expAllTimeTotal)}</strong><span>المصروفات</span></div><div class="row"><strong class="num ${netFromBookedProfit < 0 ? 'danger' : ''}">${fmtNum(netFromBookedProfit)} ج.م</strong><span>صافي الربح</span></div><div class="row"><strong>${fmt(expProfit)}</strong><span>أرباح متوقعة لسه</span></div></div>
           <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">أقساطك</strong><button class="pill-link" style="background:none;padding:0" onclick="go('contracts')"><span class="num">${state.contracts.length}</span> عقد نشط ←</button></div><div class="progress"><div class="seg-green" style="width:${collectedPct}%"></div></div><div class="row"><strong>${fmt(totalInst)}</strong><span>إجمالي الأقساط</span></div><div class="row"><strong>${fmt(totalPaid)}</strong><span>المحصّل</span></div><div class="row"><strong>${fmt(totalInst-totalPaid)}</strong><span>الباقي</span></div><div class="row"><strong>${fmt(totalDown)}</strong><span>المقدمات المدفوعة</span></div></div>
           <div class="card"><strong style="font-size:14px;display:block;text-align:right">الباقي حسب التأخير</strong><div class="progress"><div class="seg-green" style="width:100%"></div></div><div class="row"><strong>${fmt(notDueAmt)} <span class="muted">(<span class="num">${notDueCount}</span> قسط)</span></strong><span><span class="dot green"></span> لسه ما جاش معاده</span></div></div>
           <div class="card"><strong style="font-size:14px;display:block;text-align:right">التحصيل آخر 6 شهور</strong><div class="chart-6">${last6.map(m=>`<div class="bar-col"><div class="bar-val">${m.amt?fmtNum(m.amt):''}</div><div class="bar-fill green" style="height:${Math.max(4,(m.amt/max6)*78)}px"></div></div>`).join('')}</div><div class="bar-labels-6">${last6.map(m=>`<div>${m.label}</div>`).join('')}</div></div>
