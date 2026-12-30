@@ -303,7 +303,7 @@
   </div>
 
   <script>
-    const KEY = 'qest_book_v28';
+    const KEY = 'qest_book_v30';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
     const fmt = n => fmtNum(n) + ' ج.م';
     const today = () => new Date().toISOString().slice(0, 10);
@@ -397,7 +397,7 @@
     function toggleLimit() { state.unlimited = !state.unlimited; save(); render(); }
     function toggleLang() { document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl'; }
     function resetDemo() {
-      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28'].forEach(k => localStorage.removeItem(k));
+      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30'].forEach(k => localStorage.removeItem(k));
       state = structuredClone(defaultState);
       save();
       openDrawer(false);
@@ -610,8 +610,11 @@
       const totalCashSales = state.contracts.reduce((s, c) => s + c.cash, 0);
       const workingCap = state.contracts.reduce((s, c) => s + (c.cost || c.cash), 0);
       const expProfit = Math.max(totalInst - workingCap, 0);
+      const currentMonthKey = today().slice(0, 7);
       const activeExpenses = state.expenses.filter(e => !e.cancelled);
-      const expTotal = activeExpenses.reduce((s, e) => s + e.amount, 0);
+      const currentMonthExpenses = activeExpenses.filter(e => (e.date || '').slice(0, 7) === currentMonthKey);
+      const expTotal = currentMonthExpenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const expAllTimeTotal = activeExpenses.reduce((s, e) => s + Number(e.amount || 0), 0);
       const inContractsPct = capTotal ? Math.min(100, (workingCap / capTotal) * 100) : 0;
       const profitRatio = workingCap ? ((expProfit / workingCap) * 100).toFixed(1) : '0.0';
       const collectedPct = totalInst ? Math.round((totalPaid / totalInst) * 100) : 0;
@@ -652,9 +655,10 @@
 
       if (state.tab === 'expenses') {
         const byType = {};
-        activeExpenses.forEach(e => { byType[e.type] = (byType[e.type] || 0) + Number(e.amount || 0); });
+        currentMonthExpenses.forEach(e => { byType[e.type] = (byType[e.type] || 0) + Number(e.amount || 0); });
         const topType = Object.entries(byType).sort((a, b) => b[1] - a[1])[0];
         const topLabel = topType ? topType[0] : '—';
+        const vaultName = id => (state.vaults.find(x => x.id === id) || {}).name || 'الخزنة (كاش)';
 
         v.innerHTML = `
           <div>
@@ -700,7 +704,7 @@
               <div class="exp-item ${e.cancelled ? 'cancelled' : ''}">
                 <div>
                   <div class="exp-main">- ${fmt(e.amount)} · ${e.type}</div>
-                  <div class="exp-meta">${formatDateAr(e.date)}${e.note ? ' · ' + e.note : ''}</div>
+                  <div class="exp-meta">${formatDateAr(e.date)} · ${vaultName(e.vaultId)}${e.note ? ' · ' + e.note : ''}</div>
                 </div>
                 <button class="exp-cancel-btn" onclick="toggleExpenseCancel('${e.id}')">${e.cancelled ? 'اتلغى' : 'إلغاء'}</button>
               </div>
@@ -1046,7 +1050,7 @@
           <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><button class="pill-link" style="background:none;padding:0" onclick="go('collections')">كل التحصيل ←</button><strong style="font-size:20px">كلّم مين النهارده</strong></div><div class="muted" style="margin-top:10px">${callList.length?callList.map(x=>`<div class="row"><strong>${fmt(x.amt)}</strong><span>${x.customer} · ${x.tag}</span></div>`).join(''):'مفيش حد عليه قسط النهارده ولا متأخر.'}</div></div>
           <div class="card"><strong style="font-size:20px">آخر الدفعات</strong><div class="muted" style="margin-top:10px">${state.payments.length?state.payments.slice(0,5).map(p=>`<div class="row"><strong>+ ${fmt(p.amount)}</strong><span>${p.customer} · ${p.date}</span></div>`).join(''):'لسه مفيش دفعات.'}</div></div>
           <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><button class="pill-link" style="background:none;padding:0" onclick="go('capital')">رأس المال ←</button><strong style="font-size:20px">فلوسك فين</strong></div><div class="progress"><div class="seg-green" style="width:${inContractsPct}%"></div><div class="seg-gold" style="width:${Math.max(0,100-inContractsPct)}%"></div></div><div class="row"><strong>${fmt(capTotal)}</strong><span>إجمالي رأس المال</span></div><div class="row"><strong>${fmt(workingCap)}</strong><span>رأس المال العامل <button class="qmark" onclick="showTip('إجمالي تكلفة الأجهزة/المنتجات في العقود النشطة.')">?</button></span></div><div class="row"><strong>${fmt(liqTotal)}</strong><span>السيولة المتاحة <button class="qmark" onclick="showTip('مجموع أرصدة الخزن والمحافظ المتاحة.')">?</button></span></div><div class="row"><strong>${profitRatio}%</strong><span>نسبة الربح من رأس المال العامل</span></div></div>
-          <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><button class="pill-link" style="background:none;padding:0" onclick="go('expenses')">المصروفات ←</button><strong style="font-size:20px">أرباحك من أول ما بدأت</strong></div><div class="row"><strong>${fmt(0)}</strong><span>أرباح محققة</span></div><div class="row"><strong>${fmt(expTotal)}</strong><span>المصروفات</span></div><div class="row"><strong>${fmt(0-expTotal)}</strong><span>صافي الربح</span></div><div class="row"><strong>${fmt(expProfit)}</strong><span>أرباح متوقعة لسه</span></div></div>
+          <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><button class="pill-link" style="background:none;padding:0" onclick="go('expenses')">المصروفات ←</button><strong style="font-size:20px">أرباحك من أول ما بدأت</strong></div><div class="row"><strong>${fmt(0)}</strong><span>أرباح محققة</span></div><div class="row"><strong>${fmt(expAllTimeTotal)}</strong><span>المصروفات</span></div><div class="row"><strong>${fmt(0-expAllTimeTotal)}</strong><span>صافي الربح</span></div><div class="row"><strong>${fmt(expProfit)}</strong><span>أرباح متوقعة لسه</span></div></div>
           <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><button class="pill-link" style="background:none;padding:0" onclick="go('contracts')">${state.contracts.length} عقد نشط ←</button><strong style="font-size:20px">أقساطك</strong></div><div class="progress"><div class="seg-green" style="width:${collectedPct}%"></div></div><div class="row"><strong>${fmt(totalInst)}</strong><span>إجمالي الأقساط</span></div><div class="row"><strong>${fmt(totalPaid)}</strong><span>المحصّل</span></div><div class="row"><strong>${fmt(totalInst-totalPaid)}</strong><span>الباقي</span></div><div class="row"><strong>${fmt(totalDown)}</strong><span>المقدمات المدفوعة</span></div></div>
           <div class="card"><strong style="font-size:20px">الباقي حسب التأخير</strong><div class="progress"><div class="seg-green" style="width:100%"></div></div><div class="row"><strong>${fmt(notDueAmt)} <span class="muted">(${notDueCount} قسط)</span></strong><span><span class="dot green"></span> لسه ما جاش معاده</span></div></div>
           <div class="card"><strong style="font-size:20px">التحصيل آخر 6 شهور</strong><div class="chart-6">${last6.map(m=>`<div class="bar-col"><div class="bar-val">${m.amt?fmtNum(m.amt):''}</div><div class="bar-fill green" style="height:${Math.max(4,(m.amt/max6)*95)}px"></div></div>`).join('')}</div><div class="bar-labels-6">${last6.map(m=>`<div>${m.label}</div>`).join('')}</div></div>
