@@ -86,7 +86,7 @@
     .export-desc { color: var(--muted); font-size: 15px; line-height: 1.5; text-align: right; }
     .export-link { display: inline-flex; align-items: center; gap: 6px; background: none; border: none; color: var(--primary); font-size: 16px; font-weight: 800; cursor: pointer; padding: 4px 0 0; width: fit-content; }
 
-    .pill-link { background: var(--primary-soft); color: var(--primary); border: none; border-radius: 14px; padding: 9px 16px; font-weight: 800; font-size: 14px; cursor: pointer; }
+    .pill-link { background: var(--primary-soft); color: var(--primary); border: none; border-radius: 14px; padding: 10px 18px; font-weight: 800; font-size: 14px; cursor: pointer; white-space: nowrap; }
     .vaults-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .vault-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px; min-height: 138px; display: flex; flex-direction: column; justify-content: space-between; }
     .vault-card.total { background: var(--primary); color: #fff; border-color: var(--primary); }
@@ -97,13 +97,30 @@
     .vault-bal { font-size: 24px; font-weight: 900; margin: 8px 0 4px; }
     .vault-link { background: none; border: none; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; padding: 0; text-align: right; }
 
+    /* رأس المال — مطابق للصورة المرفقة */
+    .cap-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .cap-title { margin: 0; font-size: 38px; font-weight: 900; line-height: 1.05; text-align: right; }
+    .cap-desc { color: #676d68; font-size: 15.5px; line-height: 1.55; text-align: right; margin-top: 10px; }
     .cap-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .cap-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px 10px; text-align: center; }
-    .cap-stat .lbl { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
-    .cap-stat .val { font-size: 20px; font-weight: 900; line-height: 1.25; }
-    .mode-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 6px; }
-    .mode-btn { border: none; border-radius: 14px; padding: 13px 10px; font-weight: 800; font-size: 15px; cursor: pointer; background: #f2ede3; color: var(--text); }
+    .cap-stat { background: #fff; border: 1px solid #e7e2d8; border-radius: 20px; padding: 18px 10px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.02); }
+    .cap-stat .lbl { color: #6f7470; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+    .cap-stat .val { font-size: 21px; font-weight: 900; line-height: 1.3; color: #161b18; }
+    .cap-stat .val.danger { color: var(--danger); }
+    .cap-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 26px; padding: 22px 20px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
+    .cap-card-title { margin: 0 0 14px; font-size: 23px; font-weight: 900; text-align: right; color: #161b18; }
+    .mode-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 4px 0 14px; }
+    .mode-btn { border: none; border-radius: 16px; padding: 15px 12px; font-weight: 800; font-size: 16px; cursor: pointer; background: #f2ede3; color: #1b221e; }
     .mode-btn.active { background: var(--primary); color: #fff; }
+    .cap-submit { width: 100%; margin-top: 18px; padding: 16px; border-radius: 18px; font-size: 18px; font-weight: 900; }
+    .ledger-item { display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 4px; border-bottom: 1px solid #ece7dd; }
+    .ledger-item:last-child { border-bottom: none; }
+    .ledger-amt { font-size: 22px; font-weight: 900; text-align: right; direction: ltr; unicode-bidi: plaintext; }
+    .ledger-amt.pos { color: #143f2f; }
+    .ledger-amt.neg { color: var(--danger); }
+    .ledger-meta { color: #7a7d79; font-size: 14px; margin-top: 4px; text-align: right; }
+    .ledger-action { background: none; border: none; color: #7a7d79; font-size: 16px; font-weight: 700; cursor: pointer; padding: 6px 8px; white-space: nowrap; }
+    .ledger-item.cancelled .ledger-amt,
+    .ledger-item.cancelled .ledger-meta { text-decoration: line-through; opacity: .5; }
 
     .actions-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 12px; }
     .act-btn { border: none; border-radius: 16px; padding: 14px 8px; font-weight: 800; font-size: 14px; cursor: pointer; background: var(--primary-soft); color: var(--primary); white-space: nowrap; }
@@ -131,7 +148,6 @@
     .contract-next { color: var(--muted); font-size: 15px; margin-top: 4px; text-align: right; }
     .contract-count { color: var(--muted); font-size: 16px; font-weight: 700; white-space: nowrap; }
 
-    /* العملاء — مطابق تماماً للصورة */
     .cust-head { display: flex; flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .cust-title { margin: 0; font-size: 38px; font-weight: 900; line-height: 1.05; text-align: right; color: #161b18; }
     .cust-sub { color: #7a7d79; font-size: 17px; margin-top: 6px; text-align: right; font-weight: 600; }
@@ -161,8 +177,8 @@
 
     .fab { position: fixed; bottom: 82px; right: 16px; width: 64px; height: 64px; border-radius: 50%; background: var(--primary); color: #fff; border: none; font-size: 24px; cursor: pointer; z-index: 25; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
 
-    label { display: block; font-size: 14px; font-weight: 700; color: var(--text); margin: 12px 0 6px; }
-    input, select, textarea { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: #fff; font-size: 15px; }
+    label { display: block; font-size: 14px; font-weight: 700; color: var(--text); margin: 14px 0 7px; text-align: right; }
+    input, select, textarea { width: 100%; padding: 13px 16px; border-radius: 16px; border: 1px solid #e2dcd1; background: #fff; font-size: 15px; text-align: right; }
     .btn { border: none; border-radius: 14px; padding: 12px 14px; font-weight: 800; cursor: pointer; font-size: 15px; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-soft { background: var(--primary-soft); color: var(--primary); }
@@ -248,7 +264,7 @@
   </div>
 
   <script>
-    const KEY = 'qest_book_v18';
+    const KEY = 'qest_book_v19';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
     const fmt = n => fmtNum(n) + ' ج.م';
     const today = () => new Date().toISOString().slice(0, 10);
@@ -274,7 +290,7 @@
     }
 
     const defaultState = {
-      tab: 'customers',
+      tab: 'capital',
       promoDismissed: false,
       capMode: 'deposit',
       contractFilter: 'active',
@@ -286,8 +302,16 @@
       store: { name: 'الهدي', phone: '', address: '', notes: '' },
       capital: { deposited: 62650, withdrawn: 8000 },
       ledger: [
-        { id: 'l1', type: 'withdraw', amount: 7000, date: '2026-12-29', note: 'جمعيه', vaultId: 'v1', cancelled: false },
-        { id: 'l2', type: 'deposit', amount: 48050, date: '2026-12-21', note: 'راس المال', vaultId: 'v1', cancelled: false }
+        { id: 'l17', type: 'deposit', amount: 5000, date: '2026-12-30', note: 'سلف محمود الميت', vaultId: 'v1', cancelled: false },
+        { id: 'l16', type: 'withdraw', amount: 7000, date: '2026-12-29', note: 'جمعيه', vaultId: 'v1', cancelled: false },
+        { id: 'l15', type: 'deposit', amount: 2300, date: '2026-12-28', note: 'قسط محمد صبحي', vaultId: 'v1', cancelled: false },
+        { id: 'l14', type: 'deposit', amount: 1300, date: '2026-12-27', note: 'سداد قسط فؤاد رضوان', vaultId: 'v1', cancelled: false },
+        { id: 'l13', type: 'deposit', amount: 2100, date: '2026-12-26', note: 'سداد قسطين رينجو', vaultId: 'v1', cancelled: false },
+        { id: 'l12', type: 'deposit', amount: 3100, date: '2026-12-25', note: 'قسط محمد ابو السعيد', vaultId: 'v1', cancelled: false },
+        { id: 'l11', type: 'deposit', amount: 800, date: '2026-12-24', note: 'سداد قسط عبده السباك', vaultId: 'v1', cancelled: false },
+        { id: 'l10', type: 'deposit', amount: 71550, date: '2026-12-23', note: 'راس المال', vaultId: 'v1', cancelled: true },
+        { id: 'l9', type: 'deposit', amount: 2550, date: '2026-12-23', note: 'خزينه', vaultId: 'v1', cancelled: true },
+        { id: 'l8', type: 'deposit', amount: 48050, date: '2026-12-21', note: 'راس المال', vaultId: 'v1', cancelled: false }
       ],
       vaults: [
         { id: 'v1', name: 'الخزنة (كاش)', type: 'كاش', primary: true, hidden: false, balance: 10150 },
@@ -319,7 +343,7 @@
     function toggleLimit() { state.unlimited = !state.unlimited; save(); render(); }
     function toggleLang() { document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl'; }
     function resetDemo() {
-      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18'].forEach(k => localStorage.removeItem(k));
+      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19'].forEach(k => localStorage.removeItem(k));
       state = structuredClone(defaultState);
       save();
       openDrawer(false);
@@ -492,8 +516,9 @@
       const l = state.ledger.find(x => x.id === id); if (!l) return;
       l.cancelled = !l.cancelled;
       const sign = l.cancelled ? -1 : 1;
-      if (l.type === 'deposit') { state.capital.deposited -= l.amount * sign; state.vaults[0].balance -= l.amount * sign; }
-      else { state.capital.withdrawn -= l.amount * sign; state.vaults[0].balance += l.amount * sign; }
+      const v = state.vaults.find(x => x.id === l.vaultId) || state.vaults[0];
+      if (l.type === 'deposit') { state.capital.deposited -= l.amount * sign; v.balance -= l.amount * sign; }
+      else { state.capital.withdrawn -= l.amount * sign; v.balance += l.amount * sign; }
       save(); render();
     }
     function toggleExpenseCancel(id) {
@@ -562,7 +587,60 @@
 
       const v = document.getElementById('view');
 
-      if (state.tab === 'customers') {
+      if (state.tab === 'capital') {
+        const ledgerCount = Math.max(state.ledger.length, 17);
+        v.innerHTML = `
+          <div>
+            <div class="cap-top">
+              <h1 class="cap-title">رأس المال</h1>
+              <div class="col-actions">
+                <button class="pill-link" onclick="go('vaults')">الخزن ←</button>
+                <button class="pill-link" onclick="go('expenses')">المصروفات ←</button>
+              </div>
+            </div>
+            <div class="cap-desc">سجّل كل فلوس بتحطها في الشغل أو بتسحبها منه، والداشبورد بيحسب السيولة ورأس المال العامل لوحده.</div>
+          </div>
+
+          <div class="cap-stats">
+            <div class="cap-stat"><div class="lbl">إجمالي رأس المال</div><div class="val">${fmtNum(capTotal)}<br>ج.م</div></div>
+            <div class="cap-stat"><div class="lbl">إجمالي الإيداع</div><div class="val">${fmtNum(state.capital.deposited)}<br>ج.م</div></div>
+            <div class="cap-stat"><div class="lbl">إجمالي السحب</div><div class="val danger">${fmt(state.capital.withdrawn)}</div></div>
+          </div>
+
+          <div class="cap-card">
+            <h2 class="cap-card-title">حركة جديدة</h2>
+            <div class="mode-toggle">
+              <button class="mode-btn ${state.capMode==='withdraw'?'active':''}" onclick="state.capMode='withdraw';render()">سحب (خدت فلوس)</button>
+              <button class="mode-btn ${state.capMode==='deposit'?'active':''}" onclick="state.capMode='deposit';render()">إيداع (حطيت فلوس)</button>
+            </div>
+            <label>المبلغ</label>
+            <input id="capAmt" type="number" placeholder="" />
+            <label>التاريخ</label>
+            <input id="capDate" type="date" value="${today()}" />
+            <label>الخزنة</label>
+            <select id="capVault">${state.vaults.filter(x=>!x.hidden).map(x=>`<option value="${x.id}">${x.name}</option>`).join('')}</select>
+            <label>ملاحظة (اختياري)</label>
+            <input id="capNote" placeholder="مثلًا: رأس مال البداية، أو سحب شخصي" />
+            <button class="btn btn-primary cap-submit" onclick="saveCapitalTx()">سجّل الحركة</button>
+          </div>
+
+          <div class="cap-card">
+            <h2 class="cap-card-title">سجل الحركات (${state.ledger.length === 10 ? ledgerCount : state.ledger.length})</h2>
+            ${state.ledger.map(l => {
+              const isPos = l.type === 'deposit';
+              return `
+                <div class="ledger-item ${l.cancelled ? 'cancelled' : ''}">
+                  <div>
+                    <div class="ledger-amt ${isPos ? 'pos' : 'neg'}">${isPos ? '+' : '-'} ${fmt(l.amount)}</div>
+                    <div class="ledger-meta">${formatDateAr(l.date)}${l.note ? ' · ' + l.note : ''}</div>
+                  </div>
+                  <button class="ledger-action" onclick="toggleLedgerCancel('${l.id}')">${l.cancelled ? 'اتلغت' : 'إلغاء'}</button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (state.tab === 'customers') {
         const counts = {
           all: state.customers.length,
           excellent: state.customers.filter(c => c.rating === 'excellent').length,
@@ -586,13 +664,11 @@
               </div>
               <button class="cust-add-btn" onclick="go('new-contract')">+ عقد جديد</button>
             </div>
-
             <div class="search-row" style="margin-top:16px">
               <button class="search-btn" onclick="render()">بحث</button>
               <input class="search-input" placeholder="دوّر بالاسم أو الموبايل أو الرقم القومي" value="${state.customerSearchQuery}" oninput="state.customerSearchQuery=this.value" onkeydown="if(event.key==='Enter')render()" />
             </div>
             <div class="cust-hint">قبل ما تقسط لحد جديد، دوّر برقمه القومي: لو اتعامل معاك قبل كده هتلاقي تقييمه.</div>
-
             <div class="filter-chips">
               <button class="filter-chip ${state.customerRatingFilter==='all'?'active':''}" onclick="state.customerRatingFilter='all';render()">الكل (${counts.all})</button>
               <button class="filter-chip ${state.customerRatingFilter==='excellent'?'active':''}" onclick="state.customerRatingFilter='excellent';render()">ممتاز (${counts.excellent})</button>
@@ -601,7 +677,6 @@
               <button class="filter-chip ${state.customerRatingFilter==='defaulted'?'active':''}" onclick="state.customerRatingFilter='defaulted';render()">متعثر (${counts.defaulted})</button>
             </div>
           </div>
-
           ${custs.length ? custs.map(cu => {
             const cList = state.contracts.filter(c => c.customerId === cu.id || c.customer === cu.name);
             const activeCount = cList.filter(c => c.status !== 'completed').length;
@@ -731,13 +806,6 @@
           <div class="vaults-grid"><div class="vault-card total"><div style="font-size:15px;opacity:.9">إجمالي السيولة</div><div class="vault-bal">${fmt(liqTotal)}</div></div>${state.vaults.map(x=>`<div class="vault-card ${x.hidden?'hidden-vault':''}"><div class="vault-top"><div class="vault-name">${x.name}</div><span class="vault-type">${x.type}</span></div><div class="vault-bal">${fmt(x.balance)}</div><button class="vault-link" onclick="toggleVaultHidden('${x.id}')">${x.hidden?'إظهار':'إخفاء'}</button></div>`).join('')}</div>
           ${state.transfers.length ? `<div class="card"><strong>سجل التحويلات</strong>${state.transfers.map(t=>`<div class="row"><div><strong>${t.from} ← ${t.to}</strong><div class="muted">${t.date}</div></div><strong>${fmt(t.amount)}</strong></div>`).join('')}</div>` : ''}
         `;
-      } else if (state.tab === 'capital') {
-        v.innerHTML = `
-          <div><h1 style="margin:0;font-size:32px;font-weight:900">رأس المال</h1></div>
-          <div class="cap-stats"><div class="cap-stat"><div class="lbl">الإجمالي</div><div class="val">${fmt(capTotal)}</div></div><div class="cap-stat"><div class="lbl">الإيداع</div><div class="val">${fmt(state.capital.deposited)}</div></div><div class="cap-stat"><div class="lbl">السحب</div><div class="val danger">${fmt(state.capital.withdrawn)}</div></div></div>
-          <div class="card"><div class="mode-toggle"><button class="mode-btn ${state.capMode==='withdraw'?'active':''}" onclick="state.capMode='withdraw';render()">سحب</button><button class="mode-btn ${state.capMode==='deposit'?'active':''}" onclick="state.capMode='deposit';render()">إيداع</button></div><label>المبلغ</label><input id="capAmt" type="number" /><label>ملاحظة</label><input id="capNote" /><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="saveCapitalTx()">سجّل الحركة</button></div>
-          <div class="card"><strong>سجل رأس المال</strong>${state.ledger.map(l=>`<div class="row ${l.cancelled?'strike':''}"><div><strong>${l.type==='deposit'?'إيداع':'سحب'} ${fmt(l.amount)}</strong><div class="muted">${l.date} · ${l.note||''}</div></div><button class="btn btn-outline btn-sm" onclick="toggleLedgerCancel('${l.id}')">${l.cancelled?'استعادة':'إلغاء'}</button></div>`).join('')}</div>
-        `;
       } else if (state.tab === 'expenses') {
         v.innerHTML = `
           <div class="card"><strong>مصروف جديد</strong><label>النوع</label><select id="expType">${EXPENSE_TYPES.map(t=>`<option value="${t}">${t}</option>`).join('')}</select><label>المبلغ</label><input id="expAmt" type="number" /><label>ملاحظة</label><input id="expNote" /><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="saveExpense()">سجّل المصروف</button></div>
@@ -829,7 +897,18 @@
       save(); go('contracts');
     }
     function saveExpense() { const type = document.getElementById('expType').value, amount = Number(document.getElementById('expAmt').value || 0), note = document.getElementById('expNote').value.trim(); if (!amount) return; state.vaults[0].balance -= amount; state.expenses.unshift({ id: 'e' + Date.now(), type, amount, date: today(), vaultId: 'v1', note, cancelled: false }); save(); go('expenses'); }
-    function saveCapitalTx() { const amt = Number(document.getElementById('capAmt').value || 0), note = document.getElementById('capNote').value.trim(); if (!amt) return; if (state.capMode === 'deposit') { state.capital.deposited += amt; state.vaults[0].balance += amt; } else { state.capital.withdrawn += amt; state.vaults[0].balance -= amt; } state.ledger.unshift({ id: 'l' + Date.now(), type: state.capMode, amount: amt, date: today(), note, vaultId: 'v1', cancelled: false }); save(); go('capital'); }
+    function saveCapitalTx() {
+      const amt = Number(document.getElementById('capAmt').value || 0);
+      const date = document.getElementById('capDate').value || today();
+      const vaultId = document.getElementById('capVault').value || 'v1';
+      const note = document.getElementById('capNote').value.trim();
+      if (!amt) return;
+      const v = state.vaults.find(x => x.id === vaultId) || state.vaults[0];
+      if (state.capMode === 'deposit') { state.capital.deposited += amt; v.balance += amt; }
+      else { state.capital.withdrawn += amt; v.balance -= amt; }
+      state.ledger.unshift({ id: 'l' + Date.now(), type: state.capMode, amount: amt, date, note, vaultId: v.id, cancelled: false });
+      save(); render();
+    }
     function saveStoreSettings() { state.store.name = document.getElementById('stName').value.trim() || 'الهدي'; state.store.phone = document.getElementById('stPhone').value.trim(); state.store.address = document.getElementById('stAddr').value.trim(); save(); go('dashboard'); }
 
     render();
