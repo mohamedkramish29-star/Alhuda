@@ -54,7 +54,6 @@
     .row:last-child { border-bottom: none; }
     .muted { color: var(--muted); font-size: 13px; }
     .danger { color: var(--danger); }
-    .strike { text-decoration: line-through; opacity: .55; }
 
     .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
     .dot.gold { background: var(--warn); }
@@ -335,7 +334,7 @@
   </div>
 
   <script>
-    const KEY = 'qest_book_v31';
+    const KEY = 'qest_book_v32';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
     const fmt = n => fmtNum(n) + ' ج.م';
     const today = () => new Date().toISOString().slice(0, 10);
@@ -431,7 +430,7 @@
     function toggleLimit() { state.unlimited = !state.unlimited; save(); render(); }
     function toggleLang() { document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl'; }
     function resetDemo() {
-      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30','qest_book_v31'].forEach(k => localStorage.removeItem(k));
+      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30','qest_book_v31','qest_book_v32'].forEach(k => localStorage.removeItem(k));
       state = structuredClone(defaultState);
       save();
       openDrawer(false);
@@ -594,10 +593,55 @@
       }
       alert('تم نسخ العرض:\n' + lines);
     }
-    function updateCalcRate(months, val) {
-      state.calc.rates[months] = val;
+
+    function syncCalcLive() {
+      const calc = state.calc;
+      const curRateEl = document.getElementById('calcMainRate');
+      if (curRateEl) curRateEl.value = calc.rates[calc.months] ?? '';
+
+      const resBox = document.getElementById('calcResultBody');
+      if (resBox) {
+        const res = computeCalc(calc.months, calc.rates[calc.months] ?? 0);
+        resBox.innerHTML = res ? `
+          <div class="calc-res-grid">
+            <div class="calc-res-box"><div class="k">المقدم</div><div class="v">${fmt(res.down)}</div></div>
+            <div class="calc-res-box"><div class="k">القسط الشهري</div><div class="v green">${fmt(res.monthly)}</div></div>
+            <div class="calc-res-box"><div class="k">الزيادة</div><div class="v">${fmt(res.markup)}</div></div>
+            <div class="calc-res-box"><div class="k">الإجمالي بعد المقدم</div><div class="v">${fmt(res.total)}</div></div>
+            ${res.realProfit !== null ? `<div class="calc-res-box" style="grid-column:span 2"><div class="k">الربح الفعلي التقديري</div><div class="v green">${fmt(res.realProfit)}</div></div>` : ''}
+          </div>
+          <button class="btn btn-primary" style="width:100%;margin-top:14px;padding:14px;border-radius:16px" onclick="copyCalcOffer()">نسخ العرض للعميل</button>
+        ` : `<div class="calc-res-empty">اكتب سعر الكاش</div>`;
+      }
+
+      COMPARE_MONTHS.forEach(m => {
+        const row = document.getElementById('cmpRow_' + m);
+        if (row) row.classList.toggle('selected', Number(calc.months) === m);
+        const inp = document.getElementById('cmpRate_' + m);
+        const rVal = calc.rates[m] ?? '';
+        if (inp && document.activeElement !== inp) inp.value = rVal;
+        const rObj = (rVal !== '' && Number(calc.cash) > 0) ? computeCalc(m, rVal) : null;
+        const totEl = document.getElementById('cmpTotal_' + m);
+        const monEl = document.getElementById('cmpMonthly_' + m);
+        if (totEl) totEl.textContent = rObj ? fmtNum(rObj.total) : '—';
+        if (monEl) monEl.textContent = rObj ? fmtNum(rObj.monthly) : '—';
+      });
+    }
+
+    function setCalcBasis(basis) { state.calc.basis = basis; save(); render(); }
+    function setCalcDownMode(mode) { state.calc.downMode = mode; save(); render(); }
+    function setCalcMonths(m) { state.calc.months = Math.max(1, Number(m || 12)); save(); render(); }
+    function onCalcFieldInput(field, val) {
+      if (field === 'months') state.calc.months = Math.max(1, Number(val || 12));
+      else state.calc[field] = val;
       save();
-      render();
+      syncCalcLive();
+    }
+    function onCalcRateInput(months, val, syncMain = false) {
+      state.calc.rates[months] = val;
+      if (syncMain) state.calc.months = Number(months);
+      save();
+      syncCalcLive();
     }
 
     function addVaultInline() {
@@ -713,7 +757,6 @@
       if (state.tab === 'calculator') {
         const calc = state.calc;
         const curRate = calc.rates[calc.months] ?? '';
-        const res = computeCalc(calc.months, curRate);
 
         v.innerHTML = `
           <div>
@@ -724,52 +767,43 @@
           <div class="calc-card">
             <h2 class="calc-sec-title">الزيادة بتتحسب على</h2>
             <div class="calc-basis-row">
-              <button type="button" class="calc-basis-btn ${calc.basis==='remaining'?'active':''}" onclick="state.calc.basis='remaining';save();render()">الباقي بعد المقدم</button>
-              <button type="button" class="calc-basis-btn ${calc.basis==='cash'?'active':''}" onclick="state.calc.basis='cash';save();render()">سعر الكاش كله</button>
+              <button type="button" class="calc-basis-btn ${calc.basis==='remaining'?'active':''}" onclick="setCalcBasis('remaining')">الباقي بعد المقدم</button>
+              <button type="button" class="calc-basis-btn ${calc.basis==='cash'?'active':''}" onclick="setCalcBasis('cash')">سعر الكاش كله</button>
             </div>
             <div class="calc-example">مثال: جهاز 10,000 ونسبة 12% يبقى سعره بالتقسيط 11,200، والمقدم بيتخصم منه.</div>
 
             <label>المنتج (اختياري)</label>
-            <input placeholder="مثلًا: ثلاجة 16 قدم" value="${calc.product || ''}" oninput="state.calc.product=this.value;save()" />
+            <input placeholder="مثلًا: ثلاجة 16 قدم" value="${calc.product || ''}" oninput="onCalcFieldInput('product', this.value)" />
 
             <label>سعر الكاش</label>
-            <input type="number" placeholder="" value="${calc.cash}" oninput="state.calc.cash=this.value;save();render()" />
+            <input type="number" placeholder="" value="${calc.cash}" oninput="onCalcFieldInput('cash', this.value)" />
 
             <label>تكلفة الشراء (اختياري)</label>
-            <input type="number" placeholder="عشان نحسب ربحك الحقيقي" value="${calc.cost}" oninput="state.calc.cost=this.value;save();render()" />
+            <input type="number" placeholder="عشان نحسب ربحك الحقيقي" value="${calc.cost}" oninput="onCalcFieldInput('cost', this.value)" />
 
             <div class="calc-label-row">
               <label>المقدم</label>
               <div class="calc-mode-pills">
-                <button type="button" class="calc-mode-pill ${calc.downMode==='amount'?'active':''}" onclick="state.calc.downMode='amount';save();render()">مبلغ</button>
-                <button type="button" class="calc-mode-pill ${calc.downMode==='pct'?'active':''}" onclick="state.calc.downMode='pct';save();render()">%</button>
+                <button type="button" class="calc-mode-pill ${calc.downMode==='amount'?'active':''}" onclick="setCalcDownMode('amount')">مبلغ</button>
+                <button type="button" class="calc-mode-pill ${calc.downMode==='pct'?'active':''}" onclick="setCalcDownMode('pct')">%</button>
               </div>
             </div>
-            <input type="number" value="${calc.down}" oninput="state.calc.down=this.value;save();render()" />
+            <input type="number" value="${calc.down}" oninput="onCalcFieldInput('down', this.value)" />
 
             <label>المدة (شهور)</label>
-            <input type="number" value="${calc.months}" oninput="state.calc.months=Math.max(1,Number(this.value||12));save();render()" />
+            <input id="calcMonthsInput" type="number" value="${calc.months}" oninput="onCalcFieldInput('months', this.value)" />
             <div class="calc-presets">
-              ${PRESET_MONTHS.map(m => `<button type="button" class="calc-preset-btn ${Number(calc.months)===m?'active':''}" onclick="state.calc.months=${m};save();render()">${m}</button>`).join('')}
+              ${PRESET_MONTHS.map(m => `<button type="button" class="calc-preset-btn ${Number(calc.months)===m?'active':''}" onclick="setCalcMonths(${m})">${m}</button>`).join('')}
             </div>
 
             <label>نسبة الزيادة على المدة كلها %</label>
-            <input type="number" value="${curRate}" oninput="updateCalcRate(${Number(calc.months)}, this.value)" />
+            <input id="calcMainRate" type="number" value="${curRate}" oninput="onCalcRateInput(Number(state.calc.months), this.value, false)" />
             <div class="calc-hint">النسبة دي للمدة كلها مش في السنة. بتتحفظ على جهازك لكل مدة، فالمرة الجاية تطلعلك لوحدها.</div>
           </div>
 
           <div class="calc-card">
             <h2 class="calc-sec-title">النتيجة</h2>
-            ${res ? `
-              <div class="calc-res-grid">
-                <div class="calc-res-box"><div class="k">المقدم</div><div class="v">${fmt(res.down)}</div></div>
-                <div class="calc-res-box"><div class="k">القسط الشهري</div><div class="v green">${fmt(res.monthly)}</div></div>
-                <div class="calc-res-box"><div class="k">الزيادة</div><div class="v">${fmt(res.markup)}</div></div>
-                <div class="calc-res-box"><div class="k">الإجمالي بعد المقدم</div><div class="v">${fmt(res.total)}</div></div>
-                ${res.realProfit !== null ? `<div class="calc-res-box" style="grid-column:span 2"><div class="k">الربح الفعلي التقديري</div><div class="v green">${fmt(res.realProfit)}</div></div>` : ''}
-              </div>
-              <button class="btn btn-primary" style="width:100%;margin-top:14px;padding:14px;border-radius:16px" onclick="copyCalcOffer()">نسخ العرض للعميل</button>
-            ` : `<div class="calc-res-empty">اكتب سعر الكاش</div>`}
+            <div id="calcResultBody"></div>
           </div>
 
           <div class="calc-card">
@@ -783,19 +817,18 @@
             </div>
             ${COMPARE_MONTHS.map(m => {
               const rVal = calc.rates[m] ?? '';
-              const rObj = (rVal !== '' && Number(calc.cash) > 0) ? computeCalc(m, rVal) : null;
-              const isSel = Number(calc.months) === m;
               return `
-                <div class="cmp-row ${isSel ? 'selected' : ''}">
-                  <div class="cmp-cell">${rObj ? fmtNum(rObj.total) : '—'}</div>
-                  <div class="cmp-cell">${rObj ? fmtNum(rObj.monthly) : '—'}</div>
-                  <div><input class="cmp-rate-input" type="number" value="${rVal}" placeholder="" oninput="updateCalcRate(${m}, this.value)" /></div>
+                <div class="cmp-row ${Number(calc.months)===m?'selected':''}" id="cmpRow_${m}">
+                  <div class="cmp-cell" id="cmpTotal_${m}">—</div>
+                  <div class="cmp-cell" id="cmpMonthly_${m}">—</div>
+                  <div><input class="cmp-rate-input" id="cmpRate_${m}" type="number" value="${rVal}" placeholder="" oninput="onCalcRateInput(${m}, this.value, ${Number(calc.months)===m})" /></div>
                   <div class="cmp-months">${m} شهر</div>
                 </div>
               `;
             }).join('')}
           </div>
         `;
+        syncCalcLive();
       } else if (state.tab === 'expenses') {
         const byType = {};
         currentMonthExpenses.forEach(e => { byType[e.type] = (byType[e.type] || 0) + Number(e.amount || 0); });
