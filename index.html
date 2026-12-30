@@ -142,7 +142,6 @@
     .cd-reschedule-wrap { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 7px; flex-wrap: wrap; }
     .cd-reschedule-btn { background: none; border: none; color: #555c57; font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 2px 0; text-align: right; }
 
-    /* Contract extra cards matching attached screenshots */
     .cd-section-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 18px; padding: 15px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
     .cd-section-title { margin: 0 0 8px; font-size: 16px; font-weight: 900; color: #161b18; text-align: right; }
     .cd-section-desc { color: #6c736d; font-size: 12px; line-height: 1.55; margin: 0 0 10px; text-align: right; }
@@ -152,10 +151,11 @@
     .cd-terms-k { color: #6c736d; font-weight: 700; }
     .cd-terms-v { font-weight: 900; color: #161b18; direction: ltr; unicode-bidi: isolate; text-align: left; }
     .cd-inline-link { background: none; border: none; color: var(--primary); font-size: 12.5px; font-weight: 800; cursor: pointer; padding: 2px 0; text-decoration: underline; text-align: right; display: inline-block; }
-    .cd-payoff-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 8px 0 12px; }
-    .cd-payoff-box { background: #f7f4ee; border-radius: 14px; padding: 12px; }
-    .cd-payoff-box .k { color: #6c736d; font-size: 11.5px; font-weight: 700; text-align: right; margin-bottom: 6px; }
-    .cd-payoff-box .v { font-size: 16px; font-weight: 900; color: #161b18; direction: ltr; unicode-bidi: isolate; text-align: left; }
+    .cd-payoff-stats-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 10px; }
+    .cd-payoff-box { background: #f7f4ee; border-radius: 14px; padding: 10px 9px; }
+    .cd-payoff-box .k { color: #6c736d; font-size: 10.5px; font-weight: 700; text-align: right; margin-bottom: 5px; line-height: 1.3; }
+    .cd-payoff-box .v { font-size: 13.5px; font-weight: 900; color: #161b18; direction: ltr; unicode-bidi: isolate; text-align: left; }
+    .cd-unit-profit-bar { display: flex; justify-content: space-between; align-items: center; background: #faf8f4; border: 1px solid #ebe5d8; border-radius: 12px; padding: 8px 11px; margin-bottom: 10px; font-size: 12px; font-weight: 800; gap: 8px; }
     .cd-pct-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
     .cd-pct-btn { border: none; border-radius: 11px; padding: 8px 4px; background: #f7f4ee; color: #1b221e; font-size: 12px; font-weight: 800; cursor: pointer; direction: ltr; unicode-bidi: isolate; }
     .cd-pct-btn.active { background: var(--primary); color: #fff; }
@@ -438,7 +438,7 @@
   </div>
 
   <script>
-    const KEY = 'qest_book_v46';
+    const KEY = 'qest_book_v47';
     const BRAND_TITLE = 'الهــدي للتجاره و التقسيط';
     const STAMP_LABEL = 'الهـدي';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
@@ -526,8 +526,8 @@
       ],
       contracts: [
         { id: 'c1', customerId: 'cu1', customer: 'طارق خميس', phone: '01000418241', guarantorPhone: '', nid: '29001010001', product: 'غساله توشيبا 9 كيلو فوق اتوماتيك', startDate: '2026-12-23', cash: 12000, cost: 10500, down: 5000, total: 15000, paid: 0, months: 12, status: 'active', guarantors: [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: 15000, note: '', hearingDate: '' }, payoff: { discountPct: 50, vaultId: 'v1' }, schedule: makeSchedule('2027-01-23', 12, 15000) },
-        { id: 'c2', customerId: 'cu2', customer: 'حنان حاتم', phone: '01010500439', guarantorPhone: '', nid: '29604051203125', product: 'غساله LG 9 كيلو كامله اتوماتيك', startDate: '2026-12-23', cash: 22000, cost: 19000, down: 10000, total: 28000, paid: 0, months: 14, status: 'active', guarantors: [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: 28000, note: '', hearingDate: '' }, payoff: { discountPct: 50, vaultId: 'v1' }, schedule: makeSchedule('2027-01-23', 14, 28000) },
-        { id: 'c3', customerId: 'cu3', customer: 'رضا خطاب', phone: '01010500439', guarantorPhone: '', nid: '29401010003', product: 'Oppo Reno 15F 5G 8/256', startDate: '2026-12-23', cash: 14500, cost: 15000, down: 8500, total: 18000, paid: 0, months: 12, status: 'active', guarantors: [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: 18000, note: '', hearingDate: '' }, payoff: { discountPct: 50, vaultId: 'v1' }, schedule: makeSchedule('2027-01-23', 12, 18000) }
+        { id: 'c2', customerId: 'cu2', customer: 'حنان حاتم', phone: '01010500439', nid: '29604051203125', product: 'غساله LG 9 كيلو كامله اتوماتيك', startDate: '2026-12-23', cash: 22000, cost: 19000, down: 10000, total: 28000, paid: 0, months: 14, status: 'active', guarantors: [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: 28000, note: '', hearingDate: '' }, payoff: { discountPct: 50, vaultId: 'v1' }, schedule: makeSchedule('2027-01-23', 14, 28000) },
+        { id: 'c3', customerId: 'cu3', customer: 'رضا خطاب', phone: '01010500439', nid: '29401010003', product: 'Oppo Reno 15F 5G 8/256', startDate: '2026-12-23', cash: 14500, cost: 15000, down: 8500, total: 18000, paid: 0, months: 12, status: 'active', guarantors: [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: 18000, note: '', hearingDate: '' }, payoff: { discountPct: 50, vaultId: 'v1' }, schedule: makeSchedule('2027-01-23', 12, 18000) }
       ],
       preselectedCustomerId: ''
     };
@@ -538,6 +538,24 @@
       if (!c.lawyer || typeof c.lawyer !== 'object') c.lawyer = { amount: Math.max(c.total - c.paid, 0), note: '', hearingDate: '' };
       if (!c.payoff || typeof c.payoff !== 'object') c.payoff = { discountPct: 50, vaultId: 'v1' };
       if (typeof c.payoff.discountPct !== 'number') c.payoff.discountPct = 50;
+    }
+
+    function getPayoffMetrics(c) {
+      const rem = Math.max(Number(c.total || 0) - Number(c.paid || 0), 0);
+      const cost = Number(c.cost || c.cash || 0);
+      const down = Number(c.down || 0);
+      const totalContractProfit = Math.max(0, Math.round((down + Number(c.total || 0)) - cost));
+      const months = Math.max(1, Number((c.schedule && c.schedule.length) || c.months || 12));
+      const profitPerInstallment = Math.round(totalContractProfit / months);
+
+      const sched = c.schedule || [];
+      const remainingInstallments = sched.length
+        ? sched.filter(s => s.status !== 'paid').length
+        : Math.max(0, Math.round(months * (rem / Math.max(Number(c.total || 0), 1))));
+
+      const remainingProfit = Math.min(totalContractProfit, Math.round(profitPerInstallment * remainingInstallments));
+      const principalRem = Math.max(0, rem - remainingProfit);
+      return { rem, principalRem, totalContractProfit, profitPerInstallment, remainingInstallments, remainingProfit };
     }
 
     function syncProfitsWithContracts() {
@@ -594,7 +612,7 @@
     function go(tab, cuId = '') { state.tab = tab; if (cuId) state.preselectedCustomerId = cuId; save(); openDrawer(false); render(); }
     function toggleLang() { document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl'; }
     function resetDemo() {
-      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30','qest_book_v31','qest_book_v32','qest_book_v33','qest_book_v34','qest_book_v35','qest_book_v36','qest_book_v37','qest_book_v38','qest_book_v39','qest_book_v40','qest_book_v41','qest_book_v42','qest_book_v43','qest_book_v44','qest_book_v45','qest_book_v46'].forEach(k => localStorage.removeItem(k));
+      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30','qest_book_v31','qest_book_v32','qest_book_v33','qest_book_v34','qest_book_v35','qest_book_v36','qest_book_v37','qest_book_v38','qest_book_v39','qest_book_v40','qest_book_v41','qest_book_v42','qest_book_v43','qest_book_v44','qest_book_v45','qest_book_v46','qest_book_v47'].forEach(k => localStorage.removeItem(k));
       state = structuredClone(defaultState);
       state.tab = 'dashboard';
       syncProfitsWithContracts();
@@ -650,25 +668,34 @@
       const pct = pctInput ? Math.max(0, Math.min(100, Number(pctInput.value || 0))) : Number(c.payoff.discountPct || 0);
       c.payoff.discountPct = pct;
 
-      const rem = Math.max(Number(c.total || 0) - Number(c.paid || 0), 0);
-      const cost = Number(c.cost || c.cash || 0);
-      const down = Number(c.down || 0);
-      const totalContractProfit = Math.max(0, Math.round((down + Number(c.total || 0)) - cost));
-      const paidRatio = Number(c.total || 0) > 0 ? Math.min(1, Number(c.paid || 0) / Number(c.total || 0)) : 0;
-      const unearnedProfit = Math.max(0, Math.round(totalContractProfit * (1 - paidRatio)));
-      const discountAmt = Math.min(rem, Math.round(unearnedProfit * (pct / 100)));
+      const { rem, principalRem, totalContractProfit, profitPerInstallment, remainingInstallments, remainingProfit } = getPayoffMetrics(c);
+      const discountAmt = Math.min(remainingProfit, Math.round(remainingProfit * (pct / 100)));
       const payNowAmt = Math.max(0, rem - discountAmt);
 
       document.querySelectorAll('.cd-pct-btn').forEach(btn => {
         btn.classList.toggle('active', Number(btn.dataset.pct) === pct);
       });
 
+      const statsBox = document.getElementById('payoffStatsBox');
+      if (statsBox) {
+        statsBox.innerHTML = `
+          <div class="cd-payoff-box"><div class="k">المبلغ المتبقي عليه</div><div class="v">${fmt(rem)}</div></div>
+          <div class="cd-payoff-box"><div class="k">أصل المبلغ المتبقي</div><div class="v">${fmt(principalRem)}</div></div>
+          <div class="cd-payoff-box"><div class="k">ربح العقد كامل</div><div class="v">${fmt(totalContractProfit)}</div></div>
+        `;
+      }
+
+      const unitBar = document.getElementById('payoffUnitProfitBox');
+      if (unitBar) {
+        unitBar.innerHTML = `<span>ربح القسط الواحد (ربح العقد ÷ المدة)</span><strong class="num">${fmtNum(profitPerInstallment)} ج.م</strong>`;
+      }
+
       const box = document.getElementById('payoffPreviewBox');
       if (box) {
         box.innerHTML = `
           <div class="cd-payoff-line"><span>الخصم</span><span class="v" style="color:var(--danger)">- ${fmtNum(discountAmt)} ج.م</span></div>
           <div class="cd-payoff-line"><span>يدفع دلوقتي</span><span class="v" style="color:var(--primary)">${fmtNum(payNowAmt)} ج.م</span></div>
-          <div class="cd-payoff-note">الخصم من الربح بس، أصل الفلوس عمره ما بيتخصم.</div>
+          <div class="cd-payoff-note">الأقساط المتبقية: <span class="num">${remainingInstallments}</span> · ربحها: <span class="num">${fmtNum(remainingProfit)} ج.م</span> · الخصم من الربح فقط وأصل المبلغ لا يُخصم.</div>
         `;
       }
       save();
@@ -677,17 +704,12 @@
     function applyEarlyPayoff(contractId) {
       const c = state.contracts.find(x => x.id === contractId); if (!c) return;
       ensureContractExtras(c);
-      const rem = Math.max(Number(c.total || 0) - Number(c.paid || 0), 0);
+      const { rem, remainingProfit } = getPayoffMetrics(c);
       if (rem <= 0) return;
 
       const pct = Math.max(0, Math.min(100, Number(document.getElementById('payoffPctInput')?.value ?? c.payoff.discountPct ?? 0)));
       const vaultId = document.getElementById('payoffVault')?.value || 'v1';
-      const cost = Number(c.cost || c.cash || 0);
-      const down = Number(c.down || 0);
-      const totalContractProfit = Math.max(0, Math.round((down + Number(c.total || 0)) - cost));
-      const paidRatio = Number(c.total || 0) > 0 ? Math.min(1, Number(c.paid || 0) / Number(c.total || 0)) : 0;
-      const unearnedProfit = Math.max(0, Math.round(totalContractProfit * (1 - paidRatio)));
-      const discountAmt = Math.min(rem, Math.round(unearnedProfit * (pct / 100)));
+      const discountAmt = Math.min(remainingProfit, Math.round(remainingProfit * (pct / 100)));
       const payNowAmt = Math.max(0, rem - discountAmt);
 
       if (!confirm(`تأكيد السداد المبكر للعقد؟\nالمبلغ المستلم: ${fmtNum(payNowAmt)} ج.م\nالخصم من الربح: ${fmtNum(discountAmt)} ج.م`)) return;
@@ -1411,7 +1433,7 @@
       const lastDate = sched[sched.length - 1]?.date || startDate;
 
       box.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+        <div style="display:flex;justify-content:space-between;align:center;gap:6px;flex-wrap:wrap">
           <strong style="font-size:12px">ملخص العقد قبل الحفظ</strong>
           <span class="muted"><span class="num">${months}</span> قسط · <span class="num">${firstDate}</span> ← <span class="num">${lastDate}</span></span>
         </div>
@@ -1870,12 +1892,10 @@
         const cPayments = state.payments.filter(p => (p.contractId === c.id || (!p.contractId && p.customer === c.customer)) && p.kind !== 'cost');
         const cost = Number(c.cost || c.cash || 0);
         const down = Number(c.down || 0);
-        const totalContractProfit = Math.max(0, Math.round((down + Number(c.total || 0)) - cost));
+        const { principalRem, totalContractProfit, profitPerInstallment, remainingInstallments, remainingProfit } = getPayoffMetrics(c);
         const profitPct = cost > 0 ? ((totalContractProfit / cost) * 100).toFixed(2) : '0.00';
-        const paidRatio = Number(c.total || 0) > 0 ? Math.min(1, Number(c.paid || 0) / Number(c.total || 0)) : 0;
-        const unearnedProfit = Math.max(0, Math.round(totalContractProfit * (1 - paidRatio)));
         const payoffPct = Number(c.payoff?.discountPct ?? 50);
-        const payoffDiscount = Math.min(rem, Math.round(unearnedProfit * (payoffPct / 100)));
+        const payoffDiscount = Math.min(remainingProfit, Math.round(remainingProfit * (payoffPct / 100)));
         const payoffNow = Math.max(0, rem - payoffDiscount);
 
         const cu = state.customers.find(x => x.id === c.customerId || x.name === c.customer);
@@ -1969,15 +1989,14 @@
 
           <div class="cd-section-card">
             <h2 class="cd-section-title">سداد مبكر</h2>
-            <div class="cd-payoff-stats">
-              <div class="cd-payoff-box">
-                <div class="k">ربح لسه ما اتكسبش</div>
-                <div class="v">${fmt(unearnedProfit)}</div>
-              </div>
-              <div class="cd-payoff-box">
-                <div class="k">الباقي عليه</div>
-                <div class="v">${fmt(rem)}</div>
-              </div>
+            <div class="cd-payoff-stats-3" id="payoffStatsBox">
+              <div class="cd-payoff-box"><div class="k">المبلغ المتبقي عليه</div><div class="v">${fmt(rem)}</div></div>
+              <div class="cd-payoff-box"><div class="k">أصل المبلغ المتبقي</div><div class="v">${fmt(principalRem)}</div></div>
+              <div class="cd-payoff-box"><div class="k">ربح العقد كامل</div><div class="v">${fmt(totalContractProfit)}</div></div>
+            </div>
+            <div class="cd-unit-profit-bar" id="payoffUnitProfitBox">
+              <span>ربح القسط الواحد (ربح العقد ÷ المدة)</span>
+              <strong class="num">${fmtNum(profitPerInstallment)} ج.م</strong>
             </div>
             <label>نسبة الخصم من الربح الباقي</label>
             <input id="payoffPctInput" class="calc-input num-left" type="number" min="0" max="100" value="${payoffPct}" oninput="updatePayoffPreview('${c.id}')" />
@@ -1989,7 +2008,7 @@
             <div class="cd-payoff-summary" id="payoffPreviewBox">
               <div class="cd-payoff-line"><span>الخصم</span><span class="v" style="color:var(--danger)">- ${fmtNum(payoffDiscount)} ج.م</span></div>
               <div class="cd-payoff-line"><span>يدفع دلوقتي</span><span class="v" style="color:var(--primary)">${fmtNum(payoffNow)} ج.م</span></div>
-              <div class="cd-payoff-note">الخصم من الربح بس، أصل الفلوس عمره ما بيتخصم.</div>
+              <div class="cd-payoff-note">الأقساط المتبقية: <span class="num">${remainingInstallments}</span> · ربحها: <span class="num">${fmtNum(remainingProfit)} ج.م</span> · الخصم من الربح فقط وأصل المبلغ لا يُخصم.</div>
             </div>
             <label>استلمت في خزنة</label>
             <select id="payoffVault">${visibleVaults.map(x => `<option value="${x.id}" ${x.id===(c.payoff?.vaultId||'v1')?'selected':''}>${x.name}</option>`).join('')}</select>
