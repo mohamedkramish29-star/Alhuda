@@ -142,6 +142,32 @@
     .cd-reschedule-wrap { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 7px; flex-wrap: wrap; }
     .cd-reschedule-btn { background: none; border: none; color: #555c57; font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 2px 0; text-align: right; }
 
+    /* Contract extra cards matching attached screenshots */
+    .cd-section-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 18px; padding: 15px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
+    .cd-section-title { margin: 0 0 8px; font-size: 16px; font-weight: 900; color: #161b18; text-align: right; }
+    .cd-section-desc { color: #6c736d; font-size: 12px; line-height: 1.55; margin: 0 0 10px; text-align: right; }
+    .cd-soft-wide-btn { width: 100%; padding: 11px 12px; border-radius: 13px; border: none; background: var(--primary-soft); color: var(--primary); font-size: 13px; font-weight: 900; cursor: pointer; }
+    .cd-terms-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid #f0ece3; font-size: 13px; gap: 10px; }
+    .cd-terms-row:last-child { border-bottom: none; }
+    .cd-terms-k { color: #6c736d; font-weight: 700; }
+    .cd-terms-v { font-weight: 900; color: #161b18; direction: ltr; unicode-bidi: isolate; text-align: left; }
+    .cd-inline-link { background: none; border: none; color: var(--primary); font-size: 12.5px; font-weight: 800; cursor: pointer; padding: 2px 0; text-decoration: underline; text-align: right; display: inline-block; }
+    .cd-payoff-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 8px 0 12px; }
+    .cd-payoff-box { background: #f7f4ee; border-radius: 14px; padding: 12px; }
+    .cd-payoff-box .k { color: #6c736d; font-size: 11.5px; font-weight: 700; text-align: right; margin-bottom: 6px; }
+    .cd-payoff-box .v { font-size: 16px; font-weight: 900; color: #161b18; direction: ltr; unicode-bidi: isolate; text-align: left; }
+    .cd-pct-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+    .cd-pct-btn { border: none; border-radius: 11px; padding: 8px 4px; background: #f7f4ee; color: #1b221e; font-size: 12px; font-weight: 800; cursor: pointer; direction: ltr; unicode-bidi: isolate; }
+    .cd-pct-btn.active { background: var(--primary); color: #fff; }
+    .cd-payoff-summary { background: #edf4ee; border: 1px solid #d5e5d8; border-radius: 14px; padding: 12px; margin-top: 10px; }
+    .cd-payoff-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 900; color: #161b18; margin-bottom: 5px; }
+    .cd-payoff-line .v { direction: ltr; unicode-bidi: isolate; text-align: left; }
+    .cd-payoff-note { color: #5f6661; font-size: 11.5px; font-weight: 700; text-align: right; margin-top: 4px; }
+    .cd-lawyer-btn { width: 100%; margin-top: 12px; padding: 12px; border-radius: 13px; border: none; background: #f7e4e1; color: #9c3328; font-size: 13.5px; font-weight: 900; cursor: pointer; }
+    .cd-feedback { margin-top: 8px; font-size: 12px; font-weight: 800; text-align: right; }
+    .cd-feedback.ok { color: var(--primary); }
+    .cd-feedback.err { color: var(--danger); }
+
     .receipt-box { background: #fff; border: 1.5px solid var(--primary); border-radius: 16px; padding: 14px; text-align: right; margin-top: 8px; position: relative; }
     .receipt-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #d6d0c4; padding-bottom: 9px; margin-bottom: 9px; gap: 8px; }
     .receipt-brand { display: flex; align-items: center; gap: 9px; }
@@ -354,7 +380,7 @@
 
     @media print {
       body { background: #fff; padding-bottom: 0; }
-      .topbar, .nav, .drawer-backdrop, .drawer, .cd-actions, .cd-edit-link, .cd-back-row, .cd-btn-grid, .cd-undo-btn, .cd-reschedule-wrap, .receipt-actions, .cu-new-contract-btn, .cu-edit-link, .cu-stmt-wrap { display: none !important; }
+      .topbar, .nav, .drawer-backdrop, .drawer, .cd-actions, .cd-edit-link, .cd-back-row, .cd-btn-grid, .cd-undo-btn, .cd-reschedule-wrap, .cd-soft-wide-btn, .cd-pct-bar, .cd-lawyer-btn, .receipt-actions, .cu-new-contract-btn, .cu-edit-link, .cu-stmt-wrap { display: none !important; }
       .modal-backdrop { position: static; background: none; padding: 0; display: block !important; }
       .modal { max-height: none; box-shadow: none; border: none; width: 100%; }
     }
@@ -412,7 +438,7 @@
   </div>
 
   <script>
-    const KEY = 'qest_book_v45';
+    const KEY = 'qest_book_v46';
     const BRAND_TITLE = 'الهــدي للتجاره و التقسيط';
     const STAMP_LABEL = 'الهـدي';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
@@ -425,6 +451,7 @@
     const COMPARE_MONTHS = [3, 6, 9, 12, 15, 18, 24];
 
     let vaultTransferFeedback = null;
+    let contractFeedback = {};
 
     function formatDateAr(iso) {
       if (!iso) return '';
@@ -498,17 +525,26 @@
         { id: 'cu1', name: 'طارق خميس', phone: '01000418241', nid: '29001010001', rating: 'new', idFront: '', idBack: '', guarantors: [] }
       ],
       contracts: [
-        { id: 'c1', customerId: 'cu1', customer: 'طارق خميس', phone: '01000418241', guarantorPhone: '', nid: '29001010001', product: 'غساله توشيبا 9 كيلو فوق اتوماتيك', startDate: '2026-12-23', cash: 12000, cost: 10500, down: 5000, total: 15000, paid: 0, months: 12, status: 'active', schedule: makeSchedule('2027-01-23', 12, 15000) },
-        { id: 'c2', customerId: 'cu2', customer: 'حنان حاتم', phone: '01010500439', guarantorPhone: '', nid: '29604051203125', product: 'غساله LG 9 كيلو كامله اتوماتيك', startDate: '2026-12-23', cash: 22000, cost: 19000, down: 10000, total: 28000, paid: 0, months: 14, status: 'active', schedule: makeSchedule('2027-01-23', 14, 28000) },
-        { id: 'c3', customerId: 'cu3', customer: 'رضا خطاب', phone: '01010500439', guarantorPhone: '', nid: '29401010003', product: 'Oppo Reno 15F 5G 8/256', startDate: '2026-12-23', cash: 14500, cost: 15000, down: 8500, total: 18000, paid: 0, months: 12, status: 'active', schedule: makeSchedule('2027-01-23', 12, 18000) }
+        { id: 'c1', customerId: 'cu1', customer: 'طارق خميس', phone: '01000418241', guarantorPhone: '', nid: '29001010001', product: 'غساله توشيبا 9 كيلو فوق اتوماتيك', startDate: '2026-12-23', cash: 12000, cost: 10500, down: 5000, total: 15000, paid: 0, months: 12, status: 'active', guarantors: [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: 15000, note: '', hearingDate: '' }, payoff: { discountPct: 50, vaultId: 'v1' }, schedule: makeSchedule('2027-01-23', 12, 15000) },
+        { id: 'c2', customerId: 'cu2', customer: 'حنان حاتم', phone: '01010500439', guarantorPhone: '', nid: '29604051203125', product: 'غساله LG 9 كيلو كامله اتوماتيك', startDate: '2026-12-23', cash: 22000, cost: 19000, down: 10000, total: 28000, paid: 0, months: 14, status: 'active', guarantors: [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: 28000, note: '', hearingDate: '' }, payoff: { discountPct: 50, vaultId: 'v1' }, schedule: makeSchedule('2027-01-23', 14, 28000) },
+        { id: 'c3', customerId: 'cu3', customer: 'رضا خطاب', phone: '01010500439', guarantorPhone: '', nid: '29401010003', product: 'Oppo Reno 15F 5G 8/256', startDate: '2026-12-23', cash: 14500, cost: 15000, down: 8500, total: 18000, paid: 0, months: 12, status: 'active', guarantors: [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: 18000, note: '', hearingDate: '' }, payoff: { discountPct: 50, vaultId: 'v1' }, schedule: makeSchedule('2027-01-23', 12, 18000) }
       ],
       preselectedCustomerId: ''
     };
+
+    function ensureContractExtras(c) {
+      if (!Array.isArray(c.guarantors)) c.guarantors = [];
+      if (!c.guarantees || typeof c.guarantees !== 'object') c.guarantees = { receipts: 0, checks: 0, returned: false };
+      if (!c.lawyer || typeof c.lawyer !== 'object') c.lawyer = { amount: Math.max(c.total - c.paid, 0), note: '', hearingDate: '' };
+      if (!c.payoff || typeof c.payoff !== 'object') c.payoff = { discountPct: 50, vaultId: 'v1' };
+      if (typeof c.payoff.discountPct !== 'number') c.payoff.discountPct = 50;
+    }
 
     function syncProfitsWithContracts() {
       if (!Array.isArray(state.profits)) state.profits = [];
       const byContract = new Map(state.profits.map(p => [p.contractId, p]));
       state.contracts.forEach(c => {
+        ensureContractExtras(c);
         const cost = Number(c.cost || c.cash || 0);
         const down = Number(c.down || 0);
         const total = Number(c.total || 0);
@@ -558,11 +594,12 @@
     function go(tab, cuId = '') { state.tab = tab; if (cuId) state.preselectedCustomerId = cuId; save(); openDrawer(false); render(); }
     function toggleLang() { document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl'; }
     function resetDemo() {
-      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30','qest_book_v31','qest_book_v32','qest_book_v33','qest_book_v34','qest_book_v35','qest_book_v36','qest_book_v37','qest_book_v38','qest_book_v39','qest_book_v40','qest_book_v41','qest_book_v42','qest_book_v43','qest_book_v44','qest_book_v45'].forEach(k => localStorage.removeItem(k));
+      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30','qest_book_v31','qest_book_v32','qest_book_v33','qest_book_v34','qest_book_v35','qest_book_v36','qest_book_v37','qest_book_v38','qest_book_v39','qest_book_v40','qest_book_v41','qest_book_v42','qest_book_v43','qest_book_v44','qest_book_v45','qest_book_v46'].forEach(k => localStorage.removeItem(k));
       state = structuredClone(defaultState);
       state.tab = 'dashboard';
       syncProfitsWithContracts();
       vaultTransferFeedback = null;
+      contractFeedback = {};
       save();
       openDrawer(false);
       render();
@@ -582,8 +619,8 @@
       exportCSV('profits-ledger.csv', rows);
     }
 
-    function openRescheduleModal() {
-      document.getElementById('modalBody').innerHTML = `<div class="row" style="padding-top:0"><strong>تأجيل قسط أو إعادة جدولة</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><label>اختر العقد</label><select id="rsC">${state.contracts.map(c=>`<option value="${c.id}">${c.customer} — ${c.product}</option>`).join('')}</select><label>ترحيل الأقساط المتبقية (بالأيام)</label><input id="rsDays" class="calc-input num-left" type="number" value="30" /><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="applyReschedule()">تطبيق الترحيل</button>`;
+    function openRescheduleModal(presetContractId = '') {
+      document.getElementById('modalBody').innerHTML = `<div class="row" style="padding-top:0"><strong>تأجيل قسط أو إعادة جدولة</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><label>اختر العقد</label><select id="rsC">${state.contracts.map(c=>`<option value="${c.id}" ${c.id===presetContractId?'selected':''}>${c.customer} — ${c.product}</option>`).join('')}</select><label>ترحيل الأقساط المتبقية (بالأيام)</label><input id="rsDays" class="calc-input num-left" type="number" value="30" /><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="applyReschedule()">تطبيق الترحيل</button>`;
       document.getElementById('modal').style.display = 'grid';
     }
     function applyReschedule() {
@@ -591,11 +628,138 @@
       const days = Number(document.getElementById('rsDays').value || 0);
       if (!c || !days) return;
       (c.schedule || []).forEach(s => { if (s.status !== 'paid') { const d = new Date(s.date); d.setDate(d.getDate() + days); s.date = d.toISOString().slice(0, 10); } });
+      contractFeedback[c.id] = { ok: true, text: `تم ترحيل الأقساط المتبقية ${days} يوم.` };
       save(); closeModal(); render();
     }
 
     function openSchedule(id) { state.selectedContractId = id; state.tab = 'contract-details'; save(); render(); }
     function openCustomerPage(cuId) { state.selectedCustomerId = cuId; state.tab = 'customer-details'; save(); render(); }
+
+    function setPayoffPct(contractId, pct) {
+      const c = state.contracts.find(x => x.id === contractId); if (!c) return;
+      ensureContractExtras(c);
+      c.payoff.discountPct = Math.max(0, Math.min(100, Number(pct || 0)));
+      save();
+      updatePayoffPreview(contractId);
+    }
+
+    function updatePayoffPreview(contractId) {
+      const c = state.contracts.find(x => x.id === contractId); if (!c) return;
+      ensureContractExtras(c);
+      const pctInput = document.getElementById('payoffPctInput');
+      const pct = pctInput ? Math.max(0, Math.min(100, Number(pctInput.value || 0))) : Number(c.payoff.discountPct || 0);
+      c.payoff.discountPct = pct;
+
+      const rem = Math.max(Number(c.total || 0) - Number(c.paid || 0), 0);
+      const cost = Number(c.cost || c.cash || 0);
+      const down = Number(c.down || 0);
+      const totalContractProfit = Math.max(0, Math.round((down + Number(c.total || 0)) - cost));
+      const paidRatio = Number(c.total || 0) > 0 ? Math.min(1, Number(c.paid || 0) / Number(c.total || 0)) : 0;
+      const unearnedProfit = Math.max(0, Math.round(totalContractProfit * (1 - paidRatio)));
+      const discountAmt = Math.min(rem, Math.round(unearnedProfit * (pct / 100)));
+      const payNowAmt = Math.max(0, rem - discountAmt);
+
+      document.querySelectorAll('.cd-pct-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.pct) === pct);
+      });
+
+      const box = document.getElementById('payoffPreviewBox');
+      if (box) {
+        box.innerHTML = `
+          <div class="cd-payoff-line"><span>الخصم</span><span class="v" style="color:var(--danger)">- ${fmtNum(discountAmt)} ج.م</span></div>
+          <div class="cd-payoff-line"><span>يدفع دلوقتي</span><span class="v" style="color:var(--primary)">${fmtNum(payNowAmt)} ج.م</span></div>
+          <div class="cd-payoff-note">الخصم من الربح بس، أصل الفلوس عمره ما بيتخصم.</div>
+        `;
+      }
+      save();
+    }
+
+    function applyEarlyPayoff(contractId) {
+      const c = state.contracts.find(x => x.id === contractId); if (!c) return;
+      ensureContractExtras(c);
+      const rem = Math.max(Number(c.total || 0) - Number(c.paid || 0), 0);
+      if (rem <= 0) return;
+
+      const pct = Math.max(0, Math.min(100, Number(document.getElementById('payoffPctInput')?.value ?? c.payoff.discountPct ?? 0)));
+      const vaultId = document.getElementById('payoffVault')?.value || 'v1';
+      const cost = Number(c.cost || c.cash || 0);
+      const down = Number(c.down || 0);
+      const totalContractProfit = Math.max(0, Math.round((down + Number(c.total || 0)) - cost));
+      const paidRatio = Number(c.total || 0) > 0 ? Math.min(1, Number(c.paid || 0) / Number(c.total || 0)) : 0;
+      const unearnedProfit = Math.max(0, Math.round(totalContractProfit * (1 - paidRatio)));
+      const discountAmt = Math.min(rem, Math.round(unearnedProfit * (pct / 100)));
+      const payNowAmt = Math.max(0, rem - discountAmt);
+
+      if (!confirm(`تأكيد السداد المبكر للعقد؟\nالمبلغ المستلم: ${fmtNum(payNowAmt)} ج.م\nالخصم من الربح: ${fmtNum(discountAmt)} ج.م`)) return;
+
+      (c.schedule || []).forEach(s => { s.paid = s.amount; s.status = 'paid'; });
+      c.paid = c.total;
+      c.status = 'completed';
+
+      const v = state.vaults.find(x => x.id === vaultId) || state.vaults[0];
+      v.balance = Number(v.balance || 0) + payNowAmt;
+      state.payments.unshift({ id: 'pe' + Date.now(), contractId: c.id, vaultId: v.id, customer: c.customer, amount: payNowAmt, date: today(), vault: `${v.name} (سداد مبكر)` });
+
+      const pr = (state.profits || []).find(p => p.contractId === c.id);
+      if (pr) pr.totalProfit = Math.max(0, Number(pr.totalProfit || 0) - discountAmt);
+
+      contractFeedback[c.id] = { ok: true, text: `تم تسجيل السداد المبكر (${fmtNum(payNowAmt)} ج.م) وتقفيل العقد.` };
+      save(); render();
+      openReceiptModal(c.id, payNowAmt);
+    }
+
+    function openContractGuarantorModal(contractId) {
+      const c = state.contracts.find(x => x.id === contractId); if (!c) return;
+      ensureContractExtras(c);
+      document.getElementById('modalBody').innerHTML = `
+        <div class="row" style="padding-top:0"><strong>إضافة ضامن للعقد</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>
+        <label>اسم الضامن</label><input id="cgName" placeholder="الاسم الثلاثي" />
+        <label>موبايل الضامن</label><input id="cgPhone" class="calc-input num-left" placeholder="01xxxxxxxxx" />
+        <button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="saveContractGuarantor('${c.id}')">حفظ الضامن</button>
+      `;
+      document.getElementById('modal').style.display = 'grid';
+    }
+
+    function saveContractGuarantor(contractId) {
+      const c = state.contracts.find(x => x.id === contractId); if (!c) return;
+      ensureContractExtras(c);
+      const name = document.getElementById('cgName').value.trim();
+      const phone = document.getElementById('cgPhone').value.trim();
+      if (!name && !phone) return;
+      c.guarantors.push({ name, phone });
+      if (!c.guarantorPhone && phone) c.guarantorPhone = phone;
+      const cu = state.customers.find(x => x.id === c.customerId || x.name === c.customer);
+      if (cu) {
+        cu.guarantors = cu.guarantors || [];
+        cu.guarantors.push({ name, phone });
+      }
+      contractFeedback[c.id] = { ok: true, text: 'تمت إضافة الضامن بنجاح.' };
+      save(); closeModal(); render();
+    }
+
+    function saveContractGuarantees(contractId) {
+      const c = state.contracts.find(x => x.id === contractId); if (!c) return;
+      ensureContractExtras(c);
+      const receipts = Math.max(0, Number(document.getElementById('gReceipts')?.value || 0));
+      const checks = Math.max(0, Number(document.getElementById('gChecks')?.value || 0));
+      const returned = Boolean(document.getElementById('gReturned')?.checked);
+      c.guarantees = { receipts, checks, returned };
+      contractFeedback[c.id] = { ok: true, text: 'تم حفظ بيانات الضمانات.' };
+      save(); render();
+    }
+
+    function transferContractToLawyer(contractId) {
+      const c = state.contracts.find(x => x.id === contractId); if (!c) return;
+      ensureContractExtras(c);
+      const rem = Math.max(Number(c.total || 0) - Number(c.paid || 0), 0);
+      const amount = Math.max(0, Number(document.getElementById('lwAmount')?.value ?? rem));
+      const note = document.getElementById('lwNote')?.value.trim() || '';
+      const hearingDate = document.getElementById('lwDate')?.value || '';
+      c.lawyer = { amount, note, hearingDate };
+      c.status = 'lawyer';
+      contractFeedback[c.id] = { ok: true, text: 'تم تحويل العقد للمحامي وتحديث حالة العقد.' };
+      save(); render();
+    }
 
     function openCustomerStatementModal(cuId) {
       const cu = state.customers.find(x => x.id === cuId); if (!cu) return;
@@ -692,7 +856,7 @@
       save(); closeModal(); render();
     }
 
-    function buildReceiptData(contractId, paidAmount = null, instNum = null) {
+    function buildReceiptData(contractId, paidAmount = null, instNum = null, customTitle = '') {
       const c = state.contracts.find(x => x.id === contractId);
       if (!c) return null;
       const rem = Math.max(c.total - c.paid, 0);
@@ -701,13 +865,15 @@
       const sched = c.schedule || [];
       const remainingInstallments = sched.filter(s => s.status !== 'paid').length;
       const totalInstallments = sched.length || c.months || 0;
-      const installmentSummary = instNum
-        ? (remainingInstallments > 0
-            ? `سداد قسط رقم ${instNum} — الباقي ${remainingInstallments} قسط`
-            : `سداد قسط رقم ${instNum} — خالص بالكامل`)
-        : (remainingInstallments > 0
-            ? `الباقي ${remainingInstallments} قسط من ${totalInstallments}`
-            : 'خالص بالكامل');
+      const installmentSummary = customTitle
+        ? customTitle
+        : (instNum
+            ? (remainingInstallments > 0
+                ? `سداد قسط رقم ${instNum} — الباقي ${remainingInstallments} قسط`
+                : `سداد قسط رقم ${instNum} — خالص بالكامل`)
+            : (remainingInstallments > 0
+                ? `الباقي ${remainingInstallments} قسط من ${totalInstallments}`
+                : 'خالص بالكامل'));
       return {
         store: state.store.name || BRAND_TITLE,
         stampLabel: STAMP_LABEL,
@@ -724,6 +890,7 @@
         paid: c.paid,
         rem,
         instNum,
+        customTitle,
         remainingInstallments,
         totalInstallments,
         installmentSummary,
@@ -827,9 +994,9 @@
       img.src = url;
     }
 
-    function openReceiptModal(contractId, paidAmount = null, instNum = null) {
+    function openReceiptModal(contractId, paidAmount = null, instNum = null, customTitle = '') {
       ensureBrandLogoLoaded();
-      const d = buildReceiptData(contractId, paidAmount, instNum);
+      const d = buildReceiptData(contractId, paidAmount, instNum, customTitle);
       if (!d) return;
       const stampHtml = d.logoDataUrl
         ? `<div class="receipt-stamp"><img src="${d.logoDataUrl}" alt="stamp" /></div>`
@@ -837,7 +1004,7 @@
 
       document.getElementById('modalBody').innerHTML = `
         <div class="row" style="padding-top:0">
-          <strong>${d.instNum ? 'إيصال سداد قسط #' + d.instNum : 'صورة العقد'}</strong>
+          <strong>${customTitle || (d.instNum ? 'إيصال سداد قسط #' + d.instNum : 'صورة العقد')}</strong>
           <button class="icon-btn" onclick="closeModal()">✕</button>
         </div>
         <div class="receipt-box">
@@ -1644,7 +1811,7 @@
             ${cList.length ? cList.map(c => {
               const isOver = hasOverdue(c, now);
               const badgeCls = c.status === 'completed' ? 'done' : (isOver ? 'danger' : '');
-              const badgeTxt = c.status === 'completed' ? 'خالص' : (isOver ? 'متأخر' : 'نشط');
+              const badgeTxt = c.status === 'completed' ? 'خالص' : (c.status === 'lawyer' ? 'عند المحامي' : (isOver ? 'متأخر' : 'نشط'));
               return `
                 <div class="cu-contract-row" onclick="openSchedule('${c.id}')">
                   <span class="status-pill ${badgeCls}">${badgeTxt}</span>
@@ -1692,12 +1859,32 @@
       } else if (state.tab === 'contract-details') {
         const c = state.contracts.find(x => x.id === state.selectedContractId) || state.contracts[0];
         if (!c) { go('contracts'); return; }
+        ensureContractExtras(c);
         const rem = Math.max(c.total - c.paid, 0);
         const overdue = (c.schedule || []).filter(s => s.status !== 'paid' && new Date(s.date) < now).reduce((sum, s) => sum + Math.max(s.amount - (s.paid || 0), 0), 0);
         const isOver = overdue > 0;
         const badgeText = c.status === 'completed' ? 'خالص' : (c.status === 'lawyer' ? 'عند المحامي' : (isOver ? 'متأخر' : 'نشط'));
         const badgeClass = c.status === 'completed' ? 'done' : (isOver ? 'danger' : '');
         const startLabel = formatDateAr(c.startDate || (c.schedule && c.schedule[0] ? c.schedule[0].date : '2026-12-23'));
+
+        const cPayments = state.payments.filter(p => (p.contractId === c.id || (!p.contractId && p.customer === c.customer)) && p.kind !== 'cost');
+        const cost = Number(c.cost || c.cash || 0);
+        const down = Number(c.down || 0);
+        const totalContractProfit = Math.max(0, Math.round((down + Number(c.total || 0)) - cost));
+        const profitPct = cost > 0 ? ((totalContractProfit / cost) * 100).toFixed(2) : '0.00';
+        const paidRatio = Number(c.total || 0) > 0 ? Math.min(1, Number(c.paid || 0) / Number(c.total || 0)) : 0;
+        const unearnedProfit = Math.max(0, Math.round(totalContractProfit * (1 - paidRatio)));
+        const payoffPct = Number(c.payoff?.discountPct ?? 50);
+        const payoffDiscount = Math.min(rem, Math.round(unearnedProfit * (payoffPct / 100)));
+        const payoffNow = Math.max(0, rem - payoffDiscount);
+
+        const cu = state.customers.find(x => x.id === c.customerId || x.name === c.customer);
+        const allGuarantors = [
+          ...(c.guarantors || []),
+          ...((cu && cu.guarantors) || [])
+        ];
+        const visibleVaults = state.vaults.filter(x => !x.hidden);
+        const fb = contractFeedback[c.id];
 
         v.innerHTML = `
           <div>
@@ -1719,6 +1906,7 @@
               <button class="cd-btn-soft" onclick="openStatementModal('${c.id}')"><span>كشف حساب</span></button>
               <button class="cd-btn-soft" onclick="window.print()"><span>🖨️</span><span>اطبع العقد</span></button>
             </div>
+            ${fb ? `<div class="cd-feedback ${fb.ok ? 'ok' : 'err'}">${fb.text}</div>` : ''}
           </div>
 
           <div class="cd-stats">
@@ -1767,6 +1955,102 @@
                 </div>
               `;
             }).join('')}
+          </div>
+
+          <div class="cd-section-card">
+            <h2 class="cd-section-title">سجل الدفعات (<span class="num">${cPayments.length}</span>)</h2>
+            ${cPayments.length ? cPayments.map(p => `
+              <div class="row">
+                <strong class="num">+ ${fmtNum(p.amount)} ج.م</strong>
+                <div style="text-align:right"><span class="num">${p.date}</span> · ${p.vault || 'الخزنة (كاش)'}</div>
+              </div>
+            `).join('') : `<div class="muted">لسه مفيش دفعات.</div>`}
+          </div>
+
+          <div class="cd-section-card">
+            <h2 class="cd-section-title">سداد مبكر</h2>
+            <div class="cd-payoff-stats">
+              <div class="cd-payoff-box">
+                <div class="k">ربح لسه ما اتكسبش</div>
+                <div class="v">${fmt(unearnedProfit)}</div>
+              </div>
+              <div class="cd-payoff-box">
+                <div class="k">الباقي عليه</div>
+                <div class="v">${fmt(rem)}</div>
+              </div>
+            </div>
+            <label>نسبة الخصم من الربح الباقي</label>
+            <input id="payoffPctInput" class="calc-input num-left" type="number" min="0" max="100" value="${payoffPct}" oninput="updatePayoffPreview('${c.id}')" />
+            <div class="cd-pct-bar">
+              ${[100, 75, 50, 25, 0].map(pct => `
+                <button type="button" class="cd-pct-btn ${payoffPct === pct ? 'active' : ''}" data-pct="${pct}" onclick="setPayoffPct('${c.id}', ${pct})">${pct}%</button>
+              `).join('')}
+            </div>
+            <div class="cd-payoff-summary" id="payoffPreviewBox">
+              <div class="cd-payoff-line"><span>الخصم</span><span class="v" style="color:var(--danger)">- ${fmtNum(payoffDiscount)} ج.م</span></div>
+              <div class="cd-payoff-line"><span>يدفع دلوقتي</span><span class="v" style="color:var(--primary)">${fmtNum(payoffNow)} ج.م</span></div>
+              <div class="cd-payoff-note">الخصم من الربح بس، أصل الفلوس عمره ما بيتخصم.</div>
+            </div>
+            <label>استلمت في خزنة</label>
+            <select id="payoffVault">${visibleVaults.map(x => `<option value="${x.id}" ${x.id===(c.payoff?.vaultId||'v1')?'selected':''}>${x.name}</option>`).join('')}</select>
+            <button type="button" class="btn btn-primary" style="width:100%;margin-top:12px;padding:12px;border-radius:13px" onclick="applyEarlyPayoff('${c.id}')">سجّل السداد المبكر</button>
+          </div>
+
+          <div class="cd-section-card">
+            <h2 class="cd-section-title">تأجيل أو إعادة جدولة</h2>
+            <button type="button" class="cd-soft-wide-btn" onclick="openRescheduleModal('${c.id}')">أعد جدولة الباقي</button>
+          </div>
+
+          <div class="cd-section-card">
+            <h2 class="cd-section-title">شروط العقد</h2>
+            <div class="cd-terms-row"><span class="cd-terms-k">سعر الكاش</span><span class="cd-terms-v">${fmt(c.cash)}</span></div>
+            <div class="cd-terms-row">
+              <span class="cd-terms-k">المقدم</span>
+              <div style="text-align:left">
+                <div class="cd-terms-v">${fmt(c.down)}</div>
+                <button type="button" class="cd-inline-link" onclick="openReceiptModal('${c.id}', ${Number(c.down || 0)}, null, 'إيصال مقدم العقد')">اطبع إيصال المقدم</button>
+              </div>
+            </div>
+            <div class="cd-terms-row"><span class="cd-terms-k">نسبة الربح</span><span class="cd-terms-v">${profitPct}%</span></div>
+            <div class="cd-terms-row"><span class="cd-terms-k">الربح</span><span class="cd-terms-v">${fmt(totalContractProfit)}</span></div>
+            <div class="cd-terms-row"><span class="cd-terms-k">عدد الشهور</span><span class="cd-terms-v">${c.months}</span></div>
+          </div>
+
+          <div class="cd-section-card">
+            <h2 class="cd-section-title">الضامنين</h2>
+            ${allGuarantors.length ? allGuarantors.map(g => `<div class="row"><strong>${g.name || 'ضامن'}</strong><span class="num">${g.phone || ''}</span></div>`).join('') : `<div class="muted">مفيش ضامن.</div>`}
+            <button type="button" class="cd-inline-link" style="margin-top:8px" onclick="openContractGuarantorModal('${c.id}')">+ ضيف ضامن</button>
+          </div>
+
+          <div class="cd-section-card">
+            <h2 class="cd-section-title">الضمانات</h2>
+            <div class="grid-2">
+              <div>
+                <label>إيصالات أمانة</label>
+                <input id="gReceipts" class="calc-input num-left" type="number" min="0" value="${Number(c.guarantees?.receipts || 0)}" />
+              </div>
+              <div>
+                <label>شيكات</label>
+                <input id="gChecks" class="calc-input num-left" type="number" min="0" value="${Number(c.guarantees?.checks || 0)}" />
+              </div>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer">
+              <input id="gReturned" type="checkbox" style="width:auto" ${c.guarantees?.returned ? 'checked' : ''} />
+              <span>الضمانات اترجعت للعميل</span>
+            </label>
+            <button type="button" class="cd-soft-wide-btn" style="margin-top:10px" onclick="saveContractGuarantees('${c.id}')">حفظ</button>
+          </div>
+
+          <div class="cd-section-card">
+            <h2 class="cd-section-title">المحامي</h2>
+            <div class="cd-section-desc">لو العميل متعثر، حوّل العقد للمحامي وتابع القضية من هنا.</div>
+            <label>المبلغ المطلوب</label>
+            <input id="lwAmount" class="calc-input num-left" type="number" min="0" value="${Number(c.lawyer?.amount ?? rem)}" />
+            <label>ملاحظة</label>
+            <input id="lwNote" placeholder="مثلًا: اتعمل إنذار" value="${c.lawyer?.note || ''}" />
+            <label>أول جلسة (لو معروفة)</label>
+            <input id="lwDate" class="calc-input num-left" type="date" value="${c.lawyer?.hearingDate || ''}" />
+            <button type="button" class="cd-lawyer-btn" onclick="transferContractToLawyer('${c.id}')">حوّل للمحامي</button>
           </div>
         `;
       } else if (state.tab === 'calculator') {
@@ -2119,7 +2403,7 @@
         state.capital.withdrawn = Number(state.capital.withdrawn || 0) + outflowAmt;
       }
 
-      state.contracts.unshift({ id: newId, customerId: cu.id, customer: name, phone, guarantorPhone, nid, product: prod, startDate: today(), cash, cost, down: effDown, total, paid: 0, months, basis, notes, costVaultId: costVault.id, status: 'active', schedule: makeSchedule(startDate, months, total) });
+      state.contracts.unshift({ id: newId, customerId: cu.id, customer: name, phone, guarantorPhone, nid, product: prod, startDate: today(), cash, cost, down: effDown, total, paid: 0, months, basis, notes, costVaultId: costVault.id, status: 'active', guarantors: guarantorPhone ? [{ name: 'ضامن', phone: guarantorPhone }] : [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: total, note: '', hearingDate: '' }, payoff: { discountPct: 50, vaultId: 'v1' }, schedule: makeSchedule(startDate, months, total) });
 
       const totalProfit = Math.round((effDown + total) - cost);
       if (!Array.isArray(state.profits)) state.profits = [];
@@ -2146,7 +2430,7 @@
       const schedule = makeSchedule(today(), months, total);
       let rem = paid;
       for (const s of schedule) { if (rem <= 0) break; const t = Math.min(s.amount, rem); s.paid = t; rem -= t; if (s.paid >= s.amount) s.status = 'paid'; else if (s.paid > 0) s.status = 'partial'; }
-      state.contracts.unshift({ id: 'c' + Date.now(), customer, phone, guarantorPhone: '', startDate: today(), cash: total, cost: total, down: 0, total, paid, months, status: paid >= total ? 'completed' : 'active', schedule });
+      state.contracts.unshift({ id: 'c' + Date.now(), customer, phone, guarantorPhone: '', startDate: today(), cash: total, cost: total, down: 0, total, paid, months, status: paid >= total ? 'completed' : 'active', guarantors: [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: Math.max(total - paid, 0), note: '', hearingDate: '' }, payoff: { discountPct: 50, vaultId: 'v1' }, schedule });
       syncProfitsWithContracts();
       save(); go('contracts');
     }
