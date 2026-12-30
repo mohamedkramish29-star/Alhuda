@@ -20,23 +20,23 @@
       --promo: #eef3ee;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 88px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 92px; }
 
-    .promo-banner { background: var(--promo); border-bottom: 1px solid #dde6de; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-    .promo-btn { background: #fff; border: 1px solid var(--border); color: var(--text); border-radius: 14px; padding: 10px 16px; font-weight: 800; font-size: 14px; cursor: pointer; white-space: nowrap; }
-    .promo-text { text-align: right; font-size: 13px; line-height: 1.55; color: #243028; }
+    .promo-banner { background: var(--promo); border-bottom: 1px solid #dde6de; padding: 14px 16px; display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .promo-btn { background: #fff; border: 1px solid var(--border); color: var(--text); border-radius: 14px; padding: 10px 18px; font-weight: 800; font-size: 14px; cursor: pointer; white-space: nowrap; }
+    .promo-text { text-align: right; font-size: 13px; line-height: 1.6; color: #243028; flex: 1; }
 
-    .trial-bar { background: var(--banner); padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
-    .trial-btn { background: var(--primary); color: #fff; border: none; border-radius: 12px; padding: 10px 18px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    .trial-title { font-weight: 800; font-size: 15px; color: #241d1d; }
-    .trial-sub { font-size: 12px; color: #4b4242; margin-top: 2px; }
+    .trial-bar { background: var(--banner); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .trial-btn { background: var(--primary); color: #fff; border: none; border-radius: 12px; padding: 10px 20px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .trial-title { font-weight: 800; font-size: 15px; color: #241d1d; text-align: right; }
+    .trial-sub { font-size: 12px; color: #4b4242; margin-top: 2px; text-align: right; }
 
     .topbar { background: var(--bg); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 30; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .logo { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--primary); color: var(--primary); display: grid; place-items: center; font-weight: 900; background: #fff; }
     .icon-btn { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; font-weight: 700; cursor: pointer; }
 
-    .app { max-width: 520px; margin: 0 auto; padding: 8px 14px 16px; display: grid; gap: 14px; }
+    .app { max-width: 520px; margin: 0 auto; padding: 10px 14px 16px; display: grid; gap: 14px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 18px; }
     .hero-green { background: var(--primary); color: #fff; border-radius: 24px; padding: 22px; }
 
@@ -108,13 +108,15 @@
     .actions-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 12px; }
     .act-btn { border: none; border-radius: 16px; padding: 14px 8px; font-weight: 800; font-size: 14px; cursor: pointer; background: var(--primary-soft); color: var(--primary); white-space: nowrap; }
     .act-btn.primary { background: var(--primary); color: #fff; }
-    .search-row { display: flex; gap: 8px; align-items: center; }
-    .search-btn { background: var(--primary-soft); color: var(--primary); border: none; border-radius: 16px; padding: 13px 18px; font-weight: 800; font-size: 15px; cursor: pointer; white-space: nowrap; }
-    .filter-chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px; scrollbar-width: none; }
-    .filter-chip { border: none; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap; }
-    .filter-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .search-row { display: flex; gap: 10px; align-items: center; }
+    .search-btn { background: var(--primary-soft); color: var(--primary); border: none; border-radius: 18px; padding: 14px 20px; font-weight: 800; font-size: 16px; cursor: pointer; white-space: nowrap; }
+    .search-input { flex: 1; padding: 14px 18px; border-radius: 18px; border: 1px solid var(--border); background: #fff; font-size: 15px; text-align: right; }
 
-    .contract-card, .customer-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 20px; cursor: pointer; }
+    .filter-chips { display: flex; gap: 10px; overflow-x: auto; padding: 14px 0 4px; scrollbar-width: none; }
+    .filter-chip { border: none; background: var(--surface); color: var(--text); border-radius: 999px; padding: 11px 20px; font-size: 15px; font-weight: 800; cursor: pointer; white-space: nowrap; box-shadow: 0 1px 0 var(--border); }
+    .filter-chip.active { background: var(--primary); color: #fff; }
+
+    .contract-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 20px; cursor: pointer; }
     .contract-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .contract-title { font-size: 21px; font-weight: 900; color: var(--text); text-align: right; }
     .contract-sub { color: var(--muted); font-size: 14px; margin-top: 4px; text-align: right; direction: ltr; unicode-bidi: plaintext; }
@@ -127,16 +129,20 @@
     .contract-next { color: var(--muted); font-size: 15px; margin-top: 4px; text-align: right; }
     .contract-count { color: var(--muted); font-size: 16px; font-weight: 700; white-space: nowrap; }
 
+    /* العملاء — مطابق تماماً للصورة */
     .cust-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .cust-add-btn { background: var(--primary); color: #fff; border: none; border-radius: 16px; padding: 13px 22px; font-size: 16px; font-weight: 800; cursor: pointer; white-space: nowrap; }
-    .cust-hint { color: var(--muted); font-size: 13.5px; margin-top: 8px; text-align: right; }
-    .rating-pill { background: #eef1ef; color: #39413c; font-weight: 800; font-size: 13px; padding: 6px 16px; border-radius: 999px; white-space: nowrap; }
+    .cust-title { margin: 0; font-size: 36px; font-weight: 900; line-height: 1.1; text-align: right; }
+    .cust-sub { color: var(--muted); font-size: 16px; margin-top: 6px; text-align: right; font-weight: 600; }
+    .cust-add-btn { background: var(--primary); color: #fff; border: none; border-radius: 18px; padding: 14px 24px; font-size: 16px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .cust-hint { color: var(--muted); font-size: 14px; margin-top: 10px; text-align: right; line-height: 1.5; }
+    .customer-card { background: var(--surface); border: 1px solid var(--border); border-radius: 26px; padding: 20px 22px; cursor: pointer; }
     .cust-card-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .cust-name { font-size: 21px; font-weight: 900; text-align: right; }
-    .cust-phone { color: var(--muted); font-size: 15px; margin-top: 4px; text-align: right; direction: ltr; unicode-bidi: plaintext; }
-    .cust-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 10px; }
-    .cust-rem { font-size: 18px; font-weight: 900; }
-    .cust-active { color: var(--muted); font-size: 16px; font-weight: 700; }
+    .rating-pill { background: #eef1ef; color: #39413c; font-weight: 800; font-size: 14px; padding: 7px 18px; border-radius: 999px; white-space: nowrap; }
+    .cust-name { font-size: 22px; font-weight: 900; text-align: right; color: var(--text); }
+    .cust-phone { color: var(--muted); font-size: 16px; margin-top: 6px; text-align: right; direction: ltr; unicode-bidi: plaintext; }
+    .cust-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 10px; }
+    .cust-rem { font-size: 19px; font-weight: 900; color: var(--text); direction: rtl; }
+    .cust-active { color: var(--muted); font-size: 17px; font-weight: 600; }
 
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none; z-index: 50; }
     .drawer { position: fixed; top: 0; bottom: 0; right: 0; width: min(340px, 90vw); background: var(--surface); z-index: 60; transform: translateX(100%); transition: .2s; display: flex; flex-direction: column; }
@@ -151,7 +157,7 @@
     .nav button { background: none; border: none; font-size: 12px; color: var(--muted); font-weight: 700; cursor: pointer; }
     .nav button.active { color: var(--primary); }
 
-    .fab { position: fixed; bottom: 76px; left: 16px; width: 58px; height: 58px; border-radius: 50%; background: var(--primary); color: #fff; border: none; font-size: 22px; cursor: pointer; z-index: 25; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+    .fab { position: fixed; bottom: 78px; right: 16px; width: 62px; height: 62px; border-radius: 50%; background: var(--primary); color: #fff; border: none; font-size: 24px; cursor: pointer; z-index: 25; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
 
     label { display: block; font-size: 14px; font-weight: 700; color: var(--text); margin: 12px 0 6px; }
     input, select, textarea { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: #fff; font-size: 15px; }
@@ -239,7 +245,7 @@
   </div>
 
   <script>
-    const KEY = 'qest_book_v15';
+    const KEY = 'qest_book_v16';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
     const fmt = n => fmtNum(n) + ' ج.م';
     const today = () => new Date().toISOString().slice(0, 10);
@@ -565,16 +571,16 @@
         v.innerHTML = `
           <div>
             <div class="cust-head">
-              <button class="cust-add-btn" onclick="go('new-contract')">+ عقد جديد</button>
               <div>
-                <h1 style="margin:0;font-size:34px;font-weight:900">العملاء</h1>
-                <div class="muted" style="font-size:16px;margin-top:2px">${state.customers.length} عميل · المتأخرين الأول</div>
+                <h1 class="cust-title">العملاء</h1>
+                <div class="cust-sub">${state.customers.length} عميل · المتأخرين الأول</div>
               </div>
+              <button class="cust-add-btn" onclick="go('new-contract')">+ عقد جديد</button>
             </div>
 
-            <div class="search-row" style="margin-top:14px">
+            <div class="search-row" style="margin-top:16px">
               <button class="search-btn" onclick="render()">بحث</button>
-              <input placeholder="دوّر بالاسم أو الموبايل أو الرقم القومي" value="${state.customerSearchQuery}" oninput="state.customerSearchQuery=this.value" onkeydown="if(event.key==='Enter')render()" />
+              <input class="search-input" placeholder="دوّر بالاسم أو الموبايل أو الرقم القومي" value="${state.customerSearchQuery}" oninput="state.customerSearchQuery=this.value" onkeydown="if(event.key==='Enter')render()" />
             </div>
             <div class="cust-hint">قبل ما تقسط لحد جديد، دوّر برقمه القومي: لو اتعامل معاك قبل كده هتلاقي تقييمه.</div>
 
@@ -594,15 +600,15 @@
             return `
               <div class="customer-card" onclick="openCustomerModal('${cu.id}')">
                 <div class="cust-card-row">
-                  <span class="rating-pill">${RATING_LABELS[cu.rating] || 'جديد'}</span>
                   <div>
                     <div class="cust-name">${cu.name}</div>
                     <div class="cust-phone">${cu.phone}</div>
                   </div>
+                  <span class="rating-pill">${RATING_LABELS[cu.rating] || 'جديد'}</span>
                 </div>
                 <div class="cust-bottom">
-                  <div class="cust-rem">الباقي ${fmt(remTotal)}</div>
                   <div class="cust-active">${activeCount} عقد شغّال</div>
+                  <div class="cust-rem">الباقي ${fmt(remTotal)}</div>
                 </div>
               </div>
             `;
@@ -632,7 +638,7 @@
             </div>
             <div class="search-row">
               <button class="search-btn" onclick="render()">بحث</button>
-              <input placeholder="دوّر بالاسم أو الموبايل أو الرقم القومي أو المنتج" value="${state.searchQuery}" oninput="state.searchQuery=this.value" onkeydown="if(event.key==='Enter')render()" />
+              <input class="search-input" placeholder="دوّر بالاسم أو الموبايل أو الرقم القومي أو المنتج" value="${state.searchQuery}" oninput="state.searchQuery=this.value" onkeydown="if(event.key==='Enter')render()" />
             </div>
             <div class="filter-chips">
               <button class="filter-chip ${state.contractFilter==='active'?'active':''}" onclick="state.contractFilter='active';render()">الشغالة</button>
@@ -651,19 +657,19 @@
             return `
               <div class="contract-card" onclick="openSchedule('${c.id}')">
                 <div class="contract-top">
-                  <span class="status-pill ${badgeClass}">${badgeText}</span>
                   <div>
                     <div class="contract-title">${c.customer}</div>
                     <div class="contract-sub-wrap"><span class="contract-sub">${c.phone}</span><span>·</span><span>${c.product}</span></div>
                   </div>
+                  <span class="status-pill ${badgeClass}">${badgeText}</span>
                 </div>
                 <div class="progress"><div class="seg-green" style="width:${pct}%"></div></div>
                 <div class="contract-meta">
-                  <span class="contract-count">${paidCount(c)}/${c.months} قسط</span>
                   <div style="text-align:right">
                     <div class="contract-paid">اتدفع ${fmt(c.paid)} من ${fmt(c.total)}</div>
                     ${nxt ? `<div class="contract-next">الجاي ${fmt(nxt.amount)} يوم ${formatDateAr(nxt.date)}</div>` : `<div class="contract-next">تم سداد العقد بالكامل</div>`}
                   </div>
+                  <span class="contract-count">${paidCount(c)}/${c.months} قسط</span>
                 </div>
               </div>
             `;
