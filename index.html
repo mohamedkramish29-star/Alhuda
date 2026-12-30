@@ -396,7 +396,7 @@
       </div>
     </div>
     <div style="display:flex;gap:7px;align-items:center">
-      <button class="icon-btn" onclick="resetDemo()" title="إعادة ضبط البيانات">تحديث</button>
+      <button class="icon-btn" onclick="resetDemo()" title="تصفير وإعادة ضبط البيانات">تصفير</button>
       <button class="icon-btn" onclick="toggleLang()" id="langBtn">English</button>
       <button class="icon-btn" onclick="openDrawer(true)">☰</button>
     </div>
@@ -428,7 +428,7 @@
       <div id="drawerNav"></div>
     </div>
     <div class="drawer-footer">
-      <button class="drawer-link" style="width:auto" onclick="resetDemo()">↪ خروج</button>
+      <button class="drawer-link" style="width:auto" onclick="resetDemo()">↪ تصفير البيانات</button>
       <button class="icon-btn" style="border:none;background:none" onclick="toggleLang()">English</button>
     </div>
   </aside>
@@ -438,7 +438,7 @@
   </div>
 
   <script>
-    const KEY = 'qest_book_v47';
+    const KEY = 'qest_book_v49_zero_fields';
     const BRAND_TITLE = 'الهــدي للتجاره و التقسيط';
     const STAMP_LABEL = 'الهـدي';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
@@ -461,7 +461,7 @@
     }
 
     function makeSchedule(startStr, months, total) {
-      const d0 = new Date(startStr || '2027-01-23');
+      const d0 = new Date(startStr || today());
       const base = Math.floor(total / months);
       const rem = Math.round(total - base * months);
       return Array.from({ length: months }, (_, i) => {
@@ -480,55 +480,20 @@
       searchQuery: '',
       customerSearchQuery: '',
       newContractBasis: 'remaining',
-      calc: { basis: 'remaining', product: '', cash: '', cost: '', down: 0, downMode: 'amount', months: 12, rates: { 3: '', 6: '', 9: 23, 12: 31, 15: 34, 18: '', 24: '' } },
+      calc: { basis: 'remaining', product: '', cash: '', cost: '', down: '', downMode: 'amount', months: '', rates: { 3: '', 6: '', 9: '', 12: '', 15: '', 18: '', 24: '' } },
       unlimited: false,
-      store: { name: BRAND_TITLE, phone: '', address: '', notes: '', receiptNote: 'يرجى الاحتفاظ بالإيصال للمراجعة والتأكيد.', logoDataUrl: '' },
-      capital: { deposited: 62650, withdrawn: 8000 },
-      ledger: [
-        { id: 'l17', type: 'deposit', amount: 5000, date: '2026-12-30', note: 'سلف محمود الميت', vaultId: 'v1', cancelled: false },
-        { id: 'l16', type: 'withdraw', amount: 7000, date: '2026-12-29', note: 'جمعيه', vaultId: 'v1', cancelled: false },
-        { id: 'l15', type: 'deposit', amount: 2300, date: '2026-12-28', note: 'قسط محمد صبحي', vaultId: 'v1', cancelled: false },
-        { id: 'l14', type: 'deposit', amount: 1300, date: '2026-12-27', note: 'سداد قسط فؤاد رضوان', vaultId: 'v1', cancelled: false },
-        { id: 'l13', type: 'deposit', amount: 2100, date: '2026-12-26', note: 'سداد قسطين رينجو', vaultId: 'v1', cancelled: false },
-        { id: 'l12', type: 'deposit', amount: 3100, date: '2026-12-25', note: 'قسط محمد ابو السعيد', vaultId: 'v1', cancelled: false },
-        { id: 'l11', type: 'deposit', amount: 800, date: '2026-12-24', note: 'سداد قسط عبده السباك', vaultId: 'v1', cancelled: false },
-        { id: 'l10', type: 'deposit', amount: 71550, date: '2026-12-23', note: 'راس المال', vaultId: 'v1', cancelled: true },
-        { id: 'l9', type: 'deposit', amount: 2550, date: '2026-12-23', note: 'خزينه', vaultId: 'v1', cancelled: true },
-        { id: 'l8', type: 'deposit', amount: 48050, date: '2026-12-21', note: 'راس المال', vaultId: 'v1', cancelled: false }
-      ],
+      store: { name: BRAND_TITLE, phone: '', address: '', notes: '', receiptNote: '', logoDataUrl: '' },
+      capital: { deposited: 0, withdrawn: 0 },
+      ledger: [],
       vaults: [
-        { id: 'v1', name: 'الخزنة (كاش)', type: 'كاش', primary: true, hidden: false, balance: 10150 },
-        { id: 'v2', name: '71550', type: 'كاش', primary: false, hidden: true, balance: 0 },
-        { id: 'v3', name: '9950', type: 'كاش', primary: false, hidden: true, balance: 0 },
-        { id: 'v4', name: 'محمد ابو السعيد ...', type: 'فودافون كاش', primary: false, hidden: true, balance: 0 },
-        { id: 'v5', name: 'عبده السباك', type: 'فودافون كاش', primary: false, hidden: true, balance: 0 },
-        { id: 'v6', name: 'فؤاد رضوان', type: 'إنستاباي', primary: false, hidden: false, balance: 0 },
-        { id: 'v7', name: 'رينجو', type: 'فودافون كاش', primary: false, hidden: true, balance: 0 },
-        { id: 'v8', name: 'محمد', type: 'كاش', primary: false, hidden: true, balance: 0 }
+        { id: 'v1', name: 'الخزنة (كاش)', type: 'كاش', primary: true, hidden: false, balance: 0 }
       ],
-      transfers: [
-        { id: 't1', fromId: 'v1', toId: 'v6', from: 'الخزنة (كاش)', to: 'فؤاد رضوان', fromType: 'كاش', toType: 'إنستاباي', amount: 1300, date: '2026-12-27', note: '', cancelled: true },
-        { id: 't2', fromId: 'v1', toId: 'v7', from: 'الخزنة (كاش)', to: 'رينجو', fromType: 'كاش', toType: 'فودافون كاش', amount: 2100, date: '2026-12-26', note: 'قسطين', cancelled: true },
-        { id: 't3', fromId: 'v1', toId: 'v4', from: 'الخزنة (كاش)', to: 'محمد ابو السعيد', fromType: 'كاش', toType: 'فودافون كاش', amount: 3100, date: '2026-12-25', note: 'فودافون كاش', cancelled: true },
-        { id: 't4', fromId: 'v1', toId: 'v5', from: 'الخزنة (كاش)', to: 'عبده السباك', fromType: 'كاش', toType: 'فودافون كاش', amount: 800, date: '2026-12-24', note: 'سداد قسط فودافون كاش', cancelled: true }
-      ],
-      expenses: [
-        { id: 'e1', type: 'إيجار', amount: 1000, date: '2026-12-02', vaultId: 'v1', note: 'شخصي', cancelled: true },
-        { id: 'e2', type: 'أخرى', amount: 1000, date: '2026-12-02', vaultId: 'v1', note: 'محمد مصطفى', cancelled: true },
-        { id: 'e3', type: 'أخرى', amount: 1000, date: '2026-12-02', vaultId: 'v1', note: 'محمد مصطفى', cancelled: true }
-      ],
+      transfers: [],
+      expenses: [],
       profits: [],
       payments: [],
-      customers: [
-        { id: 'cu2', name: 'حنان حاتم', phone: '01010500439', nid: '29604051203125', rating: 'new', idFront: '', idBack: '', guarantors: [] },
-        { id: 'cu3', name: 'رضا خطاب', phone: '01010500439', nid: '29401010003', rating: 'new', idFront: '', idBack: '', guarantors: [] },
-        { id: 'cu1', name: 'طارق خميس', phone: '01000418241', nid: '29001010001', rating: 'new', idFront: '', idBack: '', guarantors: [] }
-      ],
-      contracts: [
-        { id: 'c1', customerId: 'cu1', customer: 'طارق خميس', phone: '01000418241', guarantorPhone: '', nid: '29001010001', product: 'غساله توشيبا 9 كيلو فوق اتوماتيك', startDate: '2026-12-23', cash: 12000, cost: 10500, down: 5000, total: 15000, paid: 0, months: 12, status: 'active', guarantors: [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: 15000, note: '', hearingDate: '' }, payoff: { discountPct: 50, vaultId: 'v1' }, schedule: makeSchedule('2027-01-23', 12, 15000) },
-        { id: 'c2', customerId: 'cu2', customer: 'حنان حاتم', phone: '01010500439', nid: '29604051203125', product: 'غساله LG 9 كيلو كامله اتوماتيك', startDate: '2026-12-23', cash: 22000, cost: 19000, down: 10000, total: 28000, paid: 0, months: 14, status: 'active', guarantors: [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: 28000, note: '', hearingDate: '' }, payoff: { discountPct: 50, vaultId: 'v1' }, schedule: makeSchedule('2027-01-23', 14, 28000) },
-        { id: 'c3', customerId: 'cu3', customer: 'رضا خطاب', phone: '01010500439', nid: '29401010003', product: 'Oppo Reno 15F 5G 8/256', startDate: '2026-12-23', cash: 14500, cost: 15000, down: 8500, total: 18000, paid: 0, months: 12, status: 'active', guarantors: [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: 18000, note: '', hearingDate: '' }, payoff: { discountPct: 50, vaultId: 'v1' }, schedule: makeSchedule('2027-01-23', 12, 18000) }
-      ],
+      customers: [],
+      contracts: [],
       preselectedCustomerId: ''
     };
 
@@ -536,8 +501,8 @@
       if (!Array.isArray(c.guarantors)) c.guarantors = [];
       if (!c.guarantees || typeof c.guarantees !== 'object') c.guarantees = { receipts: 0, checks: 0, returned: false };
       if (!c.lawyer || typeof c.lawyer !== 'object') c.lawyer = { amount: Math.max(c.total - c.paid, 0), note: '', hearingDate: '' };
-      if (!c.payoff || typeof c.payoff !== 'object') c.payoff = { discountPct: 50, vaultId: 'v1' };
-      if (typeof c.payoff.discountPct !== 'number') c.payoff.discountPct = 50;
+      if (!c.payoff || typeof c.payoff !== 'object') c.payoff = { discountPct: 0, vaultId: 'v1' };
+      if (typeof c.payoff.discountPct !== 'number') c.payoff.discountPct = 0;
     }
 
     function getPayoffMetrics(c) {
@@ -545,7 +510,7 @@
       const cost = Number(c.cost || c.cash || 0);
       const down = Number(c.down || 0);
       const totalContractProfit = Math.max(0, Math.round((down + Number(c.total || 0)) - cost));
-      const months = Math.max(1, Number((c.schedule && c.schedule.length) || c.months || 12));
+      const months = Math.max(1, Number((c.schedule && c.schedule.length) || c.months || 1));
       const profitPerInstallment = Math.round(totalContractProfit / months);
 
       const sched = c.schedule || [];
@@ -594,7 +559,7 @@
 
     function ensureCalcState() {
       if (!state.calc || typeof state.calc !== 'object') {
-        state.calc = { basis: 'remaining', product: '', cash: '', cost: '', down: 0, downMode: 'amount', months: 12, rates: { 3: '', 6: '', 9: 23, 12: 31, 15: 34, 18: '', 24: '' } };
+        state.calc = { basis: 'remaining', product: '', cash: '', cost: '', down: '', downMode: 'amount', months: '', rates: { 3: '', 6: '', 9: '', 12: '', 15: '', 18: '', 24: '' } };
       }
       if (!state.calc.rates || typeof state.calc.rates !== 'object') state.calc.rates = {};
     }
@@ -612,10 +577,12 @@
     function go(tab, cuId = '') { state.tab = tab; if (cuId) state.preselectedCustomerId = cuId; save(); openDrawer(false); render(); }
     function toggleLang() { document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl'; }
     function resetDemo() {
-      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30','qest_book_v31','qest_book_v32','qest_book_v33','qest_book_v34','qest_book_v35','qest_book_v36','qest_book_v37','qest_book_v38','qest_book_v39','qest_book_v40','qest_book_v41','qest_book_v42','qest_book_v43','qest_book_v44','qest_book_v45','qest_book_v46','qest_book_v47'].forEach(k => localStorage.removeItem(k));
+      if (!confirm('تأكيد تصفير كل البيانات والأرقام والخانات في البرنامج؟')) return;
+      Object.keys(localStorage).filter(k => k.startsWith('qest_book_')).forEach(k => localStorage.removeItem(k));
+      const keptStore = { ...structuredClone(defaultState.store), logoDataUrl: state.store?.logoDataUrl || '' };
       state = structuredClone(defaultState);
+      state.store = keptStore;
       state.tab = 'dashboard';
-      syncProfitsWithContracts();
       vaultTransferFeedback = null;
       contractFeedback = {};
       save();
@@ -638,7 +605,7 @@
     }
 
     function openRescheduleModal(presetContractId = '') {
-      document.getElementById('modalBody').innerHTML = `<div class="row" style="padding-top:0"><strong>تأجيل قسط أو إعادة جدولة</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><label>اختر العقد</label><select id="rsC">${state.contracts.map(c=>`<option value="${c.id}" ${c.id===presetContractId?'selected':''}>${c.customer} — ${c.product}</option>`).join('')}</select><label>ترحيل الأقساط المتبقية (بالأيام)</label><input id="rsDays" class="calc-input num-left" type="number" value="30" /><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="applyReschedule()">تطبيق الترحيل</button>`;
+      document.getElementById('modalBody').innerHTML = `<div class="row" style="padding-top:0"><strong>تأجيل قسط أو إعادة جدولة</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><label>اختر العقد</label><select id="rsC">${state.contracts.map(c=>`<option value="${c.id}" ${c.id===presetContractId?'selected':''}>${c.customer} — ${c.product}</option>`).join('')}</select><label>ترحيل الأقساط المتبقية (بالأيام)</label><input id="rsDays" class="calc-input num-left" type="number" placeholder="0" /><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="applyReschedule()">تطبيق الترحيل</button>`;
       document.getElementById('modal').style.display = 'grid';
     }
     function applyReschedule() {
@@ -1261,7 +1228,7 @@
         <div class="row" style="padding-top:0"><strong>ترحيل القسط رقم <span class="num">${instNum}</span></strong><button class="icon-btn" onclick="closeModal()">✕</button></div>
         <div class="muted" style="text-align:right;margin-bottom:8px">الميعاد الحالي: <span class="num">${s.date}</span></div>
         <label>عدد أيام الترحيل</label>
-        <input id="shiftDays" class="calc-input num-left" type="number" value="30" />
+        <input id="shiftDays" class="calc-input num-left" type="number" placeholder="0" />
         <label style="display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer">
           <input id="shiftFollowing" type="checkbox" style="width:auto" checked />
           <span>ترحيل الأقساط التالية بنفس المدة</span>
@@ -1399,8 +1366,8 @@
       const outflowLabel = rawCost > 0 ? 'خصم التكلفة من الخزنة' : 'خصم سعر الكاش من الخزنة';
       const down = Math.max(0, Number(document.getElementById('ncDown')?.value || 0));
       const rate = Number(document.getElementById('ncRate')?.value || 0);
-      const months = Math.max(1, Number(document.getElementById('ncMonths')?.value || 12));
-      const startDate = document.getElementById('ncStartDate')?.value || '2027-01-23';
+      const months = Math.max(1, Number(document.getElementById('ncMonths')?.value || 1));
+      const startDate = document.getElementById('ncStartDate')?.value || today();
       const costVaultId = document.getElementById('ncCostVault')?.value || 'v1';
       const costVault = state.vaults.find(x => x.id === costVaultId) || state.vaults[0];
       const basis = state.newContractBasis || 'remaining';
@@ -1433,7 +1400,7 @@
       const lastDate = sched[sched.length - 1]?.date || startDate;
 
       box.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align:center;gap:6px;flex-wrap:wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
           <strong style="font-size:12px">ملخص العقد قبل الحفظ</strong>
           <span class="muted"><span class="num">${months}</span> قسط · <span class="num">${firstDate}</span> ← <span class="num">${lastDate}</span></span>
         </div>
@@ -1463,7 +1430,7 @@
 
     function computeCalc(months, rateVal) {
       ensureCalcState();
-      const calc = state.calc, cash = Number(calc.cash || 0), rate = Number(rateVal ?? calc.rates[months] ?? 0), m = Math.max(1, Number(months || 12));
+      const calc = state.calc, cash = Number(calc.cash || 0), rate = Number(rateVal ?? calc.rates[months] ?? 0), m = Math.max(1, Number(months || 1));
       if (cash <= 0) return null;
       const down = calc.downMode === 'pct' ? (cash * Number(calc.down || 0)) / 100 : Number(calc.down || 0);
       const base = calc.basis === 'cash' ? cash : Math.max(cash - down, 0), markup = base * (rate / 100);
@@ -1534,10 +1501,10 @@
 
     function setCalcBasis(basis) { ensureCalcState(); state.calc.basis = basis; save(); render(); }
     function setCalcDownMode(mode) { ensureCalcState(); state.calc.downMode = mode; save(); render(); }
-    function setCalcMonths(m) { ensureCalcState(); state.calc.months = Math.max(1, Number(m || 12)); save(); render(); }
+    function setCalcMonths(m) { ensureCalcState(); state.calc.months = Math.max(1, Number(m || 1)); save(); render(); }
     function onCalcFieldInput(field, val) {
       ensureCalcState();
-      if (field === 'months') state.calc.months = Math.max(1, Number(val || 12));
+      if (field === 'months') state.calc.months = val === '' ? '' : Math.max(1, Number(val || 1));
       else state.calc[field] = val;
       save(); syncCalcLive();
     }
@@ -1694,6 +1661,7 @@
       const activeProfits = (state.profits || []).filter(p => p.status !== 'cancelled');
       const totalBookedProfit = activeProfits.reduce((s, p) => s + Number(p.totalProfit || 0), 0);
 
+      const nowDate = new Date();
       const currentMonthKey = today().slice(0, 7);
       const activeExpenses = state.expenses.filter(e => !e.cancelled);
       const currentMonthExpenses = activeExpenses.filter(e => (e.date || '').slice(0, 7) === currentMonthKey);
@@ -1710,11 +1678,12 @@
 
       let dueToday = 0, dueWeek = 0, dueWeekCount = 0, overdueAmt = 0, notDueAmt = 0, notDueCount = 0;
       const callList = [], overdueList = [], upcomingList = [];
-      const forecastMonths = [
-        { key: '2026-12', label: 'ديسمبر', amt: 0 },
-        { key: '2027-01', label: 'يناير', amt: 0 },
-        { key: '2027-02', label: 'فبراير', amt: 0 }
-      ];
+
+      const forecastMonths = [0, 1, 2].map(offset => {
+        const d = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        return { key, label: MONTHS_AR[d.getMonth()], amt: 0 };
+      });
 
       state.contracts.forEach(c => {
         (c.schedule || []).forEach(s => {
@@ -1731,7 +1700,14 @@
         });
       });
 
-      const last6 = [{ label: 'يوليو', amt: 0 }, { label: 'أغسطس', amt: 0 }, { label: 'سبتمبر', amt: 0 }, { label: 'أكتوبر', amt: 0 }, { label: 'نوفمبر', amt: 0 }, { label: 'ديسمبر', amt: totalPaid }];
+      const last6 = Array.from({ length: 6 }, (_, idx) => {
+        const d = new Date(now.getFullYear(), now.getMonth() - (5 - idx), 1);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        const amt = state.payments
+          .filter(p => p.kind !== 'cost' && (p.date || '').slice(0, 7) === key)
+          .reduce((sum, p) => sum + Number(p.amount || 0), 0);
+        return { label: MONTHS_AR[d.getMonth()], amt };
+      });
       const max6 = Math.max(1, ...last6.map(x => x.amt));
       const max3 = Math.max(1, ...forecastMonths.map(x => x.amt));
 
@@ -1839,7 +1815,7 @@
                   <span class="status-pill ${badgeCls}">${badgeTxt}</span>
                   <div style="text-align:right">
                     <div style="font-size:14.5px;font-weight:900;color:#161b18">${c.product}</div>
-                    <div class="muted" style="margin-top:3px">من ${formatDateAr(c.startDate || '2026-12-23')} · اتدفع ${fmt(c.paid)} من ${fmt(c.total)}</div>
+                    <div class="muted" style="margin-top:3px">من ${formatDateAr(c.startDate || today())} · اتدفع ${fmt(c.paid)} من ${fmt(c.total)}</div>
                   </div>
                 </div>
               `;
@@ -1887,14 +1863,13 @@
         const isOver = overdue > 0;
         const badgeText = c.status === 'completed' ? 'خالص' : (c.status === 'lawyer' ? 'عند المحامي' : (isOver ? 'متأخر' : 'نشط'));
         const badgeClass = c.status === 'completed' ? 'done' : (isOver ? 'danger' : '');
-        const startLabel = formatDateAr(c.startDate || (c.schedule && c.schedule[0] ? c.schedule[0].date : '2026-12-23'));
+        const startLabel = formatDateAr(c.startDate || (c.schedule && c.schedule[0] ? c.schedule[0].date : today()));
 
         const cPayments = state.payments.filter(p => (p.contractId === c.id || (!p.contractId && p.customer === c.customer)) && p.kind !== 'cost');
         const cost = Number(c.cost || c.cash || 0);
-        const down = Number(c.down || 0);
         const { principalRem, totalContractProfit, profitPerInstallment, remainingInstallments, remainingProfit } = getPayoffMetrics(c);
         const profitPct = cost > 0 ? ((totalContractProfit / cost) * 100).toFixed(2) : '0.00';
-        const payoffPct = Number(c.payoff?.discountPct ?? 50);
+        const payoffPct = Number(c.payoff?.discountPct ?? 0);
         const payoffDiscount = Math.min(remainingProfit, Math.round(remainingProfit * (payoffPct / 100)));
         const payoffNow = Math.max(0, rem - payoffDiscount);
 
@@ -2178,7 +2153,6 @@
         `;
         updateTransferSourceInfo();
       } else if (state.tab === 'capital') {
-        const ledgerCount = Math.max(state.ledger.length, 17);
         v.innerHTML = `
           <div>
             <div class="cap-top"><h1 class="cap-title">رأس المال</h1><div class="col-actions"><button class="pill-link" onclick="go('vaults')">الخزن ←</button><button class="pill-link" onclick="go('profits-expenses')">الأرباح والمصروفات ←</button></div></div>
@@ -2202,8 +2176,8 @@
             <button class="btn btn-primary cap-submit" onclick="saveCapitalTx()">سجّل الحركة</button>
           </div>
           <div class="cap-card">
-            <h2 class="cap-card-title">سجل الحركات (<span class="num">${state.ledger.length === 10 ? ledgerCount : state.ledger.length}</span>)</h2>
-            ${state.ledger.map(l => { const isPos = l.type === 'deposit'; return `<div class="ledger-item ${l.cancelled ? 'cancelled' : ''}"><button class="ledger-action" onclick="toggleLedgerCancel('${l.id}')">${l.cancelled ? 'اتلغت' : 'إلغاء'}</button><div style="flex:1"><div class="ledger-amt ${isPos ? 'pos' : 'neg'}">${isPos ? '+' : '-'} ${fmtNum(l.amount)} ج.م</div><div class="ledger-meta">${formatDateAr(l.date)}${l.note ? ' · ' + l.note : ''}</div></div></div>`; }).join('')}
+            <h2 class="cap-card-title">سجل الحركات (<span class="num">${state.ledger.length}</span>)</h2>
+            ${state.ledger.length ? state.ledger.map(l => { const isPos = l.type === 'deposit'; return `<div class="ledger-item ${l.cancelled ? 'cancelled' : ''}"><button class="ledger-action" onclick="toggleLedgerCancel('${l.id}')">${l.cancelled ? 'اتلغت' : 'إلغاء'}</button><div style="flex:1"><div class="ledger-amt ${isPos ? 'pos' : 'neg'}">${isPos ? '+' : '-'} ${fmtNum(l.amount)} ج.م</div><div class="ledger-meta">${formatDateAr(l.date)}${l.note ? ' · ' + l.note : ''}</div></div></div>`; }).join('') : `<div class="muted">لا توجد حركات مسجلة بعد.</div>`}
           </div>
         `;
       } else if (state.tab === 'customers') {
@@ -2223,7 +2197,7 @@
               <button class="filter-chip ${state.customerRatingFilter==='defaulted'?'active':''}" onclick="state.customerRatingFilter='defaulted';render()">متعثر (${counts.defaulted})</button>
             </div>
           </div>
-          ${custs.length ? custs.map(cu => { const cList = state.contracts.filter(c => c.customerId === cu.id || c.customer === cu.name); const activeCount = cList.filter(c => c.status !== 'completed').length; const remTotal = cList.reduce((s, c) => s + Math.max(c.total - c.paid, 0), 0); return `<div class="customer-card" onclick="openCustomerPage('${cu.id}')"><div class="cust-card-row"><div><div class="cust-name">${cu.name}</div><div class="cust-phone">${cu.phone}</div></div><span class="rating-pill">${RATING_LABELS[cu.rating] || 'جديد'}</span></div><div class="cust-bottom"><div class="cust-active"><span class="num">${activeCount}</span> عقد شغّال</div><div class="cust-rem">الباقي ${fmt(remTotal)}</div></div></div>`; }).join('') : `<div class="empty-card">مفيش عملاء مطابقين للبحث أو الفلتر.</div>`}
+          ${custs.length ? custs.map(cu => { const cList = state.contracts.filter(c => c.customerId === cu.id || c.customer === cu.name); const activeCount = cList.filter(c => c.status !== 'completed').length; const remTotal = cList.reduce((s, c) => s + Math.max(c.total - c.paid, 0), 0); return `<div class="customer-card" onclick="openCustomerPage('${cu.id}')"><div class="cust-card-row"><div><div class="cust-name">${cu.name}</div><div class="cust-phone">${cu.phone}</div></div><span class="rating-pill">${RATING_LABELS[cu.rating] || 'جديد'}</span></div><div class="cust-bottom"><div class="cust-active"><span class="num">${activeCount}</span> عقد شغّال</div><div class="cust-rem">الباقي ${fmt(remTotal)}</div></div></div>`; }).join('') : `<div class="empty-card">مفيش عملاء مسجلين لسه.</div>`}
         `;
       } else if (state.tab === 'contracts') {
         const q = state.searchQuery.trim().toLowerCase();
@@ -2242,17 +2216,17 @@
               <button class="filter-chip ${state.contractFilter==='all'?'active':''}" onclick="state.contractFilter='all';render()">الكل</button>
             </div>
           </div>
-          ${filtered.length ? filtered.map(c => { const nxt = nextDue(c); const pct = c.total ? Math.min(100, (c.paid / c.total) * 100) : 0; const isOver = hasOverdue(c, now); const badgeText = c.status === 'completed' ? 'خالص' : (c.status === 'lawyer' ? 'عند المحامي' : (isOver ? 'متأخر' : 'نشط')); const badgeClass = c.status === 'completed' ? 'done' : (isOver ? 'danger' : ''); return `<div class="contract-card" onclick="openSchedule('${c.id}')"><div class="contract-top"><div><div class="contract-title">${c.customer}</div><div class="contract-sub-wrap"><span class="contract-sub">${c.phone}</span><span>·</span><span>${c.product}</span></div></div><span class="status-pill ${badgeClass}">${badgeText}</span></div><div class="progress"><div class="seg-green" style="width:${pct}%"></div></div><div class="contract-meta"><div style="text-align:right"><div class="contract-paid">اتدفع ${fmt(c.paid)} من ${fmt(c.total)}</div>${nxt ? `<div class="contract-next">الجاي ${fmt(nxt.amount)} يوم ${formatDateAr(nxt.date)}</div>` : `<div class="contract-next">تم سداد العقد بالكامل</div>`}</div><span class="contract-count">${paidCount(c)}/${c.months} قسط</span></div></div>`; }).join('') : `<div class="empty-card">مفيش عقود مطابقة للبحث أو الفلتر الحالي.</div>`}
+          ${filtered.length ? filtered.map(c => { const nxt = nextDue(c); const pct = c.total ? Math.min(100, (c.paid / c.total) * 100) : 0; const isOver = hasOverdue(c, now); const badgeText = c.status === 'completed' ? 'خالص' : (c.status === 'lawyer' ? 'عند المحامي' : (isOver ? 'متأخر' : 'نشط')); const badgeClass = c.status === 'completed' ? 'done' : (isOver ? 'danger' : ''); return `<div class="contract-card" onclick="openSchedule('${c.id}')"><div class="contract-top"><div><div class="contract-title">${c.customer}</div><div class="contract-sub-wrap"><span class="contract-sub">${c.phone}</span><span>·</span><span>${c.product}</span></div></div><span class="status-pill ${badgeClass}">${badgeText}</span></div><div class="progress"><div class="seg-green" style="width:${pct}%"></div></div><div class="contract-meta"><div style="text-align:right"><div class="contract-paid">اتدفع ${fmt(c.paid)} من ${fmt(c.total)}</div>${nxt ? `<div class="contract-next">الجاي ${fmt(nxt.amount)} يوم ${formatDateAr(nxt.date)}</div>` : `<div class="contract-next">تم سداد العقد بالكامل</div>`}</div><span class="contract-count">${paidCount(c)}/${c.months} قسط</span></div></div>`; }).join('') : `<div class="empty-card">مفيش عقود مسجلة لسه.</div>`}
         `;
       } else if (state.tab === 'collections') {
         const displayPayments = state.payments.filter(p => p.kind !== 'cost');
         v.innerHTML = `
           <div class="col-header"><h1 style="margin:0;font-size:21px;font-weight:900">التحصيل</h1><div class="col-actions"><button class="col-pill" onclick="exportSheet('overdue')">المتأخرات Excel</button><button class="col-pill" onclick="exportSheet('payments')">التحصيلات Excel</button></div></div>
           <div class="col-sec-title">المتأخرين (<span class="num">${overdueList.length}</span>)</div>
-          ${overdueList.length ? overdueList.map(x=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><strong>${x.customer}</strong><div class="muted">${x.product} · <span class="num">${x.date}</span></div></div><button class="btn btn-primary btn-sm" onclick="quickCollect('${x.contractId}',${x.amount})">تحصيل ${fmt(x.amount)}</button></div>`).join('') : `<div class="empty-card">مفيش حد متأخر. عاش!</div>`}
+          ${overdueList.length ? overdueList.map(x=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><strong>${x.customer}</strong><div class="muted">${x.product} · <span class="num">${x.date}</span></div></div><button class="btn btn-primary btn-sm" onclick="quickCollect('${x.contractId}',${x.amount})">تحصيل ${fmt(x.amount)}</button></div>`).join('') : `<div class="empty-card">مفيش حد متأخر.</div>`}
           <div class="col-sec-title">النهارده واليومين الجايين (<span class="num">${upcomingList.length}</span>)</div>
           ${upcomingList.length ? upcomingList.map(x=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><strong>${x.customer}</strong><div class="muted">${x.product} · <span class="num">${x.date}</span></div></div><button class="btn btn-primary btn-sm" onclick="quickCollect('${x.contractId}',${x.amount})">تحصيل ${fmt(x.amount)}</button></div>`).join('') : `<div class="empty-card">مفيش أقساط مستحقة في اليومين الجايين.</div>`}
-          <div class="card"><strong>تسجيل دفعة يدوية</strong><label>العقد</label><select id="payC">${state.contracts.map(c=>`<option value="${c.id}">${c.customer} — باقي ${fmtNum(Math.max(c.total-c.paid,0))} ج.م</option>`).join('')}</select><label>الخزنة</label><select id="payV">${state.vaults.filter(x=>!x.hidden).map(x=>`<option value="${x.id}">${x.name}</option>`).join('')}</select><label>المبلغ</label><input id="payA" class="calc-input num-left" type="number" /><button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="payInstallment()">سجّل الدفعة</button></div>
+          <div class="card"><strong>تسجيل دفعة يدوية</strong><label>العقد</label><select id="payC">${state.contracts.length ? state.contracts.map(c=>`<option value="${c.id}">${c.customer} — باقي ${fmtNum(Math.max(c.total-c.paid,0))} ج.م</option>`).join('') : `<option value="">لا توجد عقود</option>`}</select><label>الخزنة</label><select id="payV">${state.vaults.filter(x=>!x.hidden).map(x=>`<option value="${x.id}">${x.name}</option>`).join('')}</select><label>المبلغ</label><input id="payA" class="calc-input num-left" type="number" /><button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="payInstallment()">سجّل الدفعة</button></div>
           <div class="card"><strong>سجل التحصيلات (<span class="num">${displayPayments.length}</span>)</strong>${displayPayments.length ? displayPayments.map(p=>`<div class="row"><strong class="num">+ ${fmtNum(p.amount)} ج.م</strong><div style="text-align:right"><strong>${p.customer}</strong><div class="muted"><span class="num">${p.date}</span> · ${p.vault||'الخزنة (كاش)'}</div></div></div>`).join('') : `<div class="muted" style="margin-top:7px">لا توجد تحصيلات مسجلة بعد.</div>`}</div>
         `;
       } else if (state.tab === 'export') {
@@ -2281,9 +2255,9 @@
             <label>المنتج *</label><input id="ncProd" placeholder="مثال: غسالة توشيبا 9 كيلو" oninput="calcContractPreview()" />
             <label>الزيادة بتتحسب على</label>
             <div class="nc-basis-group"><button type="button" class="nc-basis-btn ${basis==='remaining'?'active':''}" onclick="setNewContractBasis('remaining')">الباقي بعد المقدم</button><button type="button" class="nc-basis-btn ${basis==='cash'?'active':''}" onclick="setNewContractBasis('cash')">سعر الكاش كله</button></div>
-            <div class="grid-3"><div><label>الكاش * (يُخصم لو التكلفة فاضية)</label><input id="ncCash" class="calc-input num-left" type="number" min="0" oninput="calcContractPreview()" /></div><div><label>التكلفة (تُخصم أولاً)</label><input id="ncCost" class="calc-input num-left" type="number" min="0" oninput="calcContractPreview()" /></div><div><label>المقدم</label><input id="ncDown" class="calc-input num-left" type="number" min="0" value="0" oninput="calcContractPreview()" /></div></div>
-            <div class="grid-2"><div><label>الزيادة %</label><input id="ncRate" class="calc-input num-left" type="number" step="0.1" value="25" oninput="calcContractPreview()" /></div><div><label>عدد الشهور</label><input id="ncMonths" class="calc-input num-left" type="number" min="1" value="12" oninput="calcContractPreview()" /></div></div>
-            <div class="grid-2"><div><label>تاريخ أول قسط</label><input id="ncStartDate" class="calc-input num-left" type="date" value="2027-01-23" onchange="calcContractPreview()" /></div><div><label>خزنة استلام المقدم</label><select id="ncVault">${visibleVaults.map(x=>`<option value="${x.id}">${x.name} (${fmtNum(x.balance)} ج.م)</option>`).join('')}</select></div></div>
+            <div class="grid-3"><div><label>الكاش * (يُخصم لو التكلفة فاضية)</label><input id="ncCash" class="calc-input num-left" type="number" min="0" oninput="calcContractPreview()" /></div><div><label>التكلفة (تُخصم أولاً)</label><input id="ncCost" class="calc-input num-left" type="number" min="0" oninput="calcContractPreview()" /></div><div><label>المقدم</label><input id="ncDown" class="calc-input num-left" type="number" min="0" oninput="calcContractPreview()" /></div></div>
+            <div class="grid-2"><div><label>الزيادة %</label><input id="ncRate" class="calc-input num-left" type="number" step="0.1" oninput="calcContractPreview()" /></div><div><label>عدد الشهور</label><input id="ncMonths" class="calc-input num-left" type="number" min="1" oninput="calcContractPreview()" /></div></div>
+            <div class="grid-2"><div><label>تاريخ أول قسط</label><input id="ncStartDate" class="calc-input num-left" type="date" value="${today()}" onchange="calcContractPreview()" /></div><div><label>خزنة استلام المقدم</label><select id="ncVault">${visibleVaults.map(x=>`<option value="${x.id}">${x.name} (${fmtNum(x.balance)} ج.م)</option>`).join('')}</select></div></div>
             <label>خزنة خصم الكاش / التكلفة</label>
             <select id="ncCostVault" onchange="calcContractPreview()">${visibleVaults.map(x=>`<option value="${x.id}">${x.name} (${fmtNum(x.balance)} ج.م)</option>`).join('')}</select>
             <label>ملاحظات العقد (اختياري)</label><input id="ncNotes" placeholder="إيصالات أمانة، ضمان، أو ملاحظات" />
@@ -2295,7 +2269,7 @@
         `;
         calcContractPreview();
       } else if (state.tab === 'import') {
-        v.innerHTML = `<div class="card"><h2>نقل العقود القديمة</h2><label>العميل</label><input id="imName" /><label>الموبايل</label><input id="imPhone" class="calc-input num-left" /><label>المنتج</label><input id="imProd" /><div class="grid-3"><div><label>الإجمالي</label><input id="imTotal" class="calc-input num-left" type="number" /></div><div><label>المدفوع</label><input id="imPaid" class="calc-input num-left" type="number" value="0" /></div><div><label>الشهور</label><input id="imMonths" class="calc-input num-left" type="number" value="12" /></div></div><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="saveImportedContract()">إضافة</button></div>`;
+        v.innerHTML = `<div class="card"><h2>نقل العقود القديمة</h2><label>العميل</label><input id="imName" /><label>الموبايل</label><input id="imPhone" class="calc-input num-left" /><label>المنتج</label><input id="imProd" /><div class="grid-3"><div><label>الإجمالي</label><input id="imTotal" class="calc-input num-left" type="number" /></div><div><label>المدفوع</label><input id="imPaid" class="calc-input num-left" type="number" /></div><div><label>الشهور</label><input id="imMonths" class="calc-input num-left" type="number" /></div></div><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="saveImportedContract()">إضافة</button></div>`;
       } else if (state.tab === 'pricing') {
         v.innerHTML = `<div class="card"><h2>الأسعار والاشتراك</h2><div class="muted">العقود المسجلة: <span class="num">${state.contracts.length}</span> · العملاء: <span class="num">${state.customers.length}</span></div></div>`;
       } else if (state.tab === 'tutorials') {
@@ -2315,10 +2289,11 @@
           </div>
         `;
       } else {
+        const dayNames = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
         v.innerHTML = `
           <div>
             <h1 style="margin:0;font-size:21px;font-weight:900;text-align:right">لوحة التحكم</h1>
-            <div class="muted" style="font-size:11.5px;text-align:right">الأربعاء، <span class="num">30</span> ديسمبر</div>
+            <div class="muted" style="font-size:11.5px;text-align:right">${dayNames[nowDate.getDay()]}، <span class="num">${nowDate.getDate()}</span> ${MONTHS_AR[nowDate.getMonth()]}</div>
             <div class="quick-grid">
               <div class="quick-item primary" onclick="go('new-contract')"><span style="font-size:15px">+</span><span>عقد جديد</span></div>
               <div class="quick-item" onclick="go('collections')"><span style="font-size:14px">🕒</span><span>سجّل دفعة</span></div>
@@ -2336,9 +2311,9 @@
             </div>
           </div>
           <div class="card">
-            <div class="row" style="padding:7px 0"><strong style="font-size:14.5px">${fmt(dueToday)}</strong><div style="display:flex;align-items:center;gap:8px"><div style="text-align:right"><div style="font-weight:800;font-size:12.5px">مستحق النهارده</div><div class="muted"><span class="num">30</span> ديسمبر <span class="num">2026</span></div></div><span class="dot gold"></span></div></div>
+            <div class="row" style="padding:7px 0"><strong style="font-size:14.5px">${fmt(dueToday)}</strong><div style="display:flex;align-items:center;gap:8px"><div style="text-align:right"><div style="font-weight:800;font-size:12.5px">مستحق النهارده</div><div class="muted"><span class="num">${nowDate.getDate()}</span> ${MONTHS_AR[nowDate.getMonth()]} <span class="num">${nowDate.getFullYear()}</span></div></div><span class="dot gold"></span></div></div>
             <div class="row" style="padding:7px 0"><strong style="font-size:14.5px">${fmt(dueWeek)}</strong><div style="display:flex;align-items:center;gap:8px"><div style="text-align:right"><div style="font-weight:800;font-size:12.5px">مستحق خلال أسبوع</div><div class="muted"><span class="num">${dueWeekCount}</span> قسط</div></div><span class="dot green"></span></div></div>
-            <div class="row" style="padding:7px 0"><strong style="font-size:14.5px">${fmt(overdueAmt)}</strong><div style="display:flex;align-items:center;gap:8px"><div style="text-align:right"><div style="font-weight:800;font-size:12.5px">متأخر</div><div class="muted">${overdueAmt?'يحتاج متابعة':'مفيش متأخرات 👏'}</div></div><span class="dot red"></span></div></div>
+            <div class="row" style="padding:7px 0"><strong style="font-size:14.5px">${fmt(overdueAmt)}</strong><div style="display:flex;align-items:center;gap:8px"><div style="text-align:right"><div style="font-weight:800;font-size:12.5px">متأخر</div><div class="muted">${overdueAmt?'يحتاج متابعة':'مفيش متأخرات'}</div></div><span class="dot red"></span></div></div>
           </div>
           <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">كلّم مين النهارده</strong><button class="pill-link" style="background:none;padding:0" onclick="go('collections')">كل التحصيل ←</button></div><div class="muted" style="margin-top:7px">${callList.length?callList.map(x=>`<div class="row"><strong>${fmt(x.amt)}</strong><span>${x.customer} · ${x.tag}</span></div>`).join(''):'مفيش حد عليه قسط النهارده ولا متأخر.'}</div></div>
           <div class="card"><strong style="font-size:14px;display:block;text-align:right">آخر الدفعات</strong><div class="muted" style="margin-top:7px">${state.payments.filter(p=>p.kind!=='cost').length?state.payments.filter(p=>p.kind!=='cost').slice(0,5).map(p=>`<div class="row"><strong class="num">+ ${fmtNum(p.amount)} ج.م</strong><span>${p.customer} · <span class="num">${p.date}</span></span></div>`).join(''):'لسه مفيش دفعات.'}</div></div>
@@ -2388,8 +2363,8 @@
       const cost = outflowAmt;
       const down = Math.max(0, Number(document.getElementById('ncDown').value || 0));
       const rate = Number(document.getElementById('ncRate').value || 0);
-      const months = Math.max(1, Number(document.getElementById('ncMonths').value || 12));
-      const startDate = document.getElementById('ncStartDate')?.value || '2027-01-23';
+      const months = Math.max(1, Number(document.getElementById('ncMonths').value || 1));
+      const startDate = document.getElementById('ncStartDate')?.value || today();
       const vaultId = document.getElementById('ncVault')?.value || 'v1';
       const costVaultId = document.getElementById('ncCostVault')?.value || vaultId;
       const notes = document.getElementById('ncNotes')?.value.trim() || '';
@@ -2422,7 +2397,7 @@
         state.capital.withdrawn = Number(state.capital.withdrawn || 0) + outflowAmt;
       }
 
-      state.contracts.unshift({ id: newId, customerId: cu.id, customer: name, phone, guarantorPhone, nid, product: prod, startDate: today(), cash, cost, down: effDown, total, paid: 0, months, basis, notes, costVaultId: costVault.id, status: 'active', guarantors: guarantorPhone ? [{ name: 'ضامن', phone: guarantorPhone }] : [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: total, note: '', hearingDate: '' }, payoff: { discountPct: 50, vaultId: 'v1' }, schedule: makeSchedule(startDate, months, total) });
+      state.contracts.unshift({ id: newId, customerId: cu.id, customer: name, phone, guarantorPhone, nid, product: prod, startDate: today(), cash, cost, down: effDown, total, paid: 0, months, basis, notes, costVaultId: costVault.id, status: 'active', guarantors: guarantorPhone ? [{ name: 'ضامن', phone: guarantorPhone }] : [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: total, note: '', hearingDate: '' }, payoff: { discountPct: 0, vaultId: 'v1' }, schedule: makeSchedule(startDate, months, total) });
 
       const totalProfit = Math.round((effDown + total) - cost);
       if (!Array.isArray(state.profits)) state.profits = [];
@@ -2444,12 +2419,12 @@
     }
     function saveImportedContract() {
       const customer = document.getElementById('imName').value.trim(), phone = document.getElementById('imPhone').value.trim(), product = document.getElementById('imProd').value.trim();
-      const total = Number(document.getElementById('imTotal').value || 0), paid = Number(document.getElementById('imPaid').value || 0), months = Math.max(1, Number(document.getElementById('imMonths').value || 12));
+      const total = Number(document.getElementById('imTotal').value || 0), paid = Number(document.getElementById('imPaid').value || 0), months = Math.max(1, Number(document.getElementById('imMonths').value || 1));
       if (!customer || !phone || !product || total <= 0) return;
       const schedule = makeSchedule(today(), months, total);
       let rem = paid;
       for (const s of schedule) { if (rem <= 0) break; const t = Math.min(s.amount, rem); s.paid = t; rem -= t; if (s.paid >= s.amount) s.status = 'paid'; else if (s.paid > 0) s.status = 'partial'; }
-      state.contracts.unshift({ id: 'c' + Date.now(), customer, phone, guarantorPhone: '', startDate: today(), cash: total, cost: total, down: 0, total, paid, months, status: paid >= total ? 'completed' : 'active', guarantors: [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: Math.max(total - paid, 0), note: '', hearingDate: '' }, payoff: { discountPct: 50, vaultId: 'v1' }, schedule });
+      state.contracts.unshift({ id: 'c' + Date.now(), customer, phone, guarantorPhone: '', startDate: today(), cash: total, cost: total, down: 0, total, paid, months, status: paid >= total ? 'completed' : 'active', guarantors: [], guarantees: { receipts: 0, checks: 0, returned: false }, lawyer: { amount: Math.max(total - paid, 0), note: '', hearingDate: '' }, payoff: { discountPct: 0, vaultId: 'v1' }, schedule });
       syncProfitsWithContracts();
       save(); go('contracts');
     }
