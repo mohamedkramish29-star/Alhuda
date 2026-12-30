@@ -79,9 +79,34 @@
 
     .pill-link { background: var(--primary-soft); color: var(--primary); border: none; border-radius: 12px; padding: 7px 12px; font-weight: 800; font-size: 11.5px; cursor: pointer; white-space: nowrap; }
 
-    /* تفاصيل العقد الكاملة */
-    .cd-back-row { display: flex; justify-content: flex-start; margin-bottom: 2px; }
+    /* صفحة العميل الكاملة */
+    .cd-back-row { display: flex; justify-content: flex-start; margin-bottom: 4px; }
     .cd-back-link { background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; padding: 2px 0; text-align: right; }
+    .cu-hero { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .cu-hero-main { display: flex; align-items: flex-start; gap: 10px; flex: 1; }
+    .cu-avatar { width: 48px; height: 48px; border-radius: 15px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; font-size: 20px; font-weight: 900; flex-shrink: 0; }
+    .cu-name-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .cu-name { margin: 0; font-size: 21px; font-weight: 900; color: #161b18; text-align: right; }
+    .cu-meta { color: #5f6661; font-size: 12px; font-weight: 700; margin-top: 4px; text-align: right; line-height: 1.5; }
+    .cu-new-contract-btn { background: var(--primary-soft); color: var(--primary); border: none; border-radius: 14px; padding: 10px 13px; font-size: 12px; font-weight: 900; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .cu-edit-link { background: none; border: none; color: #1b221e; font-size: 12.5px; font-weight: 800; cursor: pointer; padding: 6px 0 2px; text-align: right; display: block; width: fit-content; }
+    .cu-stmt-wrap { display: flex; justify-content: flex-start; margin-top: 10px; }
+    .cu-stmt-btn { background: var(--primary-soft); color: var(--primary); border: none; border-radius: 14px; padding: 11px 16px; font-size: 12.5px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+    .cu-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+    .cu-stat { background: #fff; border: 1px solid #e7e2d8; border-radius: 18px; padding: 15px 14px; box-shadow: 0 2px 8px rgba(0,0,0,.02); }
+    .cu-stat .lbl { color: #6c736d; font-size: 12px; font-weight: 700; text-align: right; margin-bottom: 10px; }
+    .cu-stat .val { font-size: 19px; font-weight: 900; color: #161b18; direction: ltr; unicode-bidi: isolate; text-align: left; }
+    .cu-stat .val.danger { color: var(--danger); }
+    .cu-sec { background: #fff; border: 1px solid #e7e2d8; border-radius: 18px; padding: 15px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
+    .cu-sec-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .cu-sec-title { margin: 0; font-size: 16px; font-weight: 900; text-align: right; color: #161b18; }
+    .cu-contract-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 4px; border-top: 1px solid #ece7dd; cursor: pointer; }
+    .cu-contract-row:first-child { border-top: none; }
+    .cu-id-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .cu-id-slot { border: 1.5px dashed #d5cfc4; border-radius: 16px; min-height: 116px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 8px; cursor: pointer; background: #fcfbf9; color: #7a7d79; font-size: 12px; font-weight: 700; text-align: center; overflow: hidden; }
+    .cu-id-slot img { width: 100%; height: 104px; object-fit: cover; border-radius: 11px; }
+
+    /* تفاصيل العقد الكاملة */
     .cd-product-title { margin: 0; font-size: 20px; font-weight: 900; line-height: 1.25; text-align: right; color: #161b18; }
     .cd-status-row { display: flex; justify-content: flex-start; margin-top: 6px; gap: 6px; flex-wrap: wrap; }
     .cd-badge { background: #e3f0fb; color: #2b6cb0; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
@@ -337,7 +362,7 @@
 
     @media print {
       body { background: #fff; padding-bottom: 0; }
-      .topbar, .nav, .fab, .drawer-backdrop, .drawer, .cd-actions, .cd-edit-link, .cd-back-row, .cd-btn-grid, .cd-undo-btn, .cd-reschedule-wrap, .receipt-actions { display: none !important; }
+      .topbar, .nav, .fab, .drawer-backdrop, .drawer, .cd-actions, .cd-edit-link, .cd-back-row, .cd-btn-grid, .cd-undo-btn, .cd-reschedule-wrap, .receipt-actions, .cu-new-contract-btn, .cu-edit-link, .cu-stmt-wrap { display: none !important; }
       .modal-backdrop { position: static; background: none; padding: 0; display: block !important; }
       .modal { max-height: none; box-shadow: none; border: none; width: 100%; }
     }
@@ -396,7 +421,7 @@
   </div>
 
   <script>
-    const KEY = 'qest_book_v39';
+    const KEY = 'qest_book_v40';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
     const fmt = n => `<span class="num">${fmtNum(n)} ج.م</span>`;
     const today = () => new Date().toISOString().slice(0, 10);
@@ -428,6 +453,7 @@
     const defaultState = {
       tab: 'dashboard',
       selectedContractId: '',
+      selectedCustomerId: '',
       capMode: 'deposit',
       contractFilter: 'active',
       customerRatingFilter: 'all',
@@ -473,13 +499,13 @@
       ],
       payments: [],
       customers: [
-        { id: 'cu2', name: 'حنان حاتم', phone: '01010500439', nid: '29201010002', rating: 'new' },
-        { id: 'cu3', name: 'رضا خطاب', phone: '01010500439', nid: '29401010003', rating: 'new' },
-        { id: 'cu1', name: 'طارق خميس', phone: '01000418241', nid: '29001010001', rating: 'new' }
+        { id: 'cu2', name: 'حنان حاتم', phone: '01010500439', nid: '29604051203125', rating: 'new', idFront: '', idBack: '', guarantors: [] },
+        { id: 'cu3', name: 'رضا خطاب', phone: '01010500439', nid: '29401010003', rating: 'new', idFront: '', idBack: '', guarantors: [] },
+        { id: 'cu1', name: 'طارق خميس', phone: '01000418241', nid: '29001010001', rating: 'new', idFront: '', idBack: '', guarantors: [] }
       ],
       contracts: [
         { id: 'c1', customerId: 'cu1', customer: 'طارق خميس', phone: '01000418241', guarantorPhone: '', nid: '29001010001', product: 'غساله توشيبا 9 كيلو فوق اتوماتيك', startDate: '2026-12-23', cash: 12000, cost: 10500, down: 5000, total: 15000, paid: 0, months: 12, status: 'active', schedule: makeSchedule('2027-01-23', 12, 15000) },
-        { id: 'c2', customerId: 'cu2', customer: 'حنان حاتم', phone: '01010500439', guarantorPhone: '', nid: '29201010002', product: 'غساله LG 9 كيلو كامله اتوماتيك', startDate: '2026-12-23', cash: 22000, cost: 19000, down: 10000, total: 28000, paid: 0, months: 14, status: 'active', schedule: makeSchedule('2027-01-23', 14, 28000) },
+        { id: 'c2', customerId: 'cu2', customer: 'حنان حاتم', phone: '01010500439', guarantorPhone: '', nid: '29604051203125', product: 'غساله LG 9 كيلو كامله اتوماتيك', startDate: '2026-12-23', cash: 22000, cost: 19000, down: 10000, total: 28000, paid: 0, months: 14, status: 'active', schedule: makeSchedule('2027-01-23', 14, 28000) },
         { id: 'c3', customerId: 'cu3', customer: 'رضا خطاب', phone: '01010500439', guarantorPhone: '', nid: '29401010003', product: 'Oppo Reno 15F 5G 8/256', startDate: '2026-12-23', cash: 14500, cost: 15000, down: 8500, total: 18000, paid: 0, months: 12, status: 'active', schedule: makeSchedule('2027-01-23', 12, 18000) }
       ],
       preselectedCustomerId: ''
@@ -509,7 +535,7 @@
     function go(tab, cuId = '') { state.tab = tab; if (cuId) state.preselectedCustomerId = cuId; save(); openDrawer(false); render(); }
     function toggleLang() { document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl'; }
     function resetDemo() {
-      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30','qest_book_v31','qest_book_v32','qest_book_v33','qest_book_v34','qest_book_v35','qest_book_v36','qest_book_v37','qest_book_v38','qest_book_v39'].forEach(k => localStorage.removeItem(k));
+      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30','qest_book_v31','qest_book_v32','qest_book_v33','qest_book_v34','qest_book_v35','qest_book_v36','qest_book_v37','qest_book_v38','qest_book_v39','qest_book_v40'].forEach(k => localStorage.removeItem(k));
       state = structuredClone(defaultState);
       state.tab = 'dashboard';
       vaultTransferFeedback = null;
@@ -544,6 +570,107 @@
       state.tab = 'contract-details';
       save();
       render();
+    }
+
+    function openCustomerPage(cuId) {
+      state.selectedCustomerId = cuId;
+      state.tab = 'customer-details';
+      save();
+      render();
+    }
+
+    function openCustomerStatementModal(cuId) {
+      const cu = state.customers.find(x => x.id === cuId); if (!cu) return;
+      const cList = state.contracts.filter(c => c.customerId === cu.id || c.customer === cu.name);
+      const pList = state.payments.filter(p => c.customer === cu.name || cList.some(c => c.id === p.contractId));
+      const total = cList.reduce((s, c) => s + c.total, 0);
+      const paid = cList.reduce((s, c) => s + c.paid, 0);
+      const rem = Math.max(total - paid, 0);
+      document.getElementById('modalBody').innerHTML = `
+        <div class="row" style="padding-top:0"><div><strong>كشف حساب — ${cu.name}</strong><div class="muted"><span class="num">${cu.phone}</span> · رقم قومي: <span class="num">${cu.nid || 'غير مسجل'}</span></div></div><button class="icon-btn" onclick="closeModal()">✕</button></div>
+        <div class="row"><span>إجمالي العقود</span><strong>${fmt(total)}</strong></div>
+        <div class="row"><span>المدفوع</span><strong>${fmt(paid)}</strong></div>
+        <div class="row"><span>الباقي</span><strong>${fmt(rem)}</strong></div>
+        <div style="margin-top:10px;text-align:right"><strong>العقود</strong>${cList.map(c=>`<div class="row"><span>${c.product}</span><strong class="num">${fmtNum(c.paid)} / ${fmtNum(c.total)} ج.م</strong></div>`).join('')}</div>
+        <div style="margin-top:10px;text-align:right"><strong>المدفوعات</strong>${pList.length ? pList.map(p=>`<div class="row"><span><span class="num">${p.date}</span> · ${p.vault||'الخزنة (كاش)'}</span><strong class="num">${fmtNum(p.amount)} ج.م</strong></div>`).join('') : '<div class="muted">لسه مدفعش حاجة.</div>'}</div>
+        <button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="window.print()">طباعة / حفظ PDF</button>
+      `;
+      document.getElementById('modal').style.display = 'grid';
+    }
+
+    function openEditCustomerProfileModal(cuId) {
+      const cu = state.customers.find(x => x.id === cuId); if (!cu) return;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="row" style="padding-top:0"><strong>تعديل بيانات العميل</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>
+        <label>الاسم</label><input id="epName" value="${cu.name || ''}" />
+        <label>رقم الموبايل</label><input id="epPhone" class="calc-input num-left" value="${cu.phone || ''}" />
+        <label>الرقم القومي</label><input id="epNid" class="calc-input num-left" value="${cu.nid || ''}" />
+        <label>التقييم</label>
+        <select id="epRating">
+          <option value="new" ${cu.rating==='new'?'selected':''}>جديد</option>
+          <option value="excellent" ${cu.rating==='excellent'?'selected':''}>ممتاز</option>
+          <option value="committed" ${cu.rating==='committed'?'selected':''}>ملتزم</option>
+          <option value="average" ${cu.rating==='average'?'selected':''}>متوسط</option>
+          <option value="defaulted" ${cu.rating==='defaulted'?'selected':''}>متعثر</option>
+        </select>
+        <button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="saveCustomerProfile('${cu.id}')">حفظ التعديلات</button>
+      `;
+      document.getElementById('modal').style.display = 'grid';
+    }
+
+    function saveCustomerProfile(cuId) {
+      const cu = state.customers.find(x => x.id === cuId); if (!cu) return;
+      const oldName = cu.name;
+      const name = document.getElementById('epName').value.trim();
+      const phone = document.getElementById('epPhone').value.trim();
+      const nid = document.getElementById('epNid').value.trim();
+      const rating = document.getElementById('epRating').value;
+      if (!name) return;
+      cu.name = name;
+      if (phone) cu.phone = phone;
+      cu.nid = nid;
+      cu.rating = rating;
+      state.contracts.forEach(c => {
+        if (c.customerId === cu.id || c.customer === oldName) {
+          c.customer = name;
+          if (phone) c.phone = phone;
+          c.nid = nid;
+        }
+      });
+      state.payments.forEach(p => { if (p.customer === oldName) p.customer = name; });
+      save(); closeModal(); render();
+    }
+
+    function handleCustomerIdUpload(cuId, side, file) {
+      if (!file) return;
+      const cu = state.customers.find(x => x.id === cuId); if (!cu) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (side === 'front') cu.idFront = String(reader.result || '');
+        else cu.idBack = String(reader.result || '');
+        save(); render();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openAddGuarantorModal(cuId) {
+      const cu = state.customers.find(x => x.id === cuId); if (!cu) return;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="row" style="padding-top:0"><strong>إضافة ضامن</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>
+        <label>اسم الضامن</label><input id="gName" placeholder="الاسم الثلاثي" />
+        <label>موبايل الضامن</label><input id="gPhone" class="calc-input num-left" placeholder="01xxxxxxxxx" />
+        <button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="saveGuarantor('${cu.id}')">حفظ الضامن</button>
+      `;
+      document.getElementById('modal').style.display = 'grid';
+    }
+    function saveGuarantor(cuId) {
+      const cu = state.customers.find(x => x.id === cuId); if (!cu) return;
+      const name = document.getElementById('gName').value.trim();
+      const phone = document.getElementById('gPhone').value.trim();
+      if (!name && !phone) return;
+      cu.guarantors = cu.guarantors || [];
+      cu.guarantors.push({ name, phone });
+      save(); closeModal(); render();
     }
 
     function buildReceiptData(contractId, paidAmount = null, instNum = null) {
@@ -1030,25 +1157,6 @@
       ).join('');
     }
 
-    function openCustomerModal(cuId) {
-      const cu = state.customers.find(x => x.id === cuId); if (!cu) return;
-      const custContracts = state.contracts.filter(c => c.customerId === cu.id || c.customer === cu.name);
-      document.getElementById('modalBody').innerHTML = `
-        <div class="row" style="padding-top:0"><div><strong>${cu.name}</strong><div class="muted"><span class="num">${cu.phone}</span> · رقم قومي: <span class="num">${cu.nid || 'غير مسجل'}</span></div></div><button class="icon-btn" onclick="closeModal()">✕</button></div>
-        <label>تقييم العميل</label>
-        <select onchange="setCustomerRating('${cu.id}', this.value)">
-          <option value="new" ${cu.rating==='new'?'selected':''}>جديد</option>
-          <option value="excellent" ${cu.rating==='excellent'?'selected':''}>ممتاز</option>
-          <option value="committed" ${cu.rating==='committed'?'selected':''}>ملتزم</option>
-          <option value="average" ${cu.rating==='average'?'selected':''}>متوسط</option>
-          <option value="defaulted" ${cu.rating==='defaulted'?'selected':''}>متعثر</option>
-        </select>
-        <div style="margin-top:14px;text-align:right"><strong>عقود العميل (<span class="num">${custContracts.length}</span>)</strong>${custContracts.map(c=>`<div class="row"><div><strong>${c.product}</strong><div class="muted">باقي ${fmt(Math.max(c.total-c.paid,0))}</div></div><button class="btn btn-soft btn-sm" onclick="closeModal();openSchedule('${c.id}')">الأقساط</button></div>`).join('')}</div>
-      `;
-      document.getElementById('modal').style.display = 'grid';
-    }
-    function setCustomerRating(id, rating) { const c = state.customers.find(x => x.id === id); if (c) { c.rating = rating; save(); render(); } }
-
     const paidCount = c => (c.schedule || []).filter(s => s.status === 'paid').length;
     const nextDue = c => (c.schedule || []).find(s => s.status !== 'paid') || null;
     function hasOverdue(c, now) { return (c.schedule || []).some(s => s.status !== 'paid' && new Date(s.date) < now); }
@@ -1324,7 +1432,7 @@
       document.getElementById('drawerStoreName').textContent = state.store.name || 'الهدي';
       applyBrandLogos();
       renderDrawer();
-      document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab || (state.tab === 'contract-details' && b.dataset.tab === 'contracts')));
+      document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab || (state.tab === 'contract-details' && b.dataset.tab === 'contracts') || (state.tab === 'customer-details' && b.dataset.tab === 'contracts')));
 
       const capTotal = state.capital.deposited - state.capital.withdrawn;
       const liqTotal = state.vaults.reduce((s, v) => s + Number(v.balance || 0), 0);
@@ -1345,7 +1453,6 @@
 
       const now = new Date(); now.setHours(0, 0, 0, 0);
       const weekEnd = new Date(now); weekEnd.setDate(weekEnd.getDate() + 7);
-      const twoDays = new Date(now); twoDays.setDate(twoDays.getDate() + 2);
       const todayStr = today();
 
       let dueToday = 0, dueWeek = 0, dueWeekCount = 0, overdueAmt = 0, notDueAmt = 0, notDueCount = 0;
@@ -1367,7 +1474,7 @@
           const item = { contractId: c.id, customer: c.customer, product: c.product, date: s.date, amount: rem };
           if (s.date === todayStr) { dueToday += rem; callList.push({ customer: c.customer, tag: 'مستحق النهارده', amt: rem }); upcomingList.push(item); }
           else if (d < now) { overdueAmt += rem; callList.push({ customer: c.customer, tag: 'متأخر', amt: rem }); overdueList.push(item); }
-          else { notDueAmt += rem; notDueCount += 1; if (d <= weekEnd) { dueWeek += rem; dueWeekCount += 1; } if (d <= twoDays) upcomingList.push(item); }
+          else { notDueAmt += rem; notDueCount += 1; if (d <= weekEnd) { dueWeek += rem; dueWeekCount += 1; } if (d <= new Date(now.getTime() + 2 * 86400000)) upcomingList.push(item); }
         });
       });
 
@@ -1377,7 +1484,98 @@
 
       const v = document.getElementById('view');
 
-      if (state.tab === 'contract-details') {
+      if (state.tab === 'customer-details') {
+        const cu = state.customers.find(x => x.id === state.selectedCustomerId) || state.customers[0];
+        if (!cu) { go('customers'); return; }
+        const cList = state.contracts.filter(c => c.customerId === cu.id || c.customer === cu.name);
+        const pList = state.payments.filter(p => p.customer === cu.name || cList.some(c => c.id === p.contractId));
+        const paidSum = cList.reduce((s, c) => s + Number(c.paid || 0), 0);
+        const totalSum = cList.reduce((s, c) => s + Number(c.total || 0), 0);
+        const remSum = Math.max(totalSum - paidSum, 0);
+        const overdueSum = cList.reduce((sum, c) => sum + (c.schedule || []).filter(s => s.status !== 'paid' && new Date(s.date) < now).reduce((a, s) => a + Math.max(s.amount - (s.paid || 0), 0), 0), 0);
+        const avatarChar = (cu.name || 'ع').trim().charAt(0);
+        const guarantors = cu.guarantors || [];
+
+        v.innerHTML = `
+          <div>
+            <div class="cd-back-row"><button class="cd-back-link" onclick="go('customers')">← كل العملاء</button></div>
+            <div class="cu-hero">
+              <div class="cu-hero-main">
+                <div class="cu-avatar">${avatarChar}</div>
+                <div>
+                  <div class="cu-name-row">
+                    <h1 class="cu-name">${cu.name}</h1>
+                    <span class="rating-pill">${RATING_LABELS[cu.rating] || 'جديد'}</span>
+                  </div>
+                  <div class="cu-meta"><span class="num">${cu.phone}</span> · الرقم القومي <span class="num">${cu.nid || 'غير مسجل'}</span></div>
+                </div>
+              </div>
+              <button class="cu-new-contract-btn" onclick="go('new-contract', '${cu.id}')">+ عقد جديد ليه</button>
+            </div>
+            <button class="cu-edit-link" onclick="openEditCustomerProfileModal('${cu.id}')">عدّل الاسم أو رقم الموبايل</button>
+            <div class="cu-stmt-wrap">
+              <button class="cu-stmt-btn" onclick="openCustomerStatementModal('${cu.id}')"><span>🖨️</span><span>اطبع كشف الحساب</span></button>
+            </div>
+          </div>
+
+          <div class="cu-stats">
+            <div class="cu-stat"><div class="lbl">عدد العقود</div><div class="val">${cList.length}</div></div>
+            <div class="cu-stat"><div class="lbl">دفع لحد دلوقتي</div><div class="val">${fmt(paidSum)}</div></div>
+            <div class="cu-stat"><div class="lbl">الباقي عليه</div><div class="val">${fmt(remSum)}</div></div>
+            <div class="cu-stat"><div class="lbl">متأخر عليه</div><div class="val ${overdueSum ? 'danger' : ''}">${fmt(overdueSum)}</div></div>
+          </div>
+
+          <div class="cu-sec">
+            <h2 class="cu-sec-title">العقود</h2>
+            ${cList.length ? cList.map(c => {
+              const isOver = hasOverdue(c, now);
+              const badgeCls = c.status === 'completed' ? 'done' : (isOver ? 'danger' : '');
+              const badgeTxt = c.status === 'completed' ? 'خالص' : (isOver ? 'متأخر' : 'نشط');
+              return `
+                <div class="cu-contract-row" onclick="openSchedule('${c.id}')">
+                  <span class="status-pill ${badgeCls}">${badgeTxt}</span>
+                  <div style="text-align:right">
+                    <div style="font-size:14.5px;font-weight:900;color:#161b18">${c.product}</div>
+                    <div class="muted" style="margin-top:3px">من ${formatDateAr(c.startDate || '2026-12-23')} · اتدفع ${fmt(c.paid)} من ${fmt(c.total)}</div>
+                  </div>
+                </div>
+              `;
+            }).join('') : `<div class="muted" style="margin-top:8px">لا توجد عقود لهذا العميل.</div>`}
+          </div>
+
+          <div class="cu-sec">
+            <h2 class="cu-sec-title">سجل المدفوعات</h2>
+            ${pList.length ? pList.map(p => `
+              <div class="row">
+                <strong class="num">+ ${fmtNum(p.amount)} ج.م</strong>
+                <div style="text-align:right"><span class="num">${p.date}</span> · ${p.vault || 'الخزنة (كاش)'}</div>
+              </div>
+            `).join('') : `<div class="muted" style="margin-top:6px">لسه مدفعش حاجة.</div>`}
+          </div>
+
+          <div class="cu-sec">
+            <h2 class="cu-sec-title">صور البطاقة</h2>
+            <div class="cu-id-grid">
+              <label class="cu-id-slot" style="margin:0">
+                ${cu.idFront ? `<img src="${cu.idFront}" alt="وجه البطاقة" />` : `<span>وجه البطاقة: مفيش</span><span class="muted">اضغط للرفع</span>`}
+                <input type="file" accept="image/*" style="display:none" onchange="handleCustomerIdUpload('${cu.id}', 'front', this.files[0])" />
+              </label>
+              <label class="cu-id-slot" style="margin:0">
+                ${cu.idBack ? `<img src="${cu.idBack}" alt="ظهر البطاقة" />` : `<span>ظهر البطاقة: مفيش</span><span class="muted">اضغط للرفع</span>`}
+                <input type="file" accept="image/*" style="display:none" onchange="handleCustomerIdUpload('${cu.id}', 'back', this.files[0])" />
+              </label>
+            </div>
+          </div>
+
+          <div class="cu-sec">
+            <div class="cu-sec-head">
+              <h2 class="cu-sec-title">الضامين</h2>
+              <button class="pill-link" onclick="openAddGuarantorModal('${cu.id}')">+ ضامن</button>
+            </div>
+            ${guarantors.length ? guarantors.map(g => `<div class="row"><strong>${g.name || 'ضامن'}</strong><span class="num">${g.phone || ''}</span></div>`).join('') : `<div class="muted">مفيش.</div>`}
+          </div>
+        `;
+      } else if (state.tab === 'contract-details') {
         const c = state.contracts.find(x => x.id === state.selectedContractId) || state.contracts[0];
         if (!c) { go('contracts'); return; }
         const rem = Math.max(c.total - c.paid, 0);
@@ -1608,7 +1806,7 @@
               <button class="filter-chip ${state.customerRatingFilter==='defaulted'?'active':''}" onclick="state.customerRatingFilter='defaulted';render()">متعثر (${counts.defaulted})</button>
             </div>
           </div>
-          ${custs.length ? custs.map(cu => { const cList = state.contracts.filter(c => c.customerId === cu.id || c.customer === cu.name); const activeCount = cList.filter(c => c.status !== 'completed').length; const remTotal = cList.reduce((s, c) => s + Math.max(c.total - c.paid, 0), 0); return `<div class="customer-card" onclick="openCustomerModal('${cu.id}')"><div class="cust-card-row"><div><div class="cust-name">${cu.name}</div><div class="cust-phone">${cu.phone}</div></div><span class="rating-pill">${RATING_LABELS[cu.rating] || 'جديد'}</span></div><div class="cust-bottom"><div class="cust-active"><span class="num">${activeCount}</span> عقد شغّال</div><div class="cust-rem">الباقي ${fmt(remTotal)}</div></div></div>`; }).join('') : `<div class="empty-card">مفيش عملاء مطابقين للبحث أو الفلتر.</div>`}
+          ${custs.length ? custs.map(cu => { const cList = state.contracts.filter(c => c.customerId === cu.id || c.customer === cu.name); const activeCount = cList.filter(c => c.status !== 'completed').length; const remTotal = cList.reduce((s, c) => s + Math.max(c.total - c.paid, 0), 0); return `<div class="customer-card" onclick="openCustomerPage('${cu.id}')"><div class="cust-card-row"><div><div class="cust-name">${cu.name}</div><div class="cust-phone">${cu.phone}</div></div><span class="rating-pill">${RATING_LABELS[cu.rating] || 'جديد'}</span></div><div class="cust-bottom"><div class="cust-active"><span class="num">${activeCount}</span> عقد شغّال</div><div class="cust-rem">الباقي ${fmt(remTotal)}</div></div></div>`; }).join('') : `<div class="empty-card">مفيش عملاء مطابقين للبحث أو الفلتر.</div>`}
         `;
       } else if (state.tab === 'contracts') {
         const q = state.searchQuery.trim().toLowerCase();
@@ -1779,7 +1977,7 @@
       const total = basis === 'cash' ? Math.max(cash + markup - effDown, 0) : Math.round(base + markup);
 
       let cu = state.customers.find(x => (nid && x.nid === nid) || x.phone === phone);
-      if (!cu) { cu = { id: 'cu' + Date.now(), name, phone, nid, rating: 'new' }; state.customers.unshift(cu); }
+      if (!cu) { cu = { id: 'cu' + Date.now(), name, phone, nid, rating: 'new', idFront: '', idBack: '', guarantors: [] }; state.customers.unshift(cu); }
 
       const newId = 'c' + Date.now();
       if (effDown > 0) {
