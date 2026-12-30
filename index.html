@@ -6,10 +6,10 @@
   <title>قسط بوك — الهدي</title>
   <style>
     :root {
-      --bg: #f4efe6;
+      --bg: #f3ede2;
       --surface: #ffffff;
       --primary: #143f2f;
-      --primary-soft: #e8efe9;
+      --primary-soft: #e6efe8;
       --accent: #e5c687;
       --text: #1b221e;
       --muted: #6c736d;
@@ -87,38 +87,132 @@
 
     .pill-link { background: var(--primary-soft); color: var(--primary); border: none; border-radius: 14px; padding: 10px 18px; font-weight: 800; font-size: 14px; cursor: pointer; white-space: nowrap; }
 
-    /* حاسبة التسعير المطابقة للصور */
-    .calc-title { margin: 0; font-size: 38px; font-weight: 900; line-height: 1.05; text-align: right; color: #161b18; }
-    .calc-desc { color: #676d68; font-size: 16px; line-height: 1.55; text-align: right; margin-top: 10px; }
+    /* حاسبة التسعير — مطابقة بالظبط للصور */
+    .calc-header-card { background: #fff; border-right: 4px solid #1b221e; padding: 6px 16px 10px 4px; }
+    .calc-title { margin: 0; font-size: 40px; font-weight: 900; line-height: 1.08; text-align: right; color: #161b18; }
+    .calc-desc { color: #676d68; font-size: 16.5px; line-height: 1.55; text-align: right; margin-top: 8px; }
     .calc-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 26px; padding: 22px 20px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
-    .calc-sec-title { margin: 0 0 12px; font-size: 23px; font-weight: 900; text-align: right; color: #161b18; }
-    .calc-basis-row { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
-    .calc-basis-btn { border: none; border-radius: 16px; padding: 13px 18px; font-size: 16px; font-weight: 800; cursor: pointer; background: #f2ede3; color: #1b221e; }
-    .calc-basis-btn.active { background: var(--primary); color: #fff; }
-    .calc-example { color: #6c736d; font-size: 14px; line-height: 1.6; text-align: right; margin-top: 12px; }
-    .calc-label-row { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 7px; gap: 10px; }
-    .calc-label-row label { margin: 0; }
+    .calc-sec-title { margin: 0 0 14px; font-size: 24px; font-weight: 900; text-align: right; color: #161b18; }
+
+    .calc-basis-group {
+      display: inline-flex;
+      flex-direction: row-reverse;
+      border: 1px solid #d9d3c7;
+      border-radius: 18px;
+      padding: 4px;
+      background: #faf8f4;
+      gap: 4px;
+    }
+    .calc-basis-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 11px 18px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      background: transparent;
+      color: #242b26;
+      white-space: nowrap;
+    }
+    .calc-basis-btn.active { background: #e8efe9; color: #161b18; }
+    .calc-example { color: #6c736d; font-size: 14.5px; line-height: 1.65; text-align: right; margin-top: 12px; }
+
+    .calc-field-lbl { display: block; font-size: 16px; font-weight: 800; color: #1b221e; margin: 18px 0 8px; text-align: right; }
+    .calc-input {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 1px solid #ded8cc;
+      background: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      color: #161b18;
+      text-align: right;
+    }
+    .calc-input.num-left { text-align: left; direction: ltr; unicode-bidi: plaintext; }
+    .calc-input::placeholder { color: #8c908c; font-weight: 600; font-size: 16px; }
+
+    .calc-down-head { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 8px; }
+    .calc-down-head .calc-field-lbl { margin: 0; }
     .calc-mode-pills { display: inline-flex; gap: 6px; align-items: center; }
-    .calc-mode-pill { border: none; border-radius: 10px; padding: 4px 10px; font-size: 13px; font-weight: 800; cursor: pointer; background: #f2ede3; color: #6c736d; }
+    .calc-mode-pill {
+      border: none;
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      background: transparent;
+      color: #7a7d79;
+    }
     .calc-mode-pill.active { background: var(--primary); color: #fff; }
-    .calc-presets { display: flex; flex-direction: row-reverse; justify-content: flex-start; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
-    .calc-preset-btn { border: none; border-radius: 10px; padding: 7px 11px; font-size: 14px; font-weight: 800; cursor: pointer; background: #f2ede3; color: #6c736d; }
+
+    .calc-presets {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      direction: ltr;
+    }
+    .calc-preset-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      background: transparent;
+      color: #7a7d79;
+      min-width: 38px;
+    }
     .calc-preset-btn.active { background: var(--primary); color: #fff; }
-    .calc-hint { color: #7a7d79; font-size: 13.5px; line-height: 1.55; text-align: right; margin-top: 8px; }
-    .calc-res-empty { color: #6c736d; font-size: 16px; font-weight: 700; text-align: right; }
+
+    .calc-hint { color: #7a7d79; font-size: 14.5px; line-height: 1.65; text-align: right; margin-top: 10px; }
+
+    .calc-res-empty { color: #6c736d; font-size: 18px; font-weight: 600; text-align: right; padding: 6px 0; }
     .calc-res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     .calc-res-box { background: #f7f4ee; border-radius: 16px; padding: 12px 14px; text-align: right; }
     .calc-res-box .k { color: #6c736d; font-size: 13px; font-weight: 700; }
     .calc-res-box .v { font-size: 20px; font-weight: 900; color: #161b18; margin-top: 4px; direction: ltr; unicode-bidi: plaintext; }
     .calc-res-box .v.green { color: var(--primary); }
 
-    .cmp-head { display: grid; grid-template-columns: 78px 90px 84px 1fr; gap: 8px; padding: 8px 6px 12px; border-bottom: 1px solid #ece7dd; color: #6c736d; font-size: 14px; font-weight: 800; text-align: right; }
-    .cmp-row { display: grid; grid-template-columns: 78px 90px 84px 1fr; gap: 8px; align-items: center; padding: 12px 6px; border-bottom: 1px solid #ece7dd; text-align: right; }
+    .cmp-head {
+      display: grid;
+      grid-template-columns: 74px 74px 96px 1fr;
+      gap: 8px;
+      padding: 6px 8px 14px;
+      border-bottom: 1px solid #ece7dd;
+      color: #6c736d;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: right;
+    }
+    .cmp-row {
+      display: grid;
+      grid-template-columns: 74px 74px 96px 1fr;
+      gap: 8px;
+      align-items: center;
+      padding: 12px 8px;
+      border-bottom: 1px solid #ece7dd;
+      text-align: right;
+    }
     .cmp-row:last-child { border-bottom: none; }
-    .cmp-row.selected { background: #e8efe9; border-radius: 14px; }
-    .cmp-cell { font-size: 15px; font-weight: 800; color: #161b18; direction: ltr; unicode-bidi: plaintext; }
-    .cmp-rate-input { width: 100%; padding: 10px 8px; border-radius: 14px; border: 1px solid #ddd6c9; background: #fff; font-size: 15px; font-weight: 800; text-align: center; }
-    .cmp-months { font-size: 16px; font-weight: 900; color: #161b18; text-align: right; white-space: nowrap; }
+    .cmp-row.selected { background: #e8efe9; border-radius: 14px; border-bottom-color: transparent; }
+    .cmp-cell { font-size: 17px; font-weight: 800; color: #2a302c; text-align: right; direction: ltr; unicode-bidi: plaintext; }
+    .cmp-rate-input {
+      width: 100%;
+      padding: 12px 10px;
+      border-radius: 16px;
+      border: 1px solid #dcd6ca;
+      background: #fff;
+      font-size: 17px;
+      font-weight: 800;
+      text-align: center;
+      color: #161b18;
+    }
+    .cmp-months { font-size: 18px; font-weight: 900; color: #161b18; text-align: right; white-space: nowrap; }
 
     /* شاشة المصروفات */
     .exp-title { margin: 0; font-size: 38px; font-weight: 900; line-height: 1.05; text-align: right; color: #161b18; }
@@ -334,7 +428,7 @@
   </div>
 
   <script>
-    const KEY = 'qest_book_v32';
+    const KEY = 'qest_book_v33';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
     const fmt = n => fmtNum(n) + ' ج.م';
     const today = () => new Date().toISOString().slice(0, 10);
@@ -430,7 +524,7 @@
     function toggleLimit() { state.unlimited = !state.unlimited; save(); render(); }
     function toggleLang() { document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl'; }
     function resetDemo() {
-      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30','qest_book_v31','qest_book_v32'].forEach(k => localStorage.removeItem(k));
+      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30','qest_book_v31','qest_book_v32','qest_book_v33'].forEach(k => localStorage.removeItem(k));
       state = structuredClone(defaultState);
       save();
       openDrawer(false);
@@ -588,16 +682,14 @@
         `القسط الشهري: ${fmt(res.monthly)}`,
         `الإجمالي بعد المقدم: ${fmt(res.total)}`
       ].filter(Boolean).join('\n');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(lines).catch(() => {});
-      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lines).catch(() => {});
       alert('تم نسخ العرض:\n' + lines);
     }
 
     function syncCalcLive() {
       const calc = state.calc;
       const curRateEl = document.getElementById('calcMainRate');
-      if (curRateEl) curRateEl.value = calc.rates[calc.months] ?? '';
+      if (curRateEl && document.activeElement !== curRateEl) curRateEl.value = calc.rates[calc.months] ?? '';
 
       const resBox = document.getElementById('calcResultBody');
       if (resBox) {
@@ -660,8 +752,7 @@
       const f = state.vaults.find(x => x.id === fromId);
       const t = state.vaults.find(x => x.id === toId);
       if (!f || !t || f.id === t.id || amt <= 0) return;
-      f.balance -= amt;
-      t.balance += amt;
+      f.balance -= amt; t.balance += amt;
       state.transfers.unshift({ id: 't' + Date.now(), fromId: f.id, toId: t.id, from: f.name, to: t.name, amount: amt, date, note, cancelled: false });
       save(); render();
     }
@@ -759,45 +850,45 @@
         const curRate = calc.rates[calc.months] ?? '';
 
         v.innerHTML = `
-          <div>
+          <div class="calc-header-card">
             <h1 class="calc-title">حاسبة التسعير</h1>
             <div class="calc-desc">احسب القسط والربح قبل ما تعمل العقد، وابعت العرض للعميل. النسب بتاعتك انت، والحاسبة مش بتفرض أي سياسة.</div>
           </div>
 
           <div class="calc-card">
             <h2 class="calc-sec-title">الزيادة بتتحسب على</h2>
-            <div class="calc-basis-row">
+            <div class="calc-basis-group">
               <button type="button" class="calc-basis-btn ${calc.basis==='remaining'?'active':''}" onclick="setCalcBasis('remaining')">الباقي بعد المقدم</button>
               <button type="button" class="calc-basis-btn ${calc.basis==='cash'?'active':''}" onclick="setCalcBasis('cash')">سعر الكاش كله</button>
             </div>
             <div class="calc-example">مثال: جهاز 10,000 ونسبة 12% يبقى سعره بالتقسيط 11,200، والمقدم بيتخصم منه.</div>
 
-            <label>المنتج (اختياري)</label>
-            <input placeholder="مثلًا: ثلاجة 16 قدم" value="${calc.product || ''}" oninput="onCalcFieldInput('product', this.value)" />
+            <div class="calc-field-lbl">المنتج (اختياري)</div>
+            <input class="calc-input" placeholder="مثلًا: ثلاجة 16 قدم" value="${calc.product || ''}" oninput="onCalcFieldInput('product', this.value)" />
 
-            <label>سعر الكاش</label>
-            <input type="number" placeholder="" value="${calc.cash}" oninput="onCalcFieldInput('cash', this.value)" />
+            <div class="calc-field-lbl">سعر الكاش</div>
+            <input class="calc-input num-left" type="number" placeholder="" value="${calc.cash}" oninput="onCalcFieldInput('cash', this.value)" />
 
-            <label>تكلفة الشراء (اختياري)</label>
-            <input type="number" placeholder="عشان نحسب ربحك الحقيقي" value="${calc.cost}" oninput="onCalcFieldInput('cost', this.value)" />
+            <div class="calc-field-lbl">تكلفة الشراء (اختياري)</div>
+            <input class="calc-input" placeholder="عشان نحسب ربحك الحقيقي" value="${calc.cost}" oninput="onCalcFieldInput('cost', this.value)" />
 
-            <div class="calc-label-row">
-              <label>المقدم</label>
+            <div class="calc-down-head">
+              <div class="calc-field-lbl">المقدم</div>
               <div class="calc-mode-pills">
                 <button type="button" class="calc-mode-pill ${calc.downMode==='amount'?'active':''}" onclick="setCalcDownMode('amount')">مبلغ</button>
                 <button type="button" class="calc-mode-pill ${calc.downMode==='pct'?'active':''}" onclick="setCalcDownMode('pct')">%</button>
               </div>
             </div>
-            <input type="number" value="${calc.down}" oninput="onCalcFieldInput('down', this.value)" />
+            <input class="calc-input num-left" type="number" value="${calc.down}" oninput="onCalcFieldInput('down', this.value)" />
 
-            <label>المدة (شهور)</label>
-            <input id="calcMonthsInput" type="number" value="${calc.months}" oninput="onCalcFieldInput('months', this.value)" />
+            <div class="calc-field-lbl">المدة (شهور)</div>
+            <input class="calc-input num-left" id="calcMonthsInput" type="number" value="${calc.months}" oninput="onCalcFieldInput('months', this.value)" />
             <div class="calc-presets">
               ${PRESET_MONTHS.map(m => `<button type="button" class="calc-preset-btn ${Number(calc.months)===m?'active':''}" onclick="setCalcMonths(${m})">${m}</button>`).join('')}
             </div>
 
-            <label>نسبة الزيادة على المدة كلها %</label>
-            <input id="calcMainRate" type="number" value="${curRate}" oninput="onCalcRateInput(Number(state.calc.months), this.value, false)" />
+            <div class="calc-field-lbl">نسبة الزيادة على المدة كلها %</div>
+            <input class="calc-input num-left" id="calcMainRate" type="number" value="${curRate}" oninput="onCalcRateInput(Number(state.calc.months), this.value, false)" />
             <div class="calc-hint">النسبة دي للمدة كلها مش في السنة. بتتحفظ على جهازك لكل مدة، فالمرة الجاية تطلعلك لوحدها.</div>
           </div>
 
@@ -808,7 +899,7 @@
 
           <div class="calc-card">
             <h2 class="calc-sec-title">قارن المدد</h2>
-            <div class="calc-hint" style="margin:0 0 14px">اكتب نسبتك لكل مدة مرة واحدة وهتتحفظ على جهازك. نفس سعر الكاش والمقدم اللي فوق.</div>
+            <div class="calc-hint" style="margin:0 0 16px">اكتب نسبتك لكل مدة مرة واحدة وهتتحفظ على جهازك. نفس سعر الكاش والمقدم اللي فوق.</div>
             <div class="cmp-head">
               <div>الإجمالي</div>
               <div>القسط</div>
