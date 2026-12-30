@@ -76,22 +76,52 @@
 
     .pill-link { background: var(--primary-soft); color: var(--primary); border: none; border-radius: 12px; padding: 8px 13px; font-weight: 800; font-size: 12px; cursor: pointer; white-space: nowrap; }
 
-    /* فتح عقد جديد — إضافات وتنسيق */
+    /* تفاصيل العقد الكاملة */
+    .cd-back-row { display: flex; justify-content: flex-start; margin-bottom: 2px; }
+    .cd-back-link { background: none; border: none; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; padding: 2px 0; }
+    .cd-product-title { margin: 0; font-size: 27px; font-weight: 900; line-height: 1.22; text-align: right; color: #161b18; }
+    .cd-status-row { display: flex; justify-content: flex-start; margin-top: 8px; }
+    .cd-badge { background: #e3f0fb; color: #2b6cb0; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+    .cd-badge.danger { background: #fdecea; color: var(--danger); }
+    .cd-badge.done { background: #e3f3ea; color: var(--primary); }
+    .cd-meta { color: #5f6661; font-size: 14px; font-weight: 700; margin-top: 10px; text-align: right; line-height: 1.5; }
+    .cd-edit-link { background: none; border: none; color: #1b221e; font-size: 13.5px; font-weight: 700; cursor: pointer; padding: 4px 0; margin-top: 4px; text-align: right; display: block; width: fit-content; }
+    .cd-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .cd-btn-wa { background: var(--primary); color: #fff; border: none; border-radius: 13px; padding: 11px 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+    .cd-btn-soft { background: #fff; color: #1b221e; border: 1px solid #e2dcd1; border-radius: 13px; padding: 11px 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.03); }
+    .cd-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+    .cd-stat { background: #fff; border: 1px solid #e7e2d8; border-radius: 18px; padding: 15px 16px; text-align: right; box-shadow: 0 2px 8px rgba(0,0,0,.02); }
+    .cd-stat .lbl { color: #6c736d; font-size: 12.5px; font-weight: 700; margin-bottom: 8px; }
+    .cd-stat .val { font-size: 21px; font-weight: 900; color: #161b18; direction: ltr; unicode-bidi: plaintext; }
+    .cd-stat .val.danger { color: var(--danger); }
+    .cd-sched-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 20px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
+    .cd-sched-title { margin: 0 0 8px; font-size: 18px; font-weight: 900; text-align: right; color: #161b18; }
+    .cd-inst-row { padding: 14px 4px; border-bottom: 1px solid #ece7dd; }
+    .cd-inst-row:last-child { border-bottom: none; }
+    .cd-inst-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .cd-inst-state { font-size: 13px; font-weight: 700; color: #6c736d; white-space: nowrap; padding-top: 4px; }
+    .cd-inst-state.paid { color: var(--primary); font-weight: 800; }
+    .cd-inst-right { display: flex; align-items: flex-start; gap: 10px; text-align: right; }
+    .cd-inst-num { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #d5cfc4; color: #5b625d; font-size: 12.5px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; margin-top: 2px; }
+    .cd-inst-num.paid { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .cd-inst-amt { font-size: 16px; font-weight: 900; color: #161b18; direction: ltr; unicode-bidi: plaintext; text-align: right; }
+    .cd-inst-date { font-size: 12.5px; color: #6c736d; margin-top: 2px; text-align: right; }
+    .cd-pay-btn { width: 100%; margin-top: 11px; padding: 12.5px; border-radius: 13px; background: var(--primary); color: #fff; border: none; font-size: 14px; font-weight: 900; cursor: pointer; }
+    .cd-reschedule-wrap { display: flex; justify-content: flex-start; margin-top: 8px; }
+    .cd-reschedule-btn { background: none; border: none; color: #555c57; font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 2px 0; }
+
+    /* فتح عقد جديد */
     .nc-title { margin: 0; font-size: 22px; font-weight: 900; color: #161b18; text-align: right; }
     .nc-sub { color: var(--muted); font-size: 12px; margin-top: 3px; text-align: right; }
     .nc-basis-group { display: inline-flex; flex-direction: row-reverse; border: 1px solid #d9d3c7; border-radius: 13px; padding: 3px; background: #faf8f4; gap: 3px; margin-top: 4px; }
     .nc-basis-btn { border: none; border-radius: 10px; padding: 7px 12px; font-size: 12px; font-weight: 800; cursor: pointer; background: transparent; color: #242b26; }
     .nc-basis-btn.active { background: #e8efe9; color: var(--primary); }
-    .nc-presets { display: flex; gap: 5px; margin-top: 7px; flex-wrap: wrap; }
-    .nc-preset-btn { border: 1px solid #ded8cc; border-radius: 8px; padding: 4px 9px; font-size: 11.5px; font-weight: 800; cursor: pointer; background: #faf8f4; color: #242b26; }
-    .nc-preset-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .nc-preview { background: #f7f4ee; border: 1px solid #e7e2d8; border-radius: 16px; padding: 13px; margin-top: 14px; }
     .nc-preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     .nc-stat { background: #fff; border-radius: 12px; padding: 9px 11px; text-align: right; }
     .nc-stat .k { color: var(--muted); font-size: 11px; font-weight: 700; }
     .nc-stat .v { font-size: 15px; font-weight: 900; color: #161b18; margin-top: 2px; direction: ltr; unicode-bidi: plaintext; }
     .nc-stat .v.green { color: var(--primary); }
-    .nc-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-top: 12px; }
     .nc-error { color: var(--danger); font-size: 12px; font-weight: 800; margin-top: 10px; text-align: center; }
 
     /* حاسبة التسعير */
@@ -279,12 +309,6 @@
     .modal { background: var(--surface); border-radius: 18px; width: min(540px, 100%); max-height: 85vh; overflow-y: auto; padding: 16px; }
     table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
     th, td { padding: 6px 5px; border-bottom: 1px solid var(--border); text-align: right; }
-
-    @media print {
-      .topbar, .nav, .fab, .drawer-backdrop, .drawer, .modal-backdrop { display: none !important; }
-      body { background: #fff; padding: 0; }
-      .app { max-width: 100%; padding: 0; }
-    }
   </style>
 </head>
 <body>
@@ -340,7 +364,7 @@
   </div>
 
   <script>
-    const KEY = 'qest_book_v36';
+    const KEY = 'qest_book_v35';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
     const fmt = n => fmtNum(n) + ' ج.م';
     const today = () => new Date().toISOString().slice(0, 10);
@@ -369,6 +393,7 @@
 
     const defaultState = {
       tab: 'dashboard',
+      selectedContractId: '',
       capMode: 'deposit',
       contractFilter: 'active',
       customerRatingFilter: 'all',
@@ -419,9 +444,9 @@
         { id: 'cu1', name: 'طارق خميس', phone: '01000418241', nid: '29001010001', rating: 'new' }
       ],
       contracts: [
-        { id: 'c1', customerId: 'cu1', customer: 'طارق خميس', phone: '01000418241', nid: '29001010001', product: 'غساله توشيبا 9 كيلو فوق اتوماتيك', cash: 12000, cost: 10500, down: 5000, total: 15000, paid: 0, months: 12, status: 'active', schedule: makeSchedule('2027-01-23', 12, 15000) },
-        { id: 'c2', customerId: 'cu2', customer: 'حنان حاتم', phone: '01010500439', nid: '29201010002', product: 'غساله LG 9 كيلو كامله اتوماتيك', cash: 22000, cost: 19000, down: 10000, total: 28000, paid: 0, months: 14, status: 'active', schedule: makeSchedule('2027-01-23', 14, 28000) },
-        { id: 'c3', customerId: 'cu3', customer: 'رضا خطاب', phone: '01010500439', nid: '29401010003', product: 'Oppo Reno 15F 5G 8/256', cash: 14500, cost: 15000, down: 8500, total: 18000, paid: 0, months: 12, status: 'active', schedule: makeSchedule('2027-01-23', 12, 18000) }
+        { id: 'c1', customerId: 'cu1', customer: 'طارق خميس', phone: '01000418241', nid: '29001010001', product: 'غساله توشيبا 9 كيلو فوق اتوماتيك', startDate: '2026-12-23', cash: 12000, cost: 10500, down: 5000, total: 15000, paid: 0, months: 12, status: 'active', schedule: makeSchedule('2027-01-23', 12, 15000) },
+        { id: 'c2', customerId: 'cu2', customer: 'حنان حاتم', phone: '01010500439', nid: '29201010002', product: 'غساله LG 9 كيلو كامله اتوماتيك', startDate: '2026-12-23', cash: 22000, cost: 19000, down: 10000, total: 28000, paid: 0, months: 14, status: 'active', schedule: makeSchedule('2027-01-23', 14, 28000) },
+        { id: 'c3', customerId: 'cu3', customer: 'رضا خطاب', phone: '01010500439', nid: '29401010003', product: 'Oppo Reno 15F 5G 8/256', startDate: '2026-12-23', cash: 14500, cost: 15000, down: 8500, total: 18000, paid: 0, months: 12, status: 'active', schedule: makeSchedule('2027-01-23', 12, 18000) }
       ],
       preselectedCustomerId: ''
     };
@@ -440,7 +465,7 @@
     function go(tab, cuId = '') { state.tab = tab; if (cuId) state.preselectedCustomerId = cuId; save(); openDrawer(false); render(); }
     function toggleLang() { document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl'; }
     function resetDemo() {
-      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30','qest_book_v31','qest_book_v32','qest_book_v33','qest_book_v34','qest_book_v35','qest_book_v36'].forEach(k => localStorage.removeItem(k));
+      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30','qest_book_v31','qest_book_v32','qest_book_v33','qest_book_v34','qest_book_v35'].forEach(k => localStorage.removeItem(k));
       state = structuredClone(defaultState);
       save();
       openDrawer(false);
@@ -466,6 +491,95 @@
       if (!c || !days) return;
       (c.schedule || []).forEach(s => { if (s.status !== 'paid') { const d = new Date(s.date); d.setDate(d.getDate() + days); s.date = d.toISOString().slice(0, 10); } });
       save(); closeModal(); render();
+    }
+
+    function openSchedule(id) {
+      state.selectedContractId = id;
+      state.tab = 'contract-details';
+      save();
+      render();
+    }
+
+    function openEditCustomerModal(contractId) {
+      const c = state.contracts.find(x => x.id === contractId); if (!c) return;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="row" style="padding-top:0"><strong>تعديل بيانات العميل</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>
+        <label>اسم العميل</label><input id="edCustName" value="${c.customer || ''}" />
+        <label>رقم الموبايل</label><input id="edCustPhone" value="${c.phone || ''}" />
+        <label>حالة العقد</label>
+        <select id="edCustStatus">
+          <option value="active" ${c.status==='active'?'selected':''}>نشط</option>
+          <option value="lawyer" ${c.status==='lawyer'?'selected':''}>عند المحامي</option>
+          <option value="completed" ${c.status==='completed'?'selected':''}>خالص</option>
+        </select>
+        <button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="saveEditedCustomer('${c.id}')">حفظ التعديلات</button>
+      `;
+      document.getElementById('modal').style.display = 'grid';
+    }
+    function saveEditedCustomer(contractId) {
+      const c = state.contracts.find(x => x.id === contractId); if (!c) return;
+      const name = document.getElementById('edCustName').value.trim();
+      const phone = document.getElementById('edCustPhone').value.trim();
+      const status = document.getElementById('edCustStatus').value;
+      if (name) {
+        const cu = state.customers.find(x => x.id === c.customerId || x.name === c.customer);
+        if (cu) { cu.name = name; if (phone) cu.phone = phone; }
+        c.customer = name;
+      }
+      if (phone) c.phone = phone;
+      c.status = status;
+      save(); closeModal(); render();
+    }
+
+    function openStatementModal(contractId) {
+      const c = state.contracts.find(x => x.id === contractId); if (!c) return;
+      const rem = Math.max(c.total - c.paid, 0);
+      document.getElementById('modalBody').innerHTML = `
+        <div class="row" style="padding-top:0"><div><strong>كشف حساب — ${c.customer}</strong><div class="muted">${c.product}</div></div><button class="icon-btn" onclick="closeModal()">✕</button></div>
+        <div class="row"><span>إجمالي الأقساط</span><strong>${fmt(c.total)}</strong></div>
+        <div class="row"><span>المدفوع</span><strong>${fmt(c.paid)}</strong></div>
+        <div class="row"><span>المتبقي</span><strong>${fmt(rem)}</strong></div>
+        <table style="margin-top:10px"><thead><tr><th>#</th><th>التاريخ</th><th>القسط</th><th>المدفوع</th><th>الحالة</th></tr></thead><tbody>${(c.schedule||[]).map(s=>`<tr><td>${s.num}</td><td>${formatDateAr(s.date)}</td><td>${fmt(s.amount)}</td><td>${fmt(s.paid||0)}</td><td>${s.status==='paid'?'مدفوع':'لسه'}</td></tr>`).join('')}</tbody></table>
+      `;
+      document.getElementById('modal').style.display = 'grid';
+    }
+
+    function sendWhatsAppReminder(contractId) {
+      const c = state.contracts.find(x => x.id === contractId); if (!c) return;
+      const nxt = nextDue(c);
+      const phoneDigits = String(c.phone || '').replace(/\D/g, '');
+      const waPhone = phoneDigits.startsWith('2') ? phoneDigits : '2' + phoneDigits;
+      const msg = nxt
+        ? `أهلاً ${c.customer}، تذكير بقسط ${c.product} (${state.store.name || 'الهدي'}): قيمة القسط ${fmt(nxt.amount - (nxt.paid||0))} بتاريخ ${formatDateAr(nxt.date)}.`
+        : `أهلاً ${c.customer}، تم سداد عقد ${c.product} بالكامل.`;
+      window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function payInstallmentRow(contractId, instNum) {
+      const c = state.contracts.find(x => x.id === contractId); if (!c) return;
+      const s = (c.schedule || []).find(x => x.num === instNum); if (!s) return;
+      const due = Math.max(s.amount - (s.paid || 0), 0);
+      if (due <= 0) return;
+      quickCollect(contractId, due, 'v1');
+    }
+
+    function changeInstallmentDate(contractId, instNum) {
+      const c = state.contracts.find(x => x.id === contractId); if (!c) return;
+      const s = (c.schedule || []).find(x => x.num === instNum); if (!s) return;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="row" style="padding-top:0"><strong>تغيير ميعاد القسط رقم ${instNum}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>
+        <label>التاريخ الجديد</label>
+        <input id="newInstDate" type="date" value="${s.date}" />
+        <button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="applyInstallmentDate('${contractId}', ${instNum})">حفظ الميعاد</button>
+      `;
+      document.getElementById('modal').style.display = 'grid';
+    }
+    function applyInstallmentDate(contractId, instNum) {
+      const c = state.contracts.find(x => x.id === contractId); if (!c) return;
+      const s = (c.schedule || []).find(x => x.num === instNum); if (!s) return;
+      const val = document.getElementById('newInstDate').value;
+      if (val) { s.date = val; save(); }
+      closeModal(); render();
     }
 
     function exportCSV(name, rows) {
@@ -538,22 +652,6 @@
       ).join('');
     }
 
-    function openSchedule(id) {
-      const c = state.contracts.find(x => x.id === id); if (!c) return;
-      document.getElementById('modalBody').innerHTML = `
-        <div class="row" style="padding-top:0"><div><strong>${c.customer}</strong><div class="muted">${c.product} · ${c.phone}${c.guarantorPhone ? ' · ضامن: ' + c.guarantorPhone : ''}</div></div><button class="icon-btn" onclick="closeModal()">✕</button></div>
-        ${c.notes ? `<div class="muted" style="margin-bottom:8px">ملاحظات: ${c.notes}</div>` : ''}
-        <label>حالة العقد</label>
-        <select onchange="setContractStatus('${c.id}', this.value)">
-          <option value="active" ${c.status==='active'?'selected':''}>نشط / شغال</option>
-          <option value="lawyer" ${c.status==='lawyer'?'selected':''}>عند المحامي</option>
-          <option value="completed" ${c.status==='completed'?'selected':''}>خالص</option>
-        </select>
-        <table style="margin-top:12px"><thead><tr><th>#</th><th>التاريخ</th><th>القسط</th><th>المدفوع</th><th>الحالة</th></tr></thead><tbody>${c.schedule.map(s=>`<tr><td>${s.num}</td><td>${s.date}</td><td>${fmt(s.amount)}</td><td>${fmt(s.paid||0)}</td><td>${s.status==='paid'?'خالص':'مستحق'}</td></tr>`).join('')}</tbody></table>
-        <button class="btn btn-soft" style="width:100%;margin-top:12px" onclick="window.print()">🖨️ طباعة جدول الأقساط</button>
-      `;
-      document.getElementById('modal').style.display = 'grid';
-    }
     function openCustomerModal(cuId) {
       const cu = state.customers.find(x => x.id === cuId); if (!cu) return;
       const custContracts = state.contracts.filter(c => c.customerId === cu.id || c.customer === cu.name);
@@ -571,19 +669,11 @@
       `;
       document.getElementById('modal').style.display = 'grid';
     }
-    function setContractStatus(id, status) { const c = state.contracts.find(x => x.id === id); if (c) { c.status = status; save(); render(); } }
     function setCustomerRating(id, rating) { const c = state.customers.find(x => x.id === id); if (c) { c.rating = rating; save(); render(); } }
 
     const paidCount = c => (c.schedule || []).filter(s => s.status === 'paid').length;
     const nextDue = c => (c.schedule || []).find(s => s.status !== 'paid') || null;
     function hasOverdue(c, now) { return (c.schedule || []).some(s => s.status !== 'paid' && new Date(s.date) < now); }
-
-    function setNewContractMonthsPreset(m) {
-      const inp = document.getElementById('ncMonths');
-      if (inp) inp.value = m;
-      document.querySelectorAll('.nc-preset-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.m) === Number(m)));
-      calcContractPreview();
-    }
 
     function calcContractPreview() {
       const cash = Number(document.getElementById('ncCash')?.value || 0);
@@ -785,7 +875,7 @@
       document.getElementById('storeName').textContent = state.store.name || 'الهدي';
       document.getElementById('drawerStoreName').textContent = state.store.name || 'الهدي';
       renderDrawer();
-      document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab));
+      document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab || (state.tab === 'contract-details' && b.dataset.tab === 'contracts')));
 
       const capTotal = state.capital.deposited - state.capital.withdrawn;
       const liqTotal = state.vaults.reduce((s, v) => s + Number(v.balance || 0), 0);
@@ -838,7 +928,64 @@
 
       const v = document.getElementById('view');
 
-      if (state.tab === 'calculator') {
+      if (state.tab === 'contract-details') {
+        const c = state.contracts.find(x => x.id === state.selectedContractId) || state.contracts[0];
+        if (!c) { go('contracts'); return; }
+        const rem = Math.max(c.total - c.paid, 0);
+        const overdue = (c.schedule || []).filter(s => s.status !== 'paid' && new Date(s.date) < now).reduce((sum, s) => sum + Math.max(s.amount - (s.paid || 0), 0), 0);
+        const isOver = overdue > 0;
+        const badgeText = c.status === 'completed' ? 'خالص' : (c.status === 'lawyer' ? 'عند المحامي' : (isOver ? 'متأخر' : 'نشط'));
+        const badgeClass = c.status === 'completed' ? 'done' : (isOver ? 'danger' : '');
+        const startLabel = formatDateAr(c.startDate || (c.schedule && c.schedule[0] ? c.schedule[0].date : '2026-12-23'));
+
+        v.innerHTML = `
+          <div>
+            <div class="cd-back-row"><button class="cd-back-link" onclick="go('contracts')">← كل العقود</button></div>
+            <h1 class="cd-product-title">${c.product}</h1>
+            <div class="cd-status-row"><span class="cd-badge ${badgeClass}">${badgeText}</span></div>
+            <div class="cd-meta">${c.customer} · ${c.phone} · من ${startLabel}</div>
+            <button class="cd-edit-link" onclick="openEditCustomerModal('${c.id}')">عدّل اسم العميل أو رقمه</button>
+            <div class="cd-actions">
+              <button class="cd-btn-wa" onclick="sendWhatsAppReminder('${c.id}')"><span>💬</span><span>تذكير واتساب</span></button>
+              <button class="cd-btn-soft" onclick="openStatementModal('${c.id}')"><span>كشف حساب</span></button>
+              <button class="cd-btn-soft" onclick="window.print()"><span>🖨️</span><span>اطبع العقد</span></button>
+            </div>
+          </div>
+
+          <div class="cd-stats">
+            <div class="cd-stat"><div class="lbl">اتدفع</div><div class="val">${fmt(c.paid)}</div></div>
+            <div class="cd-stat"><div class="lbl">إجمالي الأقساط</div><div class="val">${fmt(c.total)}</div></div>
+            <div class="cd-stat"><div class="lbl">المتأخر</div><div class="val ${overdue ? 'danger' : ''}">${fmt(overdue)}</div></div>
+            <div class="cd-stat"><div class="lbl">الباقي</div><div class="val">${fmt(rem)}</div></div>
+          </div>
+
+          <div class="cd-sched-card">
+            <h2 class="cd-sched-title">جدول الأقساط</h2>
+            ${(c.schedule || []).map(s => {
+              const isPaid = s.status === 'paid';
+              const due = Math.max(s.amount - (s.paid || 0), 0);
+              return `
+                <div class="cd-inst-row">
+                  <div class="cd-inst-top">
+                    <span class="cd-inst-state ${isPaid ? 'paid' : ''}">${isPaid ? 'مدفوع' : 'لسه'}</span>
+                    <div class="cd-inst-right">
+                      <div>
+                        <div class="cd-inst-amt">${fmt(s.amount)}</div>
+                        <div class="cd-inst-date">${formatDateAr(s.date)}</div>
+                      </div>
+                      <span class="cd-inst-num ${isPaid ? 'paid' : ''}">${s.num}</span>
+                    </div>
+                  </div>
+                  ${!isPaid ? `
+                    <button class="cd-pay-btn" onclick="payInstallmentRow('${c.id}', ${s.num})">سجّل الدفع</button>
+                    <div class="cd-reschedule-wrap"><button class="cd-reschedule-btn" onclick="changeInstallmentDate('${c.id}', ${s.num})">غيّر الميعاد</button></div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (state.tab === 'calculator') {
         ensureCalcState();
         const calc = state.calc;
         const curRate = calc.rates[calc.months] ?? '';
@@ -1114,13 +1261,7 @@
 
             <div class="grid-2">
               <div><label>الزيادة %</label><input id="ncRate" type="number" step="0.1" value="25" oninput="calcContractPreview()" /></div>
-              <div>
-                <label>عدد الشهور</label>
-                <input id="ncMonths" type="number" min="1" value="12" oninput="calcContractPreview()" />
-                <div class="nc-presets">
-                  ${[3,6,9,12,15,18,24].map(m => `<button type="button" class="nc-preset-btn ${m===12?'active':''}" data-m="${m}" onclick="setNewContractMonthsPreset(${m})">${m}</button>`).join('')}
-                </div>
-              </div>
+              <div><label>عدد الشهور</label><input id="ncMonths" type="number" min="1" value="12" oninput="calcContractPreview()" /></div>
             </div>
 
             <div class="grid-2">
@@ -1134,10 +1275,7 @@
             <div class="nc-preview" id="ncPreviewBox"></div>
             <div class="nc-error" id="ncError" style="display:none"></div>
 
-            <div class="nc-actions">
-              <button class="btn btn-primary" style="padding:12px" onclick="saveContract(false)">حفظ العقد</button>
-              <button class="btn btn-soft" style="padding:12px" onclick="saveContract(true)">🖨️ حفظ وطباعة</button>
-            </div>
+            <button class="btn btn-primary" style="width:100%;margin-top:12px;padding:12px" onclick="saveContract()">حفظ العقد</button>
           </div>
         `;
         calcContractPreview();
@@ -1204,7 +1342,7 @@
       const amt = Number(document.getElementById('payA').value || 0);
       if (!c || amt <= 0) return; quickCollect(c.id, amt, vaultId); render();
     }
-    function saveContract(andPrint = false) {
+    function saveContract() {
       const errEl = document.getElementById('ncError');
       const showErr = msg => { if (errEl) { errEl.textContent = msg; errEl.style.display = 'block'; } };
       const name = document.getElementById('ncName').value.trim();
@@ -1245,15 +1383,15 @@
         state.payments.unshift({ customer: name, amount: effDown, date: today(), vault: v.name + ' (مقدم)' });
       }
 
-      const newId = 'c' + Date.now();
       state.contracts.unshift({
-        id: newId,
+        id: 'c' + Date.now(),
         customerId: cu.id,
         customer: name,
         phone,
         guarantorPhone,
         nid,
         product: prod,
+        startDate: today(),
         cash,
         cost,
         down: effDown,
@@ -1268,10 +1406,6 @@
       state.preselectedCustomerId = '';
       save();
       go('contracts');
-      if (andPrint) {
-        openSchedule(newId);
-        setTimeout(() => window.print(), 200);
-      }
     }
     function saveImportedContract() {
       const customer = document.getElementById('imName').value.trim(), phone = document.getElementById('imPhone').value.trim(), product = document.getElementById('imProd').value.trim();
@@ -1280,7 +1414,7 @@
       const schedule = makeSchedule(today(), months, total);
       let rem = paid;
       for (const s of schedule) { if (rem <= 0) break; const t = Math.min(s.amount, rem); s.paid = t; rem -= t; if (s.paid >= s.amount) s.status = 'paid'; }
-      state.contracts.unshift({ id: 'c' + Date.now(), customer, phone, product, cash: total, cost: total, down: 0, total, paid, months, status: paid >= total ? 'completed' : 'active', schedule });
+      state.contracts.unshift({ id: 'c' + Date.now(), customer, phone, product, startDate: today(), cash: total, cost: total, down: 0, total, paid, months, status: paid >= total ? 'completed' : 'active', schedule });
       save(); go('contracts');
     }
     function saveExpense() {
