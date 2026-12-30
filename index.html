@@ -88,6 +88,27 @@
 
     .pill-link { background: var(--primary-soft); color: var(--primary); border: none; border-radius: 14px; padding: 10px 18px; font-weight: 800; font-size: 14px; cursor: pointer; white-space: nowrap; }
 
+    /* شاشة المصروفات المطابقة للصور */
+    .exp-title { margin: 0; font-size: 38px; font-weight: 900; line-height: 1.05; text-align: right; color: #161b18; }
+    .exp-desc { color: #676d68; font-size: 16px; line-height: 1.55; text-align: right; margin-top: 10px; }
+    .exp-cap-row { display: flex; justify-content: flex-end; margin-top: 12px; }
+    .exp-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .exp-stat { background: #fff; border: 1px solid #e7e2d8; border-radius: 22px; padding: 18px 16px; text-align: right; box-shadow: 0 2px 8px rgba(0,0,0,.02); }
+    .exp-stat .lbl { color: #6c736d; font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+    .exp-stat .val { font-size: 26px; font-weight: 900; color: #161b18; direction: ltr; unicode-bidi: plaintext; }
+    .exp-stat .val.red { color: var(--danger); }
+    .exp-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 26px; padding: 22px 20px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
+    .exp-card-title { margin: 0 0 12px; font-size: 23px; font-weight: 900; text-align: right; color: #161b18; }
+    .exp-submit { width: 100%; margin-top: 18px; padding: 16px; border-radius: 16px; font-size: 17px; font-weight: 900; }
+    .exp-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 4px; border-bottom: 1px solid #ece7dd; }
+    .exp-item:last-child { border-bottom: none; }
+    .exp-main { font-size: 17px; font-weight: 900; text-align: right; color: #161b18; }
+    .exp-meta { color: #8c908c; font-size: 14px; margin-top: 4px; text-align: right; }
+    .exp-cancel-btn { background: none; border: none; color: #6c736d; font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap; padding: 6px; }
+    .exp-item.cancelled .exp-main,
+    .exp-item.cancelled .exp-meta { text-decoration: line-through; opacity: .55; }
+
+    /* شاشة الخزن */
     .vaults-title { margin: 0; font-size: 38px; font-weight: 900; line-height: 1.05; text-align: right; }
     .vaults-desc { color: #676d68; font-size: 16px; line-height: 1.55; text-align: right; margin-top: 10px; }
     .vaults-cap-row { display: flex; justify-content: flex-end; margin-top: 12px; }
@@ -282,7 +303,7 @@
   </div>
 
   <script>
-    const KEY = 'qest_book_v27';
+    const KEY = 'qest_book_v28';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
     const fmt = n => fmtNum(n) + ' ج.م';
     const today = () => new Date().toISOString().slice(0, 10);
@@ -308,7 +329,7 @@
     }
 
     const defaultState = {
-      tab: 'vaults',
+      tab: 'expenses',
       promoDismissed: false,
       capMode: 'deposit',
       contractFilter: 'active',
@@ -347,7 +368,11 @@
         { id: 't3', from: 'الخزنة (كاش)', to: 'محمد ابو السعيد', amount: 3100, date: '2026-12-25', note: 'فودافون كاش', cancelled: true },
         { id: 't4', from: 'الخزنة (كاش)', to: 'عبده السباك', amount: 800, date: '2026-12-24', note: 'سداد قسط فودافون كاش', cancelled: true }
       ],
-      expenses: [],
+      expenses: [
+        { id: 'e1', type: 'إيجار', amount: 1000, date: '2026-12-02', vaultId: 'v1', note: 'شخصي', cancelled: true },
+        { id: 'e2', type: 'أخرى', amount: 1000, date: '2026-12-02', vaultId: 'v1', note: 'محمد مصطفى', cancelled: true },
+        { id: 'e3', type: 'أخرى', amount: 1000, date: '2026-12-02', vaultId: 'v1', note: 'محمد مصطفى', cancelled: true }
+      ],
       payments: [],
       customers: [
         { id: 'cu2', name: 'حنان حاتم', phone: '01010500439', nid: '29201010002', rating: 'new' },
@@ -372,7 +397,7 @@
     function toggleLimit() { state.unlimited = !state.unlimited; save(); render(); }
     function toggleLang() { document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl'; }
     function resetDemo() {
-      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27'].forEach(k => localStorage.removeItem(k));
+      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28'].forEach(k => localStorage.removeItem(k));
       state = structuredClone(defaultState);
       save();
       openDrawer(false);
@@ -625,7 +650,64 @@
 
       const v = document.getElementById('view');
 
-      if (state.tab === 'vaults') {
+      if (state.tab === 'expenses') {
+        const byType = {};
+        activeExpenses.forEach(e => { byType[e.type] = (byType[e.type] || 0) + Number(e.amount || 0); });
+        const topType = Object.entries(byType).sort((a, b) => b[1] - a[1])[0];
+        const topLabel = topType ? topType[0] : '—';
+
+        v.innerHTML = `
+          <div>
+            <h1 class="exp-title">المصروفات</h1>
+            <div class="exp-desc">سجّل مصاريف الشغل (إعلانات، شحن، إيجار...). بتتخصم من السيولة، والداشبورد بيحسب صافي الربح بعدها. السحب الشخصي سجّله في رأس المال.</div>
+            <div class="exp-cap-row">
+              <button class="pill-link" onclick="go('capital')">رأس المال ←</button>
+            </div>
+          </div>
+
+          <div class="exp-stats">
+            <div class="exp-stat">
+              <div class="lbl">أكبر بند الشهر ده</div>
+              <div class="val">${topLabel}</div>
+            </div>
+            <div class="exp-stat">
+              <div class="lbl">مصروفات الشهر ده</div>
+              <div class="val red">${fmt(expTotal)}</div>
+            </div>
+          </div>
+
+          <div class="exp-card">
+            <h2 class="exp-card-title">مصروف جديد</h2>
+            <label>النوع</label>
+            <select id="expType">
+              <option value="">اختار...</option>
+              ${EXPENSE_TYPES.map(t => `<option value="${t}">${t}</option>`).join('')}
+            </select>
+            <label>المبلغ</label>
+            <input id="expAmt" type="number" placeholder="" />
+            <label>التاريخ</label>
+            <input id="expDate" type="date" value="${today()}" />
+            <label>اتدفع من خزنة</label>
+            <select id="expVault">${state.vaults.filter(x => !x.hidden).map(x => `<option value="${x.id}">${x.name}</option>`).join('')}</select>
+            <label>ملاحظة (اختياري)</label>
+            <input id="expNote" placeholder="مثلًا: إعلان فيسبوك الأسبوع ده" />
+            <button class="btn btn-primary exp-submit" onclick="saveExpense()">سجّل المصروف</button>
+          </div>
+
+          <div class="exp-card">
+            <h2 class="exp-card-title">سجل المصروفات (${state.expenses.length})</h2>
+            ${state.expenses.length ? state.expenses.map(e => `
+              <div class="exp-item ${e.cancelled ? 'cancelled' : ''}">
+                <div>
+                  <div class="exp-main">- ${fmt(e.amount)} · ${e.type}</div>
+                  <div class="exp-meta">${formatDateAr(e.date)}${e.note ? ' · ' + e.note : ''}</div>
+                </div>
+                <button class="exp-cancel-btn" onclick="toggleExpenseCancel('${e.id}')">${e.cancelled ? 'اتلغى' : 'إلغاء'}</button>
+              </div>
+            `).join('') : `<div class="muted">لا توجد مصروفات مسجلة بعد.</div>`}
+          </div>
+        `;
+      } else if (state.tab === 'vaults') {
         const primaryVault = state.vaults.find(x => x.primary) || state.vaults[0];
         const otherVaults = state.vaults.filter(x => x.id !== (primaryVault && primaryVault.id));
         const vaultTypeBadge = t => t === 'فودافون كاش' ? 'فودافون<br>كاش' : t;
@@ -925,11 +1007,6 @@
           </div>
           <div class="card">${res ? `<div class="row"><strong>${fmt(res.down)}</strong><span>المقدم</span></div><div class="row"><strong>${fmt(res.markup)}</strong><span>الزيادة</span></div><div class="row"><strong>${fmt(res.total)}</strong><span>الإجمالي</span></div><div class="row"><strong>${fmt(res.monthly)}</strong><span>القسط الشهري</span></div>${res.realProfit!==null?`<div class="row"><strong>${fmt(res.realProfit)}</strong><span>الربح الفعلي التقديري</span></div>`:''}` : 'اكتب سعر الكاش لحساب الأقساط.'}</div>
         `;
-      } else if (state.tab === 'expenses') {
-        v.innerHTML = `
-          <div class="card"><strong>مصروف جديد</strong><label>النوع</label><select id="expType">${EXPENSE_TYPES.map(t=>`<option value="${t}">${t}</option>`).join('')}</select><label>المبلغ</label><input id="expAmt" type="number" /><label>ملاحظة</label><input id="expNote" /><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="saveExpense()">سجّل المصروف</button></div>
-          <div class="card"><strong>سجل المصروفات (${fmt(expTotal)})</strong>${state.expenses.length ? state.expenses.map(e=>`<div class="row ${e.cancelled?'strike':''}"><div><strong>${e.type} · ${fmt(e.amount)}</strong><div class="muted">${e.date} · ${e.note||''}</div></div><button class="btn btn-outline btn-sm" onclick="toggleExpenseCancel('${e.id}')">${e.cancelled?'استعادة':'إلغاء'}</button></div>`).join('') : `<div class="muted" style="margin-top:8px">لا توجد مصروفات بعد.</div>`}</div>
-        `;
       } else if (state.tab === 'new-contract') {
         v.innerHTML = `<div class="card"><h2>فتح عقد تقسيط جديد</h2><label>اسم العميل *</label><input id="ncName" /><label>الموبايل *</label><input id="ncPhone" /><label>الرقم القومي</label><input id="ncNid" /><label>المنتج *</label><input id="ncProd" /><div class="grid-3"><div><label>الكاش *</label><input id="ncCash" type="number" /></div><div><label>التكلفة</label><input id="ncCost" type="number" /></div><div><label>المقدم</label><input id="ncDown" type="number" value="0" /></div></div><div class="grid-2"><div><label>الزيادة %</label><input id="ncRate" type="number" value="25" /></div><div><label>عدد الشهور</label><input id="ncMonths" type="number" value="12" /></div></div><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="saveContract()">حفظ العقد</button></div>`;
       } else if (state.tab === 'import') {
@@ -1015,7 +1092,18 @@
       state.contracts.unshift({ id: 'c' + Date.now(), customer, phone, product, cash: total, cost: total, down: 0, total, paid, months, status: paid >= total ? 'completed' : 'active', schedule });
       save(); go('contracts');
     }
-    function saveExpense() { const type = document.getElementById('expType').value, amount = Number(document.getElementById('expAmt').value || 0), note = document.getElementById('expNote').value.trim(); if (!amount) return; state.vaults[0].balance -= amount; state.expenses.unshift({ id: 'e' + Date.now(), type, amount, date: today(), vaultId: 'v1', note, cancelled: false }); save(); go('expenses'); }
+    function saveExpense() {
+      const type = document.getElementById('expType').value;
+      const amount = Number(document.getElementById('expAmt').value || 0);
+      const date = document.getElementById('expDate').value || today();
+      const vaultId = document.getElementById('expVault').value || 'v1';
+      const note = document.getElementById('expNote').value.trim();
+      if (!type || amount <= 0) return;
+      const v = state.vaults.find(x => x.id === vaultId) || state.vaults[0];
+      v.balance -= amount;
+      state.expenses.unshift({ id: 'e' + Date.now(), type, amount, date, vaultId: v.id, note, cancelled: false });
+      save(); render();
+    }
     function saveCapitalTx() {
       const amt = Number(document.getElementById('capAmt').value || 0);
       const date = document.getElementById('capDate').value || today();
