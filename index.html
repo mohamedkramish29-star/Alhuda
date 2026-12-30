@@ -79,7 +79,7 @@
 
     .pill-link { background: var(--primary-soft); color: var(--primary); border: none; border-radius: 12px; padding: 7px 12px; font-weight: 800; font-size: 11.5px; cursor: pointer; white-space: nowrap; }
 
-    /* تفاصيل العقد الكاملة — مصغرة ومحاذاة نص يمين / أرقام شمال */
+    /* تفاصيل العقد الكاملة */
     .cd-back-row { display: flex; justify-content: flex-start; margin-bottom: 2px; }
     .cd-back-link { background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; padding: 2px 0; text-align: right; }
     .cd-product-title { margin: 0; font-size: 20px; font-weight: 900; line-height: 1.25; text-align: right; color: #161b18; }
@@ -89,7 +89,7 @@
     .cd-badge.done { background: #e3f3ea; color: var(--primary); }
     .cd-meta { color: #5f6661; font-size: 12px; font-weight: 700; margin-top: 8px; text-align: right; line-height: 1.5; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
     .cd-edit-link { background: none; border: none; color: #1b221e; font-size: 12px; font-weight: 700; cursor: pointer; padding: 3px 0; margin-top: 2px; text-align: right; display: block; width: fit-content; }
-    .cd-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
+    .cd-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 10px; }
     .cd-btn-wa { background: var(--primary); color: #fff; border: none; border-radius: 12px; padding: 9.5px 7px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
     .cd-btn-soft { background: #fff; color: #1b221e; border: 1px solid #e2dcd1; border-radius: 12px; padding: 9.5px 7px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.03); }
     .cd-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 2px; }
@@ -112,6 +112,13 @@
     .cd-pay-btn { width: 100%; margin-top: 9px; padding: 10px; border-radius: 12px; background: var(--primary); color: #fff; border: none; font-size: 12.5px; font-weight: 900; cursor: pointer; }
     .cd-reschedule-wrap { display: flex; justify-content: flex-start; margin-top: 6px; }
     .cd-reschedule-btn { background: none; border: none; color: #555c57; font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 2px 0; text-align: right; }
+
+    /* إيصال السداد وصورة العقد */
+    .receipt-box { background: #fff; border: 1.5px solid var(--primary); border-radius: 16px; padding: 14px; text-align: right; margin-top: 8px; }
+    .receipt-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #d6d0c4; padding-bottom: 8px; margin-bottom: 8px; }
+    .receipt-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #f2eee6; font-size: 12px; }
+    .receipt-row:last-child { border-bottom: none; }
+    .receipt-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 
     /* فتح عقد جديد */
     .nc-title { margin: 0; font-size: 19px; font-weight: 900; color: #161b18; text-align: right; }
@@ -315,6 +322,13 @@
     table { width: 100%; border-collapse: collapse; font-size: 11px; }
     th, td { padding: 6px 5px; border-bottom: 1px solid var(--border); text-align: right; }
     td.num-td, th.num-td { text-align: left; direction: ltr; unicode-bidi: isolate; }
+
+    @media print {
+      body { background: #fff; padding-bottom: 0; }
+      .topbar, .nav, .fab, .drawer-backdrop, .drawer, .cd-actions, .cd-edit-link, .cd-back-row, .cd-pay-btn, .cd-reschedule-wrap, .receipt-actions { display: none !important; }
+      .modal-backdrop { position: static; background: none; padding: 0; display: block !important; }
+      .modal { max-height: none; box-shadow: none; border: none; width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -506,6 +520,144 @@
       render();
     }
 
+    function buildReceiptData(contractId, paidAmount = null, instNum = null) {
+      const c = state.contracts.find(x => x.id === contractId);
+      if (!c) return null;
+      const rem = Math.max(c.total - c.paid, 0);
+      const amount = paidAmount ?? (state.payments.find(p => p.customer === c.customer)?.amount || c.paid);
+      return {
+        store: state.store.name || 'الهدي',
+        receiptNo: 'RCP-' + String(c.id).toUpperCase() + (instNum ? '-' + instNum : ''),
+        date: today(),
+        customer: c.customer,
+        phone: c.phone,
+        product: c.product,
+        amount,
+        total: c.total,
+        paid: c.paid,
+        rem,
+        instNum
+      };
+    }
+
+    function renderReceiptCanvas(data) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 760;
+      canvas.height = 960;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#f3ede2';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(36, 36, canvas.width - 72, canvas.height - 72);
+
+      ctx.fillStyle = '#143f2f';
+      ctx.fillRect(36, 36, canvas.width - 72, 126);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 32px Tahoma, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(data.store + ' — قسط بوك', canvas.width - 70, 94);
+      ctx.font = '22px Tahoma, sans-serif';
+      ctx.fillText(data.instNum ? 'إيصال سداد قسط #' + data.instNum : 'ملخص عقد تقسيط', canvas.width - 70, 136);
+
+      const lines = [
+        ['رقم الإيصال', data.receiptNo, true],
+        ['التاريخ', data.date, true],
+        ['العميل', data.customer, false],
+        ['الموبايل', data.phone, true],
+        ['المنتج', data.product, false],
+        ['المبلغ المسدد الآن', fmtNum(data.amount) + ' ج.م', true],
+        ['إجمالي الأقساط', fmtNum(data.total) + ' ج.م', true],
+        ['إجمالي المدفوع', fmtNum(data.paid) + ' ج.م', true],
+        ['المتبقي', fmtNum(data.rem) + ' ج.م', true]
+      ];
+
+      let y = 230;
+      lines.forEach(([label, val, isLtr]) => {
+        ctx.fillStyle = '#6c736d';
+        ctx.font = 'bold 23px Tahoma, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(label, canvas.width - 70, y);
+
+        ctx.fillStyle = '#161b18';
+        ctx.font = 'bold 24px Tahoma, sans-serif';
+        ctx.textAlign = isLtr ? 'left' : 'right';
+        ctx.fillText(String(val || '—'), isLtr ? 70 : canvas.width - 70, y + 35);
+
+        ctx.strokeStyle = '#ece7dd';
+        ctx.beginPath();
+        ctx.moveTo(70, y + 55);
+        ctx.lineTo(canvas.width - 70, y + 55);
+        ctx.stroke();
+        y += 74;
+      });
+
+      return canvas;
+    }
+
+    function openReceiptModal(contractId, paidAmount = null, instNum = null) {
+      const d = buildReceiptData(contractId, paidAmount, instNum);
+      if (!d) return;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="row" style="padding-top:0">
+          <strong>${d.instNum ? 'إيصال سداد قسط #' + d.instNum : 'صورة العقد'}</strong>
+          <button class="icon-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div class="receipt-box">
+          <div class="receipt-head">
+            <div><strong>${d.store}</strong><div class="muted">${d.instNum ? 'إيصال سداد قسط' : 'ملخص عقد تقسيط'}</div></div>
+            <span class="num">${d.receiptNo}</span>
+          </div>
+          <div class="receipt-row"><span>التاريخ</span><span class="num">${d.date}</span></div>
+          <div class="receipt-row"><span>العميل</span><strong>${d.customer}</strong></div>
+          <div class="receipt-row"><span>الموبايل</span><span class="num">${d.phone}</span></div>
+          <div class="receipt-row"><span>المنتج</span><strong>${d.product}</strong></div>
+          <div class="receipt-row"><span>المبلغ المسدد</span><strong class="num">${fmtNum(d.amount)} ج.م</strong></div>
+          <div class="receipt-row"><span>المدفوع حتى الآن</span><strong class="num">${fmtNum(d.paid)} ج.م</strong></div>
+          <div class="receipt-row"><span>المتبقي</span><strong class="num">${fmtNum(d.rem)} ج.م</strong></div>
+        </div>
+        <div class="receipt-actions">
+          <button class="btn btn-primary" onclick="shareReceiptWhatsApp('${contractId}', ${Number(d.amount || 0)}, ${instNum || 'null'})">إرسال واتساب</button>
+          <button class="btn btn-soft" onclick="downloadReceiptPNG('${contractId}', ${Number(d.amount || 0)}, ${instNum || 'null'})">حفظ صورة PNG</button>
+          <button class="btn btn-outline" onclick="window.print()">طباعة / PDF</button>
+          <button class="btn btn-outline" onclick="closeModal()">إغلاق</button>
+        </div>
+      `;
+      document.getElementById('modal').style.display = 'grid';
+    }
+
+    function downloadReceiptPNG(contractId, paidAmount = null, instNum = null) {
+      const d = buildReceiptData(contractId, paidAmount, instNum);
+      if (!d) return;
+      const canvas = renderReceiptCanvas(d);
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = `${d.receiptNo}.png`;
+      a.click();
+    }
+
+    async function shareReceiptWhatsApp(contractId, paidAmount = null, instNum = null) {
+      const d = buildReceiptData(contractId, paidAmount, instNum);
+      if (!d) return;
+      const canvas = renderReceiptCanvas(d);
+      const text = `${d.store} — ${d.instNum ? 'إيصال سداد قسط #' + d.instNum : 'ملخص عقد'}\nالعميل: ${d.customer}\nالمنتج: ${d.product}\nالمبلغ المسدد: ${fmtNum(d.amount)} ج.م\nالمتبقي: ${fmtNum(d.rem)} ج.م\nالتاريخ: ${d.date}`;
+
+      const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+      const file = blob ? new File([blob], `${d.receiptNo}.png`, { type: 'image/png' }) : null;
+
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ title: d.receiptNo, text, files: [file] });
+          return;
+        } catch (_) {}
+      }
+
+      downloadReceiptPNG(contractId, paidAmount, instNum);
+      const phoneDigits = String(d.phone || '').replace(/\D/g, '');
+      const waPhone = phoneDigits.startsWith('2') ? phoneDigits : '2' + phoneDigits;
+      window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
     function openEditCustomerModal(contractId) {
       const c = state.contracts.find(x => x.id === contractId); if (!c) return;
       document.getElementById('modalBody').innerHTML = `
@@ -567,6 +719,7 @@
       const due = Math.max(s.amount - (s.paid || 0), 0);
       if (due <= 0) return;
       quickCollect(contractId, due, 'v1');
+      openReceiptModal(contractId, due, instNum);
     }
 
     function changeInstallmentDate(contractId, instNum) {
@@ -959,6 +1112,7 @@
             <button class="cd-edit-link" onclick="openEditCustomerModal('${c.id}')">عدّل اسم العميل أو رقمه</button>
             <div class="cd-actions">
               <button class="cd-btn-wa" onclick="sendWhatsAppReminder('${c.id}')"><span>💬</span><span>تذكير واتساب</span></button>
+              <button class="cd-btn-soft" onclick="openReceiptModal('${c.id}')"><span>🖼️</span><span>صورة العقد</span></button>
               <button class="cd-btn-soft" onclick="openStatementModal('${c.id}')"><span>كشف حساب</span></button>
               <button class="cd-btn-soft" onclick="window.print()"><span>🖨️</span><span>اطبع العقد</span></button>
             </div>
@@ -1351,7 +1505,10 @@
       const c = state.contracts.find(x => x.id === document.getElementById('payC').value);
       const vaultId = document.getElementById('payV').value;
       const amt = Number(document.getElementById('payA').value || 0);
-      if (!c || amt <= 0) return; quickCollect(c.id, amt, vaultId); render();
+      if (!c || amt <= 0) return;
+      quickCollect(c.id, amt, vaultId);
+      render();
+      openReceiptModal(c.id, amt);
     }
     function saveContract() {
       const errEl = document.getElementById('ncError');
@@ -1394,8 +1551,9 @@
         state.payments.unshift({ customer: name, amount: effDown, date: today(), vault: v.name + ' (مقدم)' });
       }
 
+      const newId = 'c' + Date.now();
       state.contracts.unshift({
-        id: 'c' + Date.now(),
+        id: newId,
         customerId: cu.id,
         customer: name,
         phone,
@@ -1416,7 +1574,9 @@
       });
       state.preselectedCustomerId = '';
       save();
-      go('contracts');
+      state.selectedContractId = newId;
+      go('contract-details');
+      openReceiptModal(newId, effDown || total);
     }
     function saveImportedContract() {
       const customer = document.getElementById('imName').value.trim(), phone = document.getElementById('imPhone').value.trim(), product = document.getElementById('imProd').value.trim();
