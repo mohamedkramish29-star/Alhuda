@@ -108,8 +108,8 @@
     .cap-stat .val.danger { color: var(--danger); }
     .cap-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 26px; padding: 22px 20px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
     .cap-card-title { margin: 0 0 14px; font-size: 23px; font-weight: 900; text-align: right; color: #161b18; }
-    .mode-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 4px 0 14px; }
-    .mode-btn { border: none; border-radius: 16px; padding: 15px 12px; font-weight: 800; font-size: 16px; cursor: pointer; background: #f2ede3; color: #1b221e; }
+    .mode-toggle { display: flex; flex-direction: row-reverse; gap: 12px; margin: 4px 0 14px; }
+    .mode-btn { flex: 1; border: none; border-radius: 16px; padding: 15px 12px; font-weight: 800; font-size: 16px; cursor: pointer; background: #f2ede3; color: #1b221e; }
     .mode-btn.active { background: var(--primary); color: #fff; }
     .cap-submit { width: 100%; margin-top: 18px; padding: 16px; border-radius: 18px; font-size: 18px; font-weight: 900; }
     .ledger-item { display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 4px; border-bottom: 1px solid #ece7dd; }
@@ -264,7 +264,7 @@
   </div>
 
   <script>
-    const KEY = 'qest_book_v21';
+    const KEY = 'qest_book_v22';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
     const fmt = n => fmtNum(n) + ' ج.م';
     const today = () => new Date().toISOString().slice(0, 10);
@@ -343,7 +343,7 @@
     function toggleLimit() { state.unlimited = !state.unlimited; save(); render(); }
     function toggleLang() { document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl'; }
     function resetDemo() {
-      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21'].forEach(k => localStorage.removeItem(k));
+      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22'].forEach(k => localStorage.removeItem(k));
       state = structuredClone(defaultState);
       save();
       openDrawer(false);
@@ -609,9 +609,9 @@
 
           <div class="cap-card">
             <h2 class="cap-card-title">حركة جديدة</h2>
-            <div class="mode-toggle">
-              <button class="mode-btn ${state.capMode==='deposit'?'active':''}" onclick="state.capMode='deposit';render()">إيداع (حطيت فلوس)</button>
-              <button class="mode-btn ${state.capMode==='withdraw'?'active':''}" onclick="state.capMode='withdraw';render()">سحب (خدت فلوس)</button>
+            <div class="mode-toggle" dir="rtl" data-cap-mode="${state.capMode}">
+              <button type="button" class="mode-btn ${state.capMode==='deposit'?'active':''}" onclick="state.capMode='deposit';render()">إيداع (حطيت فلوس)</button>
+              <button type="button" class="mode-btn ${state.capMode==='withdraw'?'active':''}" onclick="state.capMode='withdraw';render()">سحب (خدت فلوس)</button>
             </div>
             <label>المبلغ</label>
             <input id="capAmt" type="number" placeholder="" />
