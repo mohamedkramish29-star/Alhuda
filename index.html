@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>قسط بوك — الهدي</title>
+  <title>قسط بوك — الهــدي للتجاره و التقسيط</title>
   <style>
     :root {
       --bg: #f3ede2;
@@ -22,11 +22,12 @@
 
     .num { direction: ltr; unicode-bidi: isolate; text-align: left; display: inline-block; }
 
-    .topbar { background: var(--bg); padding: 9px 14px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 30; }
-    .brand { display: flex; align-items: center; gap: 9px; }
-    .logo { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--primary); color: var(--primary); display: grid; place-items: center; font-weight: 900; background: #fff; font-size: 13px; overflow: hidden; }
+    .topbar { background: var(--bg); padding: 9px 14px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 30; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .logo { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--primary); color: var(--primary); display: grid; place-items: center; font-weight: 900; background: #fff; font-size: 13px; overflow: hidden; flex-shrink: 0; }
     .logo img { width: 100%; height: 100%; object-fit: cover; }
-    .icon-btn { background: #fff; border: 1px solid var(--border); border-radius: 11px; padding: 5px 9px; font-weight: 700; font-size: 11.5px; cursor: pointer; }
+    .brand-title { font-weight: 900; font-size: 12.5px; line-height: 1.25; text-align: right; color: var(--text); }
+    .icon-btn { background: #fff; border: 1px solid var(--border); border-radius: 11px; padding: 5px 9px; font-weight: 700; font-size: 11.5px; cursor: pointer; flex-shrink: 0; }
 
     .app { max-width: 520px; margin: 0 auto; padding: 9px 13px 18px; display: grid; gap: 10px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px; }
@@ -147,7 +148,7 @@
     .receipt-box { background: #fff; border: 1.5px solid var(--primary); border-radius: 16px; padding: 14px; text-align: right; margin-top: 8px; position: relative; }
     .receipt-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #d6d0c4; padding-bottom: 9px; margin-bottom: 9px; gap: 8px; }
     .receipt-brand { display: flex; align-items: center; gap: 9px; }
-    .receipt-stamp { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--primary); display: grid; place-items: center; font-size: 10px; font-weight: 900; color: var(--primary); overflow: hidden; background: #f8fbf9; flex-shrink: 0; }
+    .receipt-stamp { width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--primary); display: grid; place-items: center; font-size: 10px; font-weight: 900; color: var(--primary); overflow: hidden; background: #f8fbf9; flex-shrink: 0; text-align: center; line-height: 1.2; padding: 3px; }
     .receipt-stamp img { width: 100%; height: 100%; object-fit: cover; }
     .receipt-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #f2eee6; font-size: 12px; gap: 10px; }
     .receipt-row:last-child { border-bottom: none; }
@@ -343,8 +344,6 @@
     .nav button { background: none; border: none; font-size: 10.5px; color: var(--muted); font-weight: 700; cursor: pointer; }
     .nav button.active { color: var(--primary); }
 
-    .fab { position: fixed; bottom: 76px; left: 15px; width: 52px; height: 52px; border-radius: 50%; background: var(--primary); color: #fff; border: none; font-size: 19px; cursor: pointer; z-index: 25; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
-
     label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text); margin: 9px 0 4px; text-align: right; }
     input, select, textarea { width: 100%; padding: 9.5px 12px; border-radius: 12.5px; border: 1px solid #e2dcd1; background: #fff; font-size: 12.5px; text-align: right; }
     .btn { border: none; border-radius: 12px; padding: 9.5px 12px; font-weight: 800; cursor: pointer; font-size: 12.5px; }
@@ -362,7 +361,7 @@
 
     @media print {
       body { background: #fff; padding-bottom: 0; }
-      .topbar, .nav, .fab, .drawer-backdrop, .drawer, .cd-actions, .cd-edit-link, .cd-back-row, .cd-btn-grid, .cd-undo-btn, .cd-reschedule-wrap, .receipt-actions, .cu-new-contract-btn, .cu-edit-link, .cu-stmt-wrap { display: none !important; }
+      .topbar, .nav, .drawer-backdrop, .drawer, .cd-actions, .cd-edit-link, .cd-back-row, .cd-btn-grid, .cd-undo-btn, .cd-reschedule-wrap, .receipt-actions, .cu-new-contract-btn, .cu-edit-link, .cu-stmt-wrap { display: none !important; }
       .modal-backdrop { position: static; background: none; padding: 0; display: block !important; }
       .modal { max-height: none; box-shadow: none; border: none; width: 100%; }
     }
@@ -373,7 +372,7 @@
     <div class="brand">
       <div class="logo" id="topLogo">ق</div>
       <div>
-        <div style="font-weight:900;font-size:14px;line-height:1.1;text-align:right" id="storeName">الهدي</div>
+        <div class="brand-title" id="storeName">الهــدي للتجاره و التقسيط</div>
         <div class="muted" style="font-size:10px;text-align:right">قسط بوك</div>
       </div>
     </div>
@@ -385,7 +384,6 @@
   </header>
 
   <main class="app" id="view"></main>
-  <button class="fab" onclick="openSupportModal()">💬</button>
 
   <nav class="nav">
     <button data-tab="dashboard" onclick="go('dashboard')">🏠<br>الرئيسية</button>
@@ -402,7 +400,7 @@
         <button class="icon-btn" style="border:2px solid #9ec5ff;border-radius:13px;padding:6px 11px" onclick="openDrawer(false)">✕</button>
         <div class="brand">
           <div style="text-align:left">
-            <div style="font-weight:900;font-size:14px" id="drawerStoreName">الهدي</div>
+            <div class="brand-title" id="drawerStoreName">الهــدي للتجاره و التقسيط</div>
             <div class="muted" style="font-size:10px">قسط بوك</div>
           </div>
           <div class="logo" id="drawerLogo">ق</div>
@@ -421,7 +419,9 @@
   </div>
 
   <script>
-    const KEY = 'qest_book_v40';
+    const KEY = 'qest_book_v42';
+    const BRAND_TITLE = 'الهــدي للتجاره و التقسيط';
+    const STAMP_LABEL = 'الهـدي';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
     const fmt = n => `<span class="num">${fmtNum(n)} ج.م</span>`;
     const today = () => new Date().toISOString().slice(0, 10);
@@ -462,7 +462,7 @@
       newContractBasis: 'remaining',
       calc: { basis: 'remaining', product: '', cash: '', cost: '', down: 0, downMode: 'amount', months: 12, rates: { 3: '', 6: '', 9: 23, 12: 31, 15: 34, 18: '', 24: '' } },
       unlimited: false,
-      store: { name: 'الهدي', phone: '', address: '', notes: '', receiptNote: 'يرجى الاحتفاظ بالإيصال للمراجعة والتأكيد.', logoDataUrl: '' },
+      store: { name: BRAND_TITLE, phone: '', address: '', notes: '', receiptNote: 'يرجى الاحتفاظ بالإيصال للمراجعة والتأكيد.', logoDataUrl: '' },
       capital: { deposited: 62650, withdrawn: 8000 },
       ledger: [
         { id: 'l17', type: 'deposit', amount: 5000, date: '2026-12-30', note: 'سلف محمود الميت', vaultId: 'v1', cancelled: false },
@@ -535,7 +535,7 @@
     function go(tab, cuId = '') { state.tab = tab; if (cuId) state.preselectedCustomerId = cuId; save(); openDrawer(false); render(); }
     function toggleLang() { document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl'; }
     function resetDemo() {
-      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30','qest_book_v31','qest_book_v32','qest_book_v33','qest_book_v34','qest_book_v35','qest_book_v36','qest_book_v37','qest_book_v38','qest_book_v39','qest_book_v40'].forEach(k => localStorage.removeItem(k));
+      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30','qest_book_v31','qest_book_v32','qest_book_v33','qest_book_v34','qest_book_v35','qest_book_v36','qest_book_v37','qest_book_v38','qest_book_v39','qest_book_v40','qest_book_v41','qest_book_v42'].forEach(k => localStorage.removeItem(k));
       state = structuredClone(defaultState);
       state.tab = 'dashboard';
       vaultTransferFeedback = null;
@@ -547,10 +547,6 @@
 
     function showTip(txt) {
       document.getElementById('modalBody').innerHTML = `<div class="row" style="padding-top:0"><strong>توضيح</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div style="line-height:1.6;text-align:right">${txt}</div>`;
-      document.getElementById('modal').style.display = 'grid';
-    }
-    function openSupportModal() {
-      document.getElementById('modalBody').innerHTML = `<div class="row" style="padding-top:0"><strong>فريق قسط بوك</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><textarea id="supTxt" rows="4" placeholder="اكتب ملاحظتك أو سؤالك..."></textarea><button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="alert('تم حفظ رسالتك.');closeModal()">إرسال</button>`;
       document.getElementById('modal').style.display = 'grid';
     }
     function openRescheduleModal() {
@@ -582,7 +578,7 @@
     function openCustomerStatementModal(cuId) {
       const cu = state.customers.find(x => x.id === cuId); if (!cu) return;
       const cList = state.contracts.filter(c => c.customerId === cu.id || c.customer === cu.name);
-      const pList = state.payments.filter(p => c.customer === cu.name || cList.some(c => c.id === p.contractId));
+      const pList = state.payments.filter(p => p.customer === cu.name || cList.some(c => c.id === p.contractId));
       const total = cList.reduce((s, c) => s + c.total, 0);
       const paid = cList.reduce((s, c) => s + c.paid, 0);
       const rem = Math.max(total - paid, 0);
@@ -679,8 +675,19 @@
       const rem = Math.max(c.total - c.paid, 0);
       const amount = paidAmount ?? (state.payments.find(p => p.contractId === c.id || p.customer === c.customer)?.amount || c.paid);
       const prevPayments = state.payments.filter(p => p.contractId === c.id || (!p.contractId && p.customer === c.customer)).slice(0, 5);
+      const sched = c.schedule || [];
+      const remainingInstallments = sched.filter(s => s.status !== 'paid').length;
+      const totalInstallments = sched.length || c.months || 0;
+      const installmentSummary = instNum
+        ? (remainingInstallments > 0
+            ? `سداد قسط رقم ${instNum} — الباقي ${remainingInstallments} قسط`
+            : `سداد قسط رقم ${instNum} — خالص بالكامل`)
+        : (remainingInstallments > 0
+            ? `الباقي ${remainingInstallments} قسط من ${totalInstallments}`
+            : 'خالص بالكامل');
       return {
-        store: state.store.name || 'الهدي',
+        store: state.store.name || BRAND_TITLE,
+        stampLabel: STAMP_LABEL,
         logoDataUrl: state.store.logoDataUrl || '',
         receiptNote: state.store.receiptNote || '',
         receiptNo: 'RCP-' + String(c.id).toUpperCase() + (instNum ? '-' + instNum : ''),
@@ -694,6 +701,9 @@
         paid: c.paid,
         rem,
         instNum,
+        remainingInstallments,
+        totalInstallments,
+        installmentSummary,
         prevPayments
       };
     }
@@ -701,7 +711,7 @@
     function renderReceiptCanvas(data) {
       const canvas = document.createElement('canvas');
       canvas.width = 760;
-      canvas.height = 1040;
+      canvas.height = 1100;
       const ctx = canvas.getContext('2d');
 
       ctx.fillStyle = '#f3ede2';
@@ -712,36 +722,39 @@
       ctx.fillStyle = '#143f2f';
       ctx.fillRect(36, 36, canvas.width - 72, 130);
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 32px Tahoma, sans-serif';
+      ctx.font = 'bold 28px Tahoma, sans-serif';
       ctx.textAlign = 'right';
-      ctx.fillText(data.store + ' — قسط بوك', canvas.width - 70, 94);
-      ctx.font = '22px Tahoma, sans-serif';
-      ctx.fillText(data.instNum ? 'إيصال سداد قسط #' + data.instNum : 'ملخص عقد تقسيط', canvas.width - 70, 138);
+      ctx.fillText(data.store, canvas.width - 70, 94);
+      ctx.font = '20px Tahoma, sans-serif';
+      ctx.fillText(data.installmentSummary, canvas.width - 70, 138);
 
       ctx.save();
       ctx.beginPath();
-      ctx.arc(120, 102, 42, 0, Math.PI * 2);
+      ctx.arc(122, 102, 46, 0, Math.PI * 2);
       ctx.clip();
       if (data.logoDataUrl && window.__loadedBrandLogo) {
-        ctx.drawImage(window.__loadedBrandLogo, 78, 60, 84, 84);
+        ctx.drawImage(window.__loadedBrandLogo, 76, 56, 92, 92);
       } else {
         ctx.fillStyle = '#1e5440';
-        ctx.fillRect(78, 60, 84, 84);
+        ctx.fillRect(76, 56, 92, 92);
         ctx.fillStyle = '#e5c687';
-        ctx.font = 'bold 17px Tahoma, sans-serif';
+        ctx.font = 'bold 16px Tahoma, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('ختم ' + data.store, 120, 108);
+        ctx.fillText('ختم', 122, 97);
+        ctx.font = 'bold 17px Tahoma, sans-serif';
+        ctx.fillText(data.stampLabel, 122, 121);
       }
       ctx.restore();
       ctx.strokeStyle = '#e5c687';
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.arc(120, 102, 42, 0, Math.PI * 2);
+      ctx.arc(122, 102, 46, 0, Math.PI * 2);
       ctx.stroke();
 
       const lines = [
         ['رقم الإيصال', data.receiptNo, true],
         ['التاريخ', data.date, true],
+        ['بيان السداد', data.installmentSummary, false],
         ['العميل', data.customer, false],
         ['الموبايل', data.phone, true],
         ['موبايل الضامن', data.guarantorPhone || 'غير مسجل', true],
@@ -752,24 +765,24 @@
         ['المتبقي', fmtNum(data.rem) + ' ج.م', true]
       ];
 
-      let y = 220;
+      let y = 215;
       lines.forEach(([label, val, isLtr]) => {
         ctx.fillStyle = '#6c736d';
-        ctx.font = 'bold 21px Tahoma, sans-serif';
+        ctx.font = 'bold 20px Tahoma, sans-serif';
         ctx.textAlign = 'right';
         ctx.fillText(label, canvas.width - 70, y);
 
         ctx.fillStyle = '#161b18';
-        ctx.font = 'bold 22px Tahoma, sans-serif';
+        ctx.font = 'bold 21px Tahoma, sans-serif';
         ctx.textAlign = isLtr ? 'left' : 'right';
-        ctx.fillText(String(val || '—'), isLtr ? 70 : canvas.width - 70, y + 32);
+        ctx.fillText(String(val || '—'), isLtr ? 70 : canvas.width - 70, y + 31);
 
         ctx.strokeStyle = '#ece7dd';
         ctx.beginPath();
-        ctx.moveTo(70, y + 50);
-        ctx.lineTo(canvas.width - 70, y + 50);
+        ctx.moveTo(70, y + 48);
+        ctx.lineTo(canvas.width - 70, y + 48);
         ctx.stroke();
-        y += 67;
+        y += 65;
       });
 
       if (data.receiptNote) {
@@ -797,7 +810,7 @@
       if (!d) return;
       const stampHtml = d.logoDataUrl
         ? `<div class="receipt-stamp"><img src="${d.logoDataUrl}" alt="stamp" /></div>`
-        : `<div class="receipt-stamp">ختم<br>${d.store}</div>`;
+        : `<div class="receipt-stamp">ختم<br>${d.stampLabel}</div>`;
 
       document.getElementById('modalBody').innerHTML = `
         <div class="row" style="padding-top:0">
@@ -808,11 +821,12 @@
           <div class="receipt-head">
             <div class="receipt-brand">
               ${stampHtml}
-              <div><strong>${d.store}</strong><div class="muted">${d.instNum ? 'إيصال سداد قسط' : 'ملخص عقد تقسيط'}</div></div>
+              <div><strong>${d.store}</strong><div class="muted">${d.installmentSummary}</div></div>
             </div>
             <span class="num">${d.receiptNo}</span>
           </div>
           <div class="receipt-row"><span>التاريخ</span><span class="num">${d.date}</span></div>
+          <div class="receipt-row"><span>بيان السداد</span><strong>${d.installmentSummary}</strong></div>
           <div class="receipt-row"><span>العميل</span><strong>${d.customer}</strong></div>
           <div class="receipt-row"><span>الموبايل</span><span class="num">${d.phone}</span></div>
           ${d.guarantorPhone ? `<div class="receipt-row"><span>موبايل الضامن</span><span class="num">${d.guarantorPhone}</span></div>` : ''}
@@ -859,7 +873,7 @@
       const d = buildReceiptData(contractId, paidAmount, instNum);
       if (!d) return;
       const canvas = renderReceiptCanvas(d);
-      const text = `${d.store} — ${d.instNum ? 'إيصال سداد قسط #' + d.instNum : 'ملخص عقد'}\nالعميل: ${d.customer}\nالمنتج: ${d.product}${d.guarantorPhone ? '\nموبايل الضامن: ' + d.guarantorPhone : ''}\nالمبلغ المسدد: ${fmtNum(d.amount)} ج.م\nالمتبقي: ${fmtNum(d.rem)} ج.م\nالتاريخ: ${d.date}${d.receiptNote ? '\n' + d.receiptNote : ''}`;
+      const text = `${d.store} — ${d.installmentSummary}\nالعميل: ${d.customer}\nالمنتج: ${d.product}${d.guarantorPhone ? '\nموبايل الضامن: ' + d.guarantorPhone : ''}\nالمبلغ المسدد: ${fmtNum(d.amount)} ج.م\nالمتبقي: ${fmtNum(d.rem)} ج.م\nالتاريخ: ${d.date}${d.receiptNote ? '\n' + d.receiptNote : ''}`;
 
       const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
       const file = blob ? new File([blob], `${d.receiptNo}.png`, { type: 'image/png' }) : null;
@@ -932,7 +946,7 @@
       const phoneDigits = String(c.phone || '').replace(/\D/g, '');
       const waPhone = phoneDigits.startsWith('2') ? phoneDigits : '2' + phoneDigits;
       const msg = nxt
-        ? `أهلاً ${c.customer}، تذكير بقسط ${c.product} (${state.store.name || 'الهدي'}): قيمة القسط ${fmtNum(nxt.amount - (nxt.paid||0))} ج.م بتاريخ ${nxt.date}.`
+        ? `أهلاً ${c.customer}، تذكير بقسط ${c.product} (${state.store.name || BRAND_TITLE}): قيمة القسط ${fmtNum(nxt.amount - (nxt.paid||0))} ج.م بتاريخ ${nxt.date}.`
         : `أهلاً ${c.customer}، تم سداد عقد ${c.product} بالكامل.`;
       window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank');
     }
@@ -1230,7 +1244,7 @@
       const res = computeCalc(calc.months, calc.rates[calc.months] ?? 0);
       if (!res) return;
       const lines = [
-        `عرض تقسيط — ${state.store.name || 'الهدي'}`,
+        `عرض تقسيط — ${state.store.name || BRAND_TITLE}`,
         calc.product ? `المنتج: ${calc.product}` : '',
         `سعر الكاش: ${fmtNum(calc.cash)} ج.م`,
         `المقدم: ${fmtNum(res.down)} ج.م`,
@@ -1428,8 +1442,9 @@
     }
 
     function render() {
-      document.getElementById('storeName').textContent = state.store.name || 'الهدي';
-      document.getElementById('drawerStoreName').textContent = state.store.name || 'الهدي';
+      const brandLabel = state.store.name || BRAND_TITLE;
+      document.getElementById('storeName').textContent = brandLabel;
+      document.getElementById('drawerStoreName').textContent = brandLabel;
       applyBrandLogos();
       renderDrawer();
       document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab || (state.tab === 'contract-details' && b.dataset.tab === 'contracts') || (state.tab === 'customer-details' && b.dataset.tab === 'contracts')));
@@ -1882,7 +1897,7 @@
         v.innerHTML = `
           <div class="card">
             <h2 class="nc-title">بيانات المحل والختم</h2>
-            <label>اسم المحل</label><input id="stName" value="${state.store.name||''}" />
+            <label>اسم المحل</label><input id="stName" value="${state.store.name||BRAND_TITLE}" />
             <label>الموبايل</label><input id="stPhone" class="calc-input num-left" value="${state.store.phone||''}" />
             <label>العنوان</label><input id="stAddr" value="${state.store.address||''}" />
             <label>ملاحظة ثابتة على الإيصالات</label><input id="stNote" value="${state.store.receiptNote||''}" />
@@ -2028,7 +2043,7 @@
       save(); render();
     }
     function saveStoreSettings() {
-      state.store.name = document.getElementById('stName').value.trim() || 'الهدي';
+      state.store.name = document.getElementById('stName').value.trim() || BRAND_TITLE;
       state.store.phone = document.getElementById('stPhone').value.trim();
       state.store.address = document.getElementById('stAddr').value.trim();
       state.store.receiptNote = document.getElementById('stNote').value.trim();
