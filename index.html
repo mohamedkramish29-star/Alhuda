@@ -396,7 +396,7 @@
   </div>
 
   <script>
-    const KEY = 'qest_book_v38';
+    const KEY = 'qest_book_v39';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
     const fmt = n => `<span class="num">${fmtNum(n)} ج.م</span>`;
     const today = () => new Date().toISOString().slice(0, 10);
@@ -461,10 +461,10 @@
         { id: 'v8', name: 'محمد', type: 'كاش', primary: false, hidden: true, balance: 0 }
       ],
       transfers: [
-        { id: 't1', fromId: 'v1', toId: 'v6', from: 'الخزنة (كاش)', to: 'فؤاد رضوان', amount: 1300, date: '2026-12-27', note: '', cancelled: true },
-        { id: 't2', fromId: 'v1', toId: 'v7', from: 'الخزنة (كاش)', to: 'رينجو', amount: 2100, date: '2026-12-26', note: 'قسطين', cancelled: true },
-        { id: 't3', fromId: 'v1', toId: 'v4', from: 'الخزنة (كاش)', to: 'محمد ابو السعيد', amount: 3100, date: '2026-12-25', note: 'فودافون كاش', cancelled: true },
-        { id: 't4', fromId: 'v1', toId: 'v5', from: 'الخزنة (كاش)', to: 'عبده السباك', amount: 800, date: '2026-12-24', note: 'سداد قسط فودافون كاش', cancelled: true }
+        { id: 't1', fromId: 'v1', toId: 'v6', from: 'الخزنة (كاش)', to: 'فؤاد رضوان', fromType: 'كاش', toType: 'إنستاباي', amount: 1300, date: '2026-12-27', note: '', cancelled: true },
+        { id: 't2', fromId: 'v1', toId: 'v7', from: 'الخزنة (كاش)', to: 'رينجو', fromType: 'كاش', toType: 'فودافون كاش', amount: 2100, date: '2026-12-26', note: 'قسطين', cancelled: true },
+        { id: 't3', fromId: 'v1', toId: 'v4', from: 'الخزنة (كاش)', to: 'محمد ابو السعيد', fromType: 'كاش', toType: 'فودافون كاش', amount: 3100, date: '2026-12-25', note: 'فودافون كاش', cancelled: true },
+        { id: 't4', fromId: 'v1', toId: 'v5', from: 'الخزنة (كاش)', to: 'عبده السباك', fromType: 'كاش', toType: 'فودافون كاش', amount: 800, date: '2026-12-24', note: 'سداد قسط فودافون كاش', cancelled: true }
       ],
       expenses: [
         { id: 'e1', type: 'إيجار', amount: 1000, date: '2026-12-02', vaultId: 'v1', note: 'شخصي', cancelled: true },
@@ -486,6 +486,7 @@
     };
 
     let state = JSON.parse(localStorage.getItem(KEY) || 'null') || structuredClone(defaultState);
+    state.tab = 'dashboard';
     const save = () => localStorage.setItem(KEY, JSON.stringify(state));
 
     function ensureCalcState() {
@@ -508,8 +509,9 @@
     function go(tab, cuId = '') { state.tab = tab; if (cuId) state.preselectedCustomerId = cuId; save(); openDrawer(false); render(); }
     function toggleLang() { document.documentElement.dir = document.documentElement.dir === 'rtl' ? 'ltr' : 'rtl'; }
     function resetDemo() {
-      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30','qest_book_v31','qest_book_v32','qest_book_v33','qest_book_v34','qest_book_v35','qest_book_v36','qest_book_v37','qest_book_v38'].forEach(k => localStorage.removeItem(k));
+      ['qest_book_v15','qest_book_v16','qest_book_v17','qest_book_v18','qest_book_v19','qest_book_v20','qest_book_v21','qest_book_v22','qest_book_v23','qest_book_v24','qest_book_v25','qest_book_v26','qest_book_v27','qest_book_v28','qest_book_v29','qest_book_v30','qest_book_v31','qest_book_v32','qest_book_v33','qest_book_v34','qest_book_v35','qest_book_v36','qest_book_v37','qest_book_v38','qest_book_v39'].forEach(k => localStorage.removeItem(k));
       state = structuredClone(defaultState);
+      state.tab = 'dashboard';
       vaultTransferFeedback = null;
       save();
       openDrawer(false);
@@ -1199,7 +1201,7 @@
       if (!infoEl || !f) return;
       const bal = Number(f.balance || 0);
       infoEl.innerHTML = `<span>رصيد <strong>${f.name}</strong>: <strong class="num">${fmtNum(bal)} ج.م</strong></span>${bal > 0 ? `<button type="button" class="btn btn-soft btn-sm" onclick="if(document.getElementById('trAmt'))document.getElementById('trAmt').value=${bal}">تحويل الكل</button>` : ''}`;
-      if (amtEl && !amtEl.value && bal > 0 && f.id !== 'v1') amtEl.value = bal;
+      if (amtEl && !amtEl.value && bal > 0 && !f.primary) amtEl.value = bal;
     }
 
     function addVaultInline() {
@@ -1230,34 +1232,70 @@
         vaultTransferFeedback = { ok: false, text: `رصيد ${f.name} (${fmtNum(f.balance)} ج.م) أقل من مبلغ التحويل.` };
         render(); return;
       }
+
+      const fromName = f.name;
+      const fromType = f.type;
+      const wasPrimary = Boolean(f.primary);
       f.balance = Number(f.balance || 0) - amt;
       t.balance = Number(t.balance || 0) + amt;
-      state.transfers.unshift({ id: 't' + Date.now(), fromId: f.id, toId: t.id, from: f.name, to: t.name, amount: amt, date, note, cancelled: false });
-      vaultTransferFeedback = { ok: true, text: `تم تحويل ${fmtNum(amt)} ج.م من ${f.name} إلى ${t.name} وتصفية رصيد المصدر تلقائيًا.` };
+
+      let removedSourceVault = false;
+      if (!wasPrimary && t.primary && f.balance === 0) {
+        state.vaults = state.vaults.filter(x => x.id !== f.id);
+        removedSourceVault = true;
+      }
+
+      state.transfers.unshift({
+        id: 't' + Date.now(),
+        fromId: f.id,
+        toId: t.id,
+        from: fromName,
+        to: t.name,
+        fromType,
+        toType: t.type,
+        amount: amt,
+        date,
+        note,
+        cancelled: false
+      });
+      vaultTransferFeedback = {
+        ok: true,
+        text: removedSourceVault
+          ? `تم تحويل ${fmtNum(amt)} ج.م من ${fromName} إلى ${t.name} وحذف خانة ${fromName} تلقائيًا.`
+          : `تم تحويل ${fmtNum(amt)} ج.م من ${fromName} إلى ${t.name}.`
+      };
       save(); render();
     }
     function toggleTransferCancel(id) {
       const tr = state.transfers.find(x => x.id === id); if (!tr) return;
-      const f = state.vaults.find(x => x.id === tr.fromId) || state.vaults.find(x => x.name === tr.from);
+      let f = state.vaults.find(x => x.id === tr.fromId) || state.vaults.find(x => x.name === tr.from);
       const t = state.vaults.find(x => x.id === tr.toId) || state.vaults.find(x => x.name === tr.to);
       if (!tr.cancelled) {
-        // إلغاء التحويل: إرجاع الرصيد للمصدر وخصمه من الوجهة
         if (t && Number(t.balance || 0) < Number(tr.amount || 0)) {
           vaultTransferFeedback = { ok: false, text: `لا يمكن إلغاء التحويل لأن رصيد ${t.name} أقل من ${fmtNum(tr.amount)} ج.م.` };
           render(); return;
         }
         tr.cancelled = true;
-        if (f) f.balance = Number(f.balance || 0) + Number(tr.amount || 0);
+        if (!f) {
+          f = { id: tr.fromId || ('v' + Date.now()), name: tr.from, type: tr.fromType || 'إنستاباي', primary: false, hidden: false, balance: 0 };
+          state.vaults.push(f);
+        }
+        f.hidden = false;
+        f.balance = Number(f.balance || 0) + Number(tr.amount || 0);
         if (t) t.balance = Number(t.balance || 0) - Number(tr.amount || 0);
         vaultTransferFeedback = { ok: true, text: `تم إلغاء التحويل وإرجاع ${fmtNum(tr.amount)} ج.م إلى ${tr.from}.` };
       } else {
-        // إعادة تفعيل التحويل: خصم من المصدر وإضافة للوجهة
         if (f && Number(f.balance || 0) < Number(tr.amount || 0)) {
           vaultTransferFeedback = { ok: false, text: `لا يمكن إعادة تفعيل التحويل لأن رصيد ${f.name} أقل من ${fmtNum(tr.amount)} ج.م.` };
           render(); return;
         }
         tr.cancelled = false;
-        if (f) f.balance = Number(f.balance || 0) - Number(tr.amount || 0);
+        if (f) {
+          f.balance = Number(f.balance || 0) - Number(tr.amount || 0);
+          if (!f.primary && t && t.primary && f.balance === 0) {
+            state.vaults = state.vaults.filter(x => x.id !== f.id);
+          }
+        }
         if (t) t.balance = Number(t.balance || 0) + Number(tr.amount || 0);
         vaultTransferFeedback = { ok: true, text: `تمت إعادة تفعيل التحويل بقيمة ${fmtNum(tr.amount)} ج.م.` };
       }
