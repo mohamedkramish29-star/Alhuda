@@ -126,7 +126,17 @@
     .contract-paid { font-size: 18px; font-weight: 900; text-align: right; }
     .contract-next { color: var(--muted); font-size: 15px; margin-top: 4px; text-align: right; }
     .contract-count { color: var(--muted); font-size: 16px; font-weight: 700; white-space: nowrap; }
-    .rating-pill { background: #eef1ef; color: #39413c; font-weight: 800; font-size: 13px; padding: 5px 14px; border-radius: 999px; }
+
+    .cust-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .cust-add-btn { background: var(--primary); color: #fff; border: none; border-radius: 16px; padding: 13px 22px; font-size: 16px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .cust-hint { color: var(--muted); font-size: 13.5px; margin-top: 8px; text-align: right; }
+    .rating-pill { background: #eef1ef; color: #39413c; font-weight: 800; font-size: 13px; padding: 6px 16px; border-radius: 999px; white-space: nowrap; }
+    .cust-card-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .cust-name { font-size: 21px; font-weight: 900; text-align: right; }
+    .cust-phone { color: var(--muted); font-size: 15px; margin-top: 4px; text-align: right; direction: ltr; unicode-bidi: plaintext; }
+    .cust-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 10px; }
+    .cust-rem { font-size: 18px; font-weight: 900; }
+    .cust-active { color: var(--muted); font-size: 16px; font-weight: 700; }
 
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none; z-index: 50; }
     .drawer { position: fixed; top: 0; bottom: 0; right: 0; width: min(340px, 90vw); background: var(--surface); z-index: 60; transform: translateX(100%); transition: .2s; display: flex; flex-direction: column; }
@@ -229,13 +239,12 @@
   </div>
 
   <script>
-    const KEY = 'qest_book_v14';
+    const KEY = 'qest_book_v15';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
     const fmt = n => fmtNum(n) + ' ج.م';
     const today = () => new Date().toISOString().slice(0, 10);
     const RATING_LABELS = { new: 'جديد', excellent: 'ممتاز', committed: 'ملتزم', average: 'متوسط', defaulted: 'متعثر' };
     const EXPENSE_TYPES = ['إعلانات', 'شحن وتوصيل', 'مواصلات', 'اشتراكات', 'إيجار', 'مصاريف تشغيل', 'رسوم دفع وتحويل', 'صيانة', 'أخرى'];
-    const TERM_OPTIONS = [3, 6, 9, 12, 15, 18, 24];
     const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 
     function formatDateAr(iso) {
@@ -256,7 +265,7 @@
     }
 
     const defaultState = {
-      tab: 'dashboard',
+      tab: 'customers',
       promoDismissed: false,
       capMode: 'deposit',
       contractFilter: 'active',
@@ -407,7 +416,25 @@
       `;
       document.getElementById('modal').style.display = 'grid';
     }
+    function openCustomerModal(cuId) {
+      const cu = state.customers.find(x => x.id === cuId); if (!cu) return;
+      const custContracts = state.contracts.filter(c => c.customerId === cu.id || c.customer === cu.name);
+      document.getElementById('modalBody').innerHTML = `
+        <div class="row" style="padding-top:0"><div><strong>${cu.name}</strong><div class="muted">${cu.phone} · رقم قومي: ${cu.nid || 'غير مسجل'}</div></div><button class="icon-btn" onclick="closeModal()">✕</button></div>
+        <label>تقييم العميل</label>
+        <select onchange="setCustomerRating('${cu.id}', this.value)">
+          <option value="new" ${cu.rating==='new'?'selected':''}>جديد</option>
+          <option value="excellent" ${cu.rating==='excellent'?'selected':''}>ممتاز</option>
+          <option value="committed" ${cu.rating==='committed'?'selected':''}>ملتزم</option>
+          <option value="average" ${cu.rating==='average'?'selected':''}>متوسط</option>
+          <option value="defaulted" ${cu.rating==='defaulted'?'selected':''}>متعثر</option>
+        </select>
+        <div style="margin-top:14px"><strong>عقود العميل (${custContracts.length})</strong>${custContracts.map(c=>`<div class="row"><div><strong>${c.product}</strong><div class="muted">باقي ${fmt(Math.max(c.total-c.paid,0))}</div></div><button class="btn btn-soft btn-sm" onclick="closeModal();openSchedule('${c.id}')">الأقساط</button></div>`).join('')}</div>
+      `;
+      document.getElementById('modal').style.display = 'grid';
+    }
     function setContractStatus(id, status) { const c = state.contracts.find(x => x.id === id); if (c) { c.status = status; save(); render(); } }
+    function setCustomerRating(id, rating) { const c = state.customers.find(x => x.id === id); if (c) { c.rating = rating; save(); render(); } }
 
     const paidCount = c => (c.schedule || []).filter(s => s.status === 'paid').length;
     const nextDue = c => (c.schedule || []).find(s => s.status !== 'paid') || null;
@@ -461,7 +488,6 @@
       v.balance += e.cancelled ? e.amount : -e.amount;
       save(); render();
     }
-    function setCustomerRating(id, rating) { const c = state.customers.find(x => x.id === id); if (c) { c.rating = rating; save(); render(); } }
 
     function render() {
       syncPromo();
@@ -521,7 +547,68 @@
 
       const v = document.getElementById('view');
 
-      if (state.tab === 'contracts') {
+      if (state.tab === 'customers') {
+        const counts = {
+          all: state.customers.length,
+          excellent: state.customers.filter(c => c.rating === 'excellent').length,
+          committed: state.customers.filter(c => c.rating === 'committed').length,
+          average: state.customers.filter(c => c.rating === 'average').length,
+          defaulted: state.customers.filter(c => c.rating === 'defaulted').length
+        };
+        const cq = state.customerSearchQuery.trim().toLowerCase();
+        const custs = state.customers.filter(c => {
+          const matchQ = !cq || `${c.name} ${c.phone} ${c.nid || ''}`.toLowerCase().includes(cq);
+          const matchR = state.customerRatingFilter === 'all' || c.rating === state.customerRatingFilter;
+          return matchQ && matchR;
+        });
+
+        v.innerHTML = `
+          <div>
+            <div class="cust-head">
+              <button class="cust-add-btn" onclick="go('new-contract')">+ عقد جديد</button>
+              <div>
+                <h1 style="margin:0;font-size:34px;font-weight:900">العملاء</h1>
+                <div class="muted" style="font-size:16px;margin-top:2px">${state.customers.length} عميل · المتأخرين الأول</div>
+              </div>
+            </div>
+
+            <div class="search-row" style="margin-top:14px">
+              <button class="search-btn" onclick="render()">بحث</button>
+              <input placeholder="دوّر بالاسم أو الموبايل أو الرقم القومي" value="${state.customerSearchQuery}" oninput="state.customerSearchQuery=this.value" onkeydown="if(event.key==='Enter')render()" />
+            </div>
+            <div class="cust-hint">قبل ما تقسط لحد جديد، دوّر برقمه القومي: لو اتعامل معاك قبل كده هتلاقي تقييمه.</div>
+
+            <div class="filter-chips">
+              <button class="filter-chip ${state.customerRatingFilter==='all'?'active':''}" onclick="state.customerRatingFilter='all';render()">الكل (${counts.all})</button>
+              <button class="filter-chip ${state.customerRatingFilter==='excellent'?'active':''}" onclick="state.customerRatingFilter='excellent';render()">ممتاز (${counts.excellent})</button>
+              <button class="filter-chip ${state.customerRatingFilter==='committed'?'active':''}" onclick="state.customerRatingFilter='committed';render()">ملتزم (${counts.committed})</button>
+              <button class="filter-chip ${state.customerRatingFilter==='average'?'active':''}" onclick="state.customerRatingFilter='average';render()">متوسط (${counts.average})</button>
+              <button class="filter-chip ${state.customerRatingFilter==='defaulted'?'active':''}" onclick="state.customerRatingFilter='defaulted';render()">متعثر (${counts.defaulted})</button>
+            </div>
+          </div>
+
+          ${custs.length ? custs.map(cu => {
+            const cList = state.contracts.filter(c => c.customerId === cu.id || c.customer === cu.name);
+            const activeCount = cList.filter(c => c.status !== 'completed').length;
+            const remTotal = cList.reduce((s, c) => s + Math.max(c.total - c.paid, 0), 0);
+            return `
+              <div class="customer-card" onclick="openCustomerModal('${cu.id}')">
+                <div class="cust-card-row">
+                  <span class="rating-pill">${RATING_LABELS[cu.rating] || 'جديد'}</span>
+                  <div>
+                    <div class="cust-name">${cu.name}</div>
+                    <div class="cust-phone">${cu.phone}</div>
+                  </div>
+                </div>
+                <div class="cust-bottom">
+                  <div class="cust-rem">الباقي ${fmt(remTotal)}</div>
+                  <div class="cust-active">${activeCount} عقد شغّال</div>
+                </div>
+              </div>
+            `;
+          }).join('') : `<div class="empty-card">مفيش عملاء مطابقين للبحث أو الفلتر.</div>`}
+        `;
+      } else if (state.tab === 'contracts') {
         const q = state.searchQuery.trim().toLowerCase();
         const filtered = state.contracts.filter(c => {
           const matchQ = !q || `${c.customer} ${c.phone} ${c.nid || ''} ${c.product}`.toLowerCase().includes(q);
@@ -622,13 +709,6 @@
             <label>نسبة الزيادة %</label><input type="number" value="${curRate}" oninput="state.calc.rates[state.calc.months]=this.value;save();render()" />
           </div>
           <div class="card">${res ? `<div class="row"><strong>${fmt(res.down)}</strong><span>المقدم</span></div><div class="row"><strong>${fmt(res.markup)}</strong><span>الزيادة</span></div><div class="row"><strong>${fmt(res.total)}</strong><span>الإجمالي</span></div><div class="row"><strong>${fmt(res.monthly)}</strong><span>القسط الشهري</span></div>${res.realProfit!==null?`<div class="row"><strong>${fmt(res.realProfit)}</strong><span>الربح الفعلي التقديري</span></div>`:''}` : 'اكتب سعر الكاش لحساب الأقساط.'}</div>
-        `;
-      } else if (state.tab === 'customers') {
-        const cq = state.customerSearchQuery.trim().toLowerCase();
-        const custs = state.customers.filter(c => (!cq || `${c.name} ${c.phone} ${c.nid||''}`.toLowerCase().includes(cq)) && (state.customerRatingFilter==='all' || c.rating===state.customerRatingFilter));
-        v.innerHTML = `
-          <div><h1 style="margin:0;font-size:32px;font-weight:900">العملاء</h1><input placeholder="ابحث بالاسم أو الموبايل" value="${state.customerSearchQuery}" oninput="state.customerSearchQuery=this.value;render()" style="margin-top:10px" /></div>
-          ${custs.map(c=>`<div class="customer-card"><div class="contract-top"><select onchange="setCustomerRating('${c.id}',this.value)" style="width:auto"><option value="new" ${c.rating==='new'?'selected':''}>جديد</option><option value="excellent" ${c.rating==='excellent'?'selected':''}>ممتاز</option><option value="committed" ${c.rating==='committed'?'selected':''}>ملتزم</option><option value="average" ${c.rating==='average'?'selected':''}>متوسط</option><option value="defaulted" ${c.rating==='defaulted'?'selected':''}>متعثر</option></select><div><div style="font-size:20px;font-weight:900">${c.name}</div><div class="muted">${c.phone} · ${c.nid||''}</div></div></div></div>`).join('')}
         `;
       } else if (state.tab === 'vaults') {
         v.innerHTML = `
