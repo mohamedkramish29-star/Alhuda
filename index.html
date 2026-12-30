@@ -18,30 +18,33 @@
       --warn: #d89b28;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 92px; font-size: 13px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 92px; font-size: 12.5px; }
+
+    .num { direction: ltr; unicode-bidi: isolate; text-align: left; display: inline-block; }
+    .num-block { direction: ltr; unicode-bidi: isolate; text-align: left; display: block; }
 
     .topbar { background: var(--bg); padding: 9px 14px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 30; }
     .brand { display: flex; align-items: center; gap: 9px; }
-    .logo { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--primary); color: var(--primary); display: grid; place-items: center; font-weight: 900; background: #fff; font-size: 14px; }
-    .icon-btn { background: #fff; border: 1px solid var(--border); border-radius: 11px; padding: 6px 10px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .logo { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--primary); color: var(--primary); display: grid; place-items: center; font-weight: 900; background: #fff; font-size: 13px; }
+    .icon-btn { background: #fff; border: 1px solid var(--border); border-radius: 11px; padding: 5px 9px; font-weight: 700; font-size: 11.5px; cursor: pointer; }
 
-    .app { max-width: 520px; margin: 0 auto; padding: 9px 13px 18px; display: grid; gap: 11px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 15px; }
-    .hero-green { background: var(--primary); color: #fff; border-radius: 20px; padding: 18px; }
+    .app { max-width: 520px; margin: 0 auto; padding: 9px 13px 18px; display: grid; gap: 10px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px; }
+    .hero-green { background: var(--primary); color: #fff; border-radius: 20px; padding: 17px; }
 
     .col-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .col-actions { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
-    .col-pill { background: var(--primary-soft); color: var(--primary); border: none; border-radius: 12px; padding: 8px 12px; font-weight: 800; font-size: 12px; cursor: pointer; white-space: nowrap; }
-    .col-sec-title { margin: 12px 0 7px; font-size: 15.5px; font-weight: 900; text-align: right; }
-    .empty-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 14px; text-align: right; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .col-pill { background: var(--primary-soft); color: var(--primary); border: none; border-radius: 12px; padding: 7px 11px; font-weight: 800; font-size: 11.5px; cursor: pointer; white-space: nowrap; }
+    .col-sec-title { margin: 11px 0 6px; font-size: 14.5px; font-weight: 900; text-align: right; }
+    .empty-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 15px 13px; text-align: right; color: var(--muted); font-size: 12.5px; font-weight: 600; }
 
-    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 11px; }
-    .quick-item { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 11px 5px; text-align: center; cursor: pointer; font-size: 11.5px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .quick-item { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 10px 5px; text-align: center; cursor: pointer; font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .quick-item.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #efeae0; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #efeae0; }
     .row:last-child { border-bottom: none; }
-    .muted { color: var(--muted); font-size: 11.5px; }
+    .muted { color: var(--muted); font-size: 11px; }
     .danger { color: var(--danger); }
 
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
@@ -49,256 +52,258 @@
     .dot.green { background: var(--primary); }
     .dot.red { background: var(--danger); }
 
-    .progress { height: 8px; background: #ebe5d8; border-radius: 999px; overflow: hidden; margin: 9px 0; display: flex; }
+    .progress { height: 7px; background: #ebe5d8; border-radius: 999px; overflow: hidden; margin: 8px 0; display: flex; }
     .progress .seg-green { background: var(--primary); height: 100%; }
     .progress .seg-gold { background: var(--accent); height: 100%; }
 
     .qmark { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--border); color: var(--muted); font-size: 10px; font-weight: 800; cursor: pointer; background: #faf8f4; }
 
-    .chart-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; align-items: end; height: 124px; padding-top: 20px; border-bottom: 1px solid var(--border); }
-    .chart-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: end; height: 156px; padding-top: 22px; border-bottom: 1px solid var(--border); }
+    .chart-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; align-items: end; height: 118px; padding-top: 18px; border-bottom: 1px solid var(--border); }
+    .chart-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: end; height: 148px; padding-top: 20px; border-bottom: 1px solid var(--border); }
     .bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 5px; }
-    .bar-val { font-size: 10.5px; font-weight: 800; color: var(--text); white-space: nowrap; }
+    .bar-val { font-size: 10px; font-weight: 800; color: var(--text); white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
     .bar-fill { width: 100%; max-width: 68px; border-radius: 9px 9px 0 0; min-height: 4px; }
     .bar-fill.green { background: var(--primary); }
     .bar-fill.gold { background: var(--accent); }
-    .bar-labels-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; text-align: center; font-size: 11px; color: var(--muted); margin-top: 6px; }
-    .bar-labels-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+    .bar-labels-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; text-align: center; font-size: 10.5px; color: var(--muted); margin-top: 6px; }
+    .bar-labels-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; font-size: 11px; color: var(--muted); margin-top: 6px; }
 
-    .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .tool-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; text-align: right; font-size: 12.5px; font-weight: 800; color: var(--text); }
-    .tool-ico { width: 34px; height: 34px; border-radius: 11px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; font-size: 15px; flex-shrink: 0; }
+    .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .tool-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 11px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; text-align: right; font-size: 12px; font-weight: 800; color: var(--text); }
+    .tool-ico { width: 32px; height: 32px; border-radius: 11px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; font-size: 14px; flex-shrink: 0; }
 
-    .export-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
-    .export-head { display: flex; justify-content: flex-end; align-items: center; gap: 8px; font-size: 15.5px; font-weight: 900; }
-    .export-desc { color: var(--muted); font-size: 12.5px; line-height: 1.5; text-align: right; }
-    .export-link { display: inline-flex; align-items: center; gap: 5px; background: none; border: none; color: var(--primary); font-size: 13px; font-weight: 800; cursor: pointer; padding: 3px 0 0; width: fit-content; }
+    .export-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 15px; display: flex; flex-direction: column; gap: 5px; }
+    .export-head { display: flex; justify-content: flex-start; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 900; text-align: right; }
+    .export-desc { color: var(--muted); font-size: 12px; line-height: 1.5; text-align: right; }
+    .export-link { display: inline-flex; align-items: center; gap: 5px; background: none; border: none; color: var(--primary); font-size: 12.5px; font-weight: 800; cursor: pointer; padding: 3px 0 0; width: fit-content; }
 
-    .pill-link { background: var(--primary-soft); color: var(--primary); border: none; border-radius: 12px; padding: 8px 13px; font-weight: 800; font-size: 12px; cursor: pointer; white-space: nowrap; }
+    .pill-link { background: var(--primary-soft); color: var(--primary); border: none; border-radius: 12px; padding: 7px 12px; font-weight: 800; font-size: 11.5px; cursor: pointer; white-space: nowrap; }
 
-    /* تفاصيل العقد الكاملة */
+    /* تفاصيل العقد الكاملة — مصغرة ومحاذاة نص يمين / أرقام شمال */
     .cd-back-row { display: flex; justify-content: flex-start; margin-bottom: 2px; }
-    .cd-back-link { background: none; border: none; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; padding: 2px 0; }
-    .cd-product-title { margin: 0; font-size: 27px; font-weight: 900; line-height: 1.22; text-align: right; color: #161b18; }
-    .cd-status-row { display: flex; justify-content: flex-start; margin-top: 8px; }
-    .cd-badge { background: #e3f0fb; color: #2b6cb0; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+    .cd-back-link { background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; padding: 2px 0; text-align: right; }
+    .cd-product-title { margin: 0; font-size: 20px; font-weight: 900; line-height: 1.25; text-align: right; color: #161b18; }
+    .cd-status-row { display: flex; justify-content: flex-start; margin-top: 6px; }
+    .cd-badge { background: #e3f0fb; color: #2b6cb0; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
     .cd-badge.danger { background: #fdecea; color: var(--danger); }
     .cd-badge.done { background: #e3f3ea; color: var(--primary); }
-    .cd-meta { color: #5f6661; font-size: 14px; font-weight: 700; margin-top: 10px; text-align: right; line-height: 1.5; }
-    .cd-edit-link { background: none; border: none; color: #1b221e; font-size: 13.5px; font-weight: 700; cursor: pointer; padding: 4px 0; margin-top: 4px; text-align: right; display: block; width: fit-content; }
-    .cd-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-    .cd-btn-wa { background: var(--primary); color: #fff; border: none; border-radius: 13px; padding: 11px 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
-    .cd-btn-soft { background: #fff; color: #1b221e; border: 1px solid #e2dcd1; border-radius: 13px; padding: 11px 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.03); }
-    .cd-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
-    .cd-stat { background: #fff; border: 1px solid #e7e2d8; border-radius: 18px; padding: 15px 16px; text-align: right; box-shadow: 0 2px 8px rgba(0,0,0,.02); }
-    .cd-stat .lbl { color: #6c736d; font-size: 12.5px; font-weight: 700; margin-bottom: 8px; }
-    .cd-stat .val { font-size: 21px; font-weight: 900; color: #161b18; direction: ltr; unicode-bidi: plaintext; }
+    .cd-meta { color: #5f6661; font-size: 12px; font-weight: 700; margin-top: 8px; text-align: right; line-height: 1.5; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .cd-edit-link { background: none; border: none; color: #1b221e; font-size: 12px; font-weight: 700; cursor: pointer; padding: 3px 0; margin-top: 2px; text-align: right; display: block; width: fit-content; }
+    .cd-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
+    .cd-btn-wa { background: var(--primary); color: #fff; border: none; border-radius: 12px; padding: 9.5px 7px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
+    .cd-btn-soft { background: #fff; color: #1b221e; border: 1px solid #e2dcd1; border-radius: 12px; padding: 9.5px 7px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.03); }
+    .cd-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 2px; }
+    .cd-stat { background: #fff; border: 1px solid #e7e2d8; border-radius: 16px; padding: 12px 13px; box-shadow: 0 2px 8px rgba(0,0,0,.02); }
+    .cd-stat .lbl { color: #6c736d; font-size: 11.5px; font-weight: 700; margin-bottom: 6px; text-align: right; }
+    .cd-stat .val { font-size: 16.5px; font-weight: 900; color: #161b18; direction: ltr; unicode-bidi: isolate; text-align: left; }
     .cd-stat .val.danger { color: var(--danger); }
-    .cd-sched-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 20px; padding: 16px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
-    .cd-sched-title { margin: 0 0 8px; font-size: 18px; font-weight: 900; text-align: right; color: #161b18; }
-    .cd-inst-row { padding: 14px 4px; border-bottom: 1px solid #ece7dd; }
+    .cd-sched-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 18px; padding: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
+    .cd-sched-title { margin: 0 0 6px; font-size: 15.5px; font-weight: 900; text-align: right; color: #161b18; }
+    .cd-inst-row { padding: 12px 3px; border-bottom: 1px solid #ece7dd; }
     .cd-inst-row:last-child { border-bottom: none; }
     .cd-inst-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .cd-inst-state { font-size: 13px; font-weight: 700; color: #6c736d; white-space: nowrap; padding-top: 4px; }
+    .cd-inst-state { font-size: 11.5px; font-weight: 700; color: #6c736d; white-space: nowrap; padding-top: 3px; text-align: right; }
     .cd-inst-state.paid { color: var(--primary); font-weight: 800; }
-    .cd-inst-right { display: flex; align-items: flex-start; gap: 10px; text-align: right; }
-    .cd-inst-num { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #d5cfc4; color: #5b625d; font-size: 12.5px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; margin-top: 2px; }
+    .cd-inst-left { display: flex; align-items: flex-start; gap: 9px; flex: 1; }
+    .cd-inst-num { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #d5cfc4; color: #5b625d; font-size: 11.5px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; margin-top: 2px; direction: ltr; unicode-bidi: isolate; }
     .cd-inst-num.paid { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
-    .cd-inst-amt { font-size: 16px; font-weight: 900; color: #161b18; direction: ltr; unicode-bidi: plaintext; text-align: right; }
-    .cd-inst-date { font-size: 12.5px; color: #6c736d; margin-top: 2px; text-align: right; }
-    .cd-pay-btn { width: 100%; margin-top: 11px; padding: 12.5px; border-radius: 13px; background: var(--primary); color: #fff; border: none; font-size: 14px; font-weight: 900; cursor: pointer; }
-    .cd-reschedule-wrap { display: flex; justify-content: flex-start; margin-top: 8px; }
-    .cd-reschedule-btn { background: none; border: none; color: #555c57; font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 2px 0; }
+    .cd-inst-amt { font-size: 14px; font-weight: 900; color: #161b18; direction: ltr; unicode-bidi: isolate; text-align: left; }
+    .cd-inst-date { font-size: 11.5px; color: #6c736d; margin-top: 2px; direction: ltr; unicode-bidi: isolate; text-align: left; }
+    .cd-pay-btn { width: 100%; margin-top: 9px; padding: 10px; border-radius: 12px; background: var(--primary); color: #fff; border: none; font-size: 12.5px; font-weight: 900; cursor: pointer; }
+    .cd-reschedule-wrap { display: flex; justify-content: flex-start; margin-top: 6px; }
+    .cd-reschedule-btn { background: none; border: none; color: #555c57; font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 2px 0; text-align: right; }
 
     /* فتح عقد جديد */
-    .nc-title { margin: 0; font-size: 22px; font-weight: 900; color: #161b18; text-align: right; }
-    .nc-sub { color: var(--muted); font-size: 12px; margin-top: 3px; text-align: right; }
+    .nc-title { margin: 0; font-size: 19px; font-weight: 900; color: #161b18; text-align: right; }
+    .nc-sub { color: var(--muted); font-size: 11.5px; margin-top: 3px; text-align: right; }
     .nc-basis-group { display: inline-flex; flex-direction: row-reverse; border: 1px solid #d9d3c7; border-radius: 13px; padding: 3px; background: #faf8f4; gap: 3px; margin-top: 4px; }
-    .nc-basis-btn { border: none; border-radius: 10px; padding: 7px 12px; font-size: 12px; font-weight: 800; cursor: pointer; background: transparent; color: #242b26; }
+    .nc-basis-btn { border: none; border-radius: 10px; padding: 6.5px 11px; font-size: 11.5px; font-weight: 800; cursor: pointer; background: transparent; color: #242b26; }
     .nc-basis-btn.active { background: #e8efe9; color: var(--primary); }
-    .nc-preview { background: #f7f4ee; border: 1px solid #e7e2d8; border-radius: 16px; padding: 13px; margin-top: 14px; }
+    .nc-preview { background: #f7f4ee; border: 1px solid #e7e2d8; border-radius: 16px; padding: 12px; margin-top: 13px; }
     .nc-preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-    .nc-stat { background: #fff; border-radius: 12px; padding: 9px 11px; text-align: right; }
-    .nc-stat .k { color: var(--muted); font-size: 11px; font-weight: 700; }
-    .nc-stat .v { font-size: 15px; font-weight: 900; color: #161b18; margin-top: 2px; direction: ltr; unicode-bidi: plaintext; }
+    .nc-stat { background: #fff; border-radius: 12px; padding: 8px 10px; }
+    .nc-stat .k { color: var(--muted); font-size: 10.5px; font-weight: 700; text-align: right; }
+    .nc-stat .v { font-size: 13.5px; font-weight: 900; color: #161b18; margin-top: 2px; direction: ltr; unicode-bidi: isolate; text-align: left; }
     .nc-stat .v.green { color: var(--primary); }
-    .nc-error { color: var(--danger); font-size: 12px; font-weight: 800; margin-top: 10px; text-align: center; }
+    .nc-error { color: var(--danger); font-size: 11.5px; font-weight: 800; margin-top: 9px; text-align: right; }
 
     /* حاسبة التسعير */
-    .calc-header-card { background: #fff; border-right: 4px solid #1b221e; padding: 4px 13px 7px 4px; }
-    .calc-title { margin: 0; font-size: 28px; font-weight: 900; line-height: 1.12; text-align: right; color: #161b18; }
-    .calc-desc { color: #676d68; font-size: 13px; line-height: 1.55; text-align: right; margin-top: 6px; }
-    .calc-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 20px; padding: 17px 16px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
-    .calc-sec-title { margin: 0 0 11px; font-size: 18px; font-weight: 900; text-align: right; color: #161b18; }
+    .calc-header-card { background: #fff; border-right: 4px solid #1b221e; padding: 4px 12px 6px 4px; }
+    .calc-title { margin: 0; font-size: 22px; font-weight: 900; line-height: 1.15; text-align: right; color: #161b18; }
+    .calc-desc { color: #676d68; font-size: 12px; line-height: 1.55; text-align: right; margin-top: 5px; }
+    .calc-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 18px; padding: 15px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
+    .calc-sec-title { margin: 0 0 10px; font-size: 15.5px; font-weight: 900; text-align: right; color: #161b18; }
 
     .calc-basis-group { display: inline-flex; flex-direction: row-reverse; border: 1px solid #d9d3c7; border-radius: 14px; padding: 3px; background: #faf8f4; gap: 3px; }
-    .calc-basis-btn { border: none; border-radius: 11px; padding: 8px 13px; font-size: 12.5px; font-weight: 800; cursor: pointer; background: transparent; color: #242b26; white-space: nowrap; }
+    .calc-basis-btn { border: none; border-radius: 11px; padding: 7px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer; background: transparent; color: #242b26; white-space: nowrap; }
     .calc-basis-btn.active { background: #e8efe9; color: #161b18; }
-    .calc-example { color: #6c736d; font-size: 12px; line-height: 1.6; text-align: right; margin-top: 9px; }
+    .calc-example { color: #6c736d; font-size: 11.5px; line-height: 1.6; text-align: right; margin-top: 8px; }
 
-    .calc-field-lbl { display: block; font-size: 13px; font-weight: 800; color: #1b221e; margin: 13px 0 6px; text-align: right; }
-    .calc-input { width: 100%; padding: 11.5px 14px; border-radius: 14px; border: 1px solid #ded8cc; background: #fff; font-size: 14.5px; font-weight: 700; color: #161b18; text-align: right; }
-    .calc-input.num-left { text-align: left; direction: ltr; unicode-bidi: plaintext; }
-    .calc-input::placeholder { color: #8c908c; font-weight: 600; font-size: 12.5px; }
+    .calc-field-lbl { display: block; font-size: 12px; font-weight: 800; color: #1b221e; margin: 11px 0 5px; text-align: right; }
+    .calc-input { width: 100%; padding: 10px 13px; border-radius: 13px; border: 1px solid #ded8cc; background: #fff; font-size: 13px; font-weight: 700; color: #161b18; text-align: right; }
+    .calc-input.num-left { text-align: left; direction: ltr; unicode-bidi: isolate; }
+    .calc-input::placeholder { color: #8c908c; font-weight: 600; font-size: 11.5px; }
 
-    .calc-down-head { display: flex; justify-content: space-between; align-items: center; margin: 13px 0 6px; }
+    .calc-down-head { display: flex; justify-content: space-between; align-items: center; margin: 11px 0 5px; }
     .calc-down-head .calc-field-lbl { margin: 0; }
     .calc-mode-pills { display: inline-flex; gap: 4px; align-items: center; }
-    .calc-mode-pill { border: none; border-radius: 8px; padding: 3px 8px; font-size: 12px; font-weight: 800; cursor: pointer; background: transparent; color: #7a7d79; }
+    .calc-mode-pill { border: none; border-radius: 8px; padding: 3px 8px; font-size: 11.5px; font-weight: 800; cursor: pointer; background: transparent; color: #7a7d79; }
     .calc-mode-pill.active { background: var(--primary); color: #fff; }
 
-    .calc-presets { display: flex; flex-direction: row; justify-content: flex-start; gap: 5px; margin-top: 8px; flex-wrap: wrap; direction: ltr; }
-    .calc-preset-btn { border: none; border-radius: 8px; padding: 6px 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; background: transparent; color: #7a7d79; min-width: 34px; }
+    .calc-presets { display: flex; flex-direction: row; justify-content: flex-start; gap: 5px; margin-top: 7px; flex-wrap: wrap; direction: ltr; }
+    .calc-preset-btn { border: none; border-radius: 8px; padding: 5.5px 9px; font-size: 11.5px; font-weight: 800; cursor: pointer; background: transparent; color: #7a7d79; min-width: 32px; }
     .calc-preset-btn.active { background: var(--primary); color: #fff; }
 
-    .calc-hint { color: #7a7d79; font-size: 12px; line-height: 1.6; text-align: right; margin-top: 8px; }
+    .calc-hint { color: #7a7d79; font-size: 11.5px; line-height: 1.6; text-align: right; margin-top: 7px; }
 
-    .calc-res-empty { color: #6c736d; font-size: 14px; font-weight: 600; text-align: right; padding: 5px 0; }
-    .calc-res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 7px; }
-    .calc-res-box { background: #f7f4ee; border-radius: 13px; padding: 10px 12px; text-align: right; }
-    .calc-res-box .k { color: #6c736d; font-size: 11px; font-weight: 700; }
-    .calc-res-box .v { font-size: 16px; font-weight: 900; color: #161b18; margin-top: 3px; direction: ltr; unicode-bidi: plaintext; }
+    .calc-res-empty { color: #6c736d; font-size: 12.5px; font-weight: 600; text-align: right; padding: 5px 0; }
+    .calc-res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+    .calc-res-box { background: #f7f4ee; border-radius: 13px; padding: 9px 11px; }
+    .calc-res-box .k { color: #6c736d; font-size: 10.5px; font-weight: 700; text-align: right; }
+    .calc-res-box .v { font-size: 14px; font-weight: 900; color: #161b18; margin-top: 2px; direction: ltr; unicode-bidi: isolate; text-align: left; }
     .calc-res-box .v.green { color: var(--primary); }
-    .calc-toast { margin-top: 8px; font-size: 12px; font-weight: 800; color: var(--primary); text-align: center; }
+    .calc-toast { margin-top: 7px; font-size: 11.5px; font-weight: 800; color: var(--primary); text-align: right; }
 
-    .cmp-head { display: grid; grid-template-columns: 68px 68px 84px 1fr; gap: 7px; padding: 5px 7px 10px; border-bottom: 1px solid #ece7dd; color: #6c736d; font-size: 12.5px; font-weight: 700; text-align: right; }
-    .cmp-row { display: grid; grid-template-columns: 68px 68px 84px 1fr; gap: 7px; align-items: center; padding: 9px 7px; border-bottom: 1px solid #ece7dd; text-align: right; }
+    .cmp-head { display: grid; grid-template-columns: 70px 70px 80px 1fr; gap: 7px; padding: 5px 7px 9px; border-bottom: 1px solid #ece7dd; color: #6c736d; font-size: 11.5px; font-weight: 700; }
+    .cmp-row { display: grid; grid-template-columns: 70px 70px 80px 1fr; gap: 7px; align-items: center; padding: 8px 7px; border-bottom: 1px solid #ece7dd; }
     .cmp-row:last-child { border-bottom: none; }
     .cmp-row.selected { background: #e8efe9; border-radius: 12px; border-bottom-color: transparent; }
-    .cmp-cell { font-size: 13.5px; font-weight: 800; color: #2a302c; text-align: right; direction: ltr; unicode-bidi: plaintext; }
-    .cmp-rate-input { width: 100%; padding: 9px 7px; border-radius: 12px; border: 1px solid #dcd6ca; background: #fff; font-size: 13.5px; font-weight: 800; text-align: center; color: #161b18; }
-    .cmp-months { font-size: 13.5px; font-weight: 900; color: #161b18; text-align: right; white-space: nowrap; }
+    .cmp-cell { font-size: 12px; font-weight: 800; color: #2a302c; text-align: left; direction: ltr; unicode-bidi: isolate; }
+    .cmp-rate-input { width: 100%; padding: 8px 6px; border-radius: 11px; border: 1px solid #dcd6ca; background: #fff; font-size: 12px; font-weight: 800; text-align: left; direction: ltr; unicode-bidi: isolate; color: #161b18; }
+    .cmp-months { font-size: 12px; font-weight: 900; color: #161b18; text-align: right; white-space: nowrap; }
 
     /* شاشة المصروفات */
-    .exp-title { margin: 0; font-size: 27px; font-weight: 900; line-height: 1.1; text-align: right; color: #161b18; }
-    .exp-desc { color: #676d68; font-size: 13px; line-height: 1.55; text-align: right; margin-top: 7px; }
-    .exp-cap-row { display: flex; justify-content: flex-end; margin-top: 9px; }
-    .exp-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .exp-stat { background: #fff; border: 1px solid #e7e2d8; border-radius: 18px; padding: 14px 13px; text-align: right; box-shadow: 0 2px 8px rgba(0,0,0,.02); }
-    .exp-stat .lbl { color: #6c736d; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
-    .exp-stat .val { font-size: 19px; font-weight: 900; color: #161b18; direction: ltr; unicode-bidi: plaintext; }
+    .exp-title { margin: 0; font-size: 22px; font-weight: 900; line-height: 1.15; text-align: right; color: #161b18; }
+    .exp-desc { color: #676d68; font-size: 12px; line-height: 1.55; text-align: right; margin-top: 6px; }
+    .exp-cap-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+    .exp-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .exp-stat { background: #fff; border: 1px solid #e7e2d8; border-radius: 16px; padding: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.02); }
+    .exp-stat .lbl { color: #6c736d; font-size: 11.5px; font-weight: 700; margin-bottom: 6px; text-align: right; }
+    .exp-stat .val { font-size: 15.5px; font-weight: 900; color: #161b18; direction: ltr; unicode-bidi: isolate; text-align: left; }
     .exp-stat .val.red { color: var(--danger); }
-    .exp-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 20px; padding: 17px 16px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
-    .exp-card-title { margin: 0 0 9px; font-size: 17.5px; font-weight: 900; text-align: right; color: #161b18; }
-    .exp-submit { width: 100%; margin-top: 14px; padding: 12.5px; border-radius: 14px; font-size: 14px; font-weight: 900; }
-    .exp-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 4px; border-bottom: 1px solid #ece7dd; }
+    .exp-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 18px; padding: 15px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
+    .exp-card-title { margin: 0 0 8px; font-size: 15.5px; font-weight: 900; text-align: right; color: #161b18; }
+    .exp-submit { width: 100%; margin-top: 12px; padding: 11px; border-radius: 13px; font-size: 13px; font-weight: 900; }
+    .exp-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 3px; border-bottom: 1px solid #ece7dd; }
     .exp-item:last-child { border-bottom: none; }
-    .exp-main { font-size: 14px; font-weight: 900; text-align: right; color: #161b18; }
-    .exp-meta { color: #8c908c; font-size: 11.5px; margin-top: 3px; text-align: right; }
-    .exp-cancel-btn { background: none; border: none; color: #6c736d; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; padding: 5px; }
+    .exp-main { font-size: 12.5px; font-weight: 900; text-align: right; color: #161b18; }
+    .exp-meta { color: #8c908c; font-size: 11px; margin-top: 2px; text-align: right; }
+    .exp-cancel-btn { background: none; border: none; color: #6c736d; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; padding: 4px; }
     .exp-item.cancelled .exp-main,
     .exp-item.cancelled .exp-meta { text-decoration: line-through; opacity: .55; }
 
     /* شاشة الخزن */
-    .vaults-title { margin: 0; font-size: 27px; font-weight: 900; line-height: 1.1; text-align: right; }
-    .vaults-desc { color: #676d68; font-size: 13px; line-height: 1.55; text-align: right; margin-top: 7px; }
-    .vaults-cap-row { display: flex; justify-content: flex-end; margin-top: 9px; }
-    .vaults-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .vault-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 18px; padding: 14px; min-height: 132px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,.02); }
-    .vault-card.total { background: var(--primary); color: #fff; border-color: var(--primary); justify-content: flex-start; gap: 9px; }
-    .vault-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 7px; }
-    .vault-name { font-size: 13px; font-weight: 800; line-height: 1.3; text-align: right; color: #161b18; }
-    .vault-type { background: #f2efe9; color: #7a7d79; font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; text-align: center; line-height: 1.2; }
-    .vault-bal { font-size: 18.5px; font-weight: 900; margin: 8px 0 3px; text-align: right; direction: ltr; unicode-bidi: plaintext; }
-    .vault-card.total .vault-bal { font-size: 22px; color: #fff; margin-top: 3px; }
-    .vault-sub { color: #7a7d79; font-size: 11px; font-weight: 600; text-align: center; margin-top: 3px; }
-    .vault-link { background: none; border: none; color: #7a7d79; font-size: 11px; font-weight: 700; cursor: pointer; padding: 2px 0 0; text-align: center; width: 100%; }
-    .vault-form-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 20px; padding: 17px 16px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
-    .vault-form-title { margin: 0 0 9px; font-size: 17.5px; font-weight: 900; text-align: right; color: #161b18; }
-    .vault-submit { width: 100%; margin-top: 14px; padding: 12px; border-radius: 14px; font-size: 14px; font-weight: 900; }
-    .vault-submit-soft { width: 100%; margin-top: 14px; padding: 12px; border-radius: 14px; font-size: 14px; font-weight: 900; background: var(--primary-soft); color: var(--primary); border: none; cursor: pointer; }
-    .tr-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 4px; border-bottom: 1px solid #ece7dd; }
+    .vaults-title { margin: 0; font-size: 22px; font-weight: 900; line-height: 1.15; text-align: right; }
+    .vaults-desc { color: #676d68; font-size: 12px; line-height: 1.55; text-align: right; margin-top: 6px; }
+    .vaults-cap-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+    .vaults-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .vault-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 16px; padding: 12px; min-height: 120px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,.02); }
+    .vault-card.total { background: var(--primary); color: #fff; border-color: var(--primary); justify-content: flex-start; gap: 8px; }
+    .vault-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .vault-name { font-size: 12px; font-weight: 800; line-height: 1.3; text-align: right; color: #161b18; }
+    .vault-type { background: #f2efe9; color: #7a7d79; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; text-align: center; line-height: 1.2; }
+    .vault-bal { font-size: 15.5px; font-weight: 900; margin: 7px 0 2px; direction: ltr; unicode-bidi: isolate; text-align: left; }
+    .vault-card.total .vault-bal { font-size: 18px; color: #fff; margin-top: 2px; }
+    .vault-sub { color: #7a7d79; font-size: 10.5px; font-weight: 600; text-align: right; margin-top: 2px; }
+    .vault-link { background: none; border: none; color: #7a7d79; font-size: 10.5px; font-weight: 700; cursor: pointer; padding: 2px 0 0; text-align: right; width: 100%; }
+    .vault-form-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 18px; padding: 15px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
+    .vault-form-title { margin: 0 0 8px; font-size: 15.5px; font-weight: 900; text-align: right; color: #161b18; }
+    .vault-submit { width: 100%; margin-top: 12px; padding: 11px; border-radius: 13px; font-size: 13px; font-weight: 900; }
+    .vault-submit-soft { width: 100%; margin-top: 12px; padding: 11px; border-radius: 13px; font-size: 13px; font-weight: 900; background: var(--primary-soft); color: var(--primary); border: none; cursor: pointer; }
+    .tr-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 3px; border-bottom: 1px solid #ece7dd; }
     .tr-item:last-child { border-bottom: none; }
-    .tr-main { font-size: 13.5px; font-weight: 800; text-align: right; color: #161b18; line-height: 1.45; }
-    .tr-meta { color: #8c908c; font-size: 11.5px; margin-top: 3px; text-align: right; }
-    .tr-cancel-btn { background: none; border: none; color: #6c736d; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; padding: 5px; }
+    .tr-main { font-size: 12.5px; font-weight: 800; text-align: right; color: #161b18; line-height: 1.45; }
+    .tr-meta { color: #8c908c; font-size: 11px; margin-top: 2px; text-align: right; }
+    .tr-cancel-btn { background: none; border: none; color: #6c736d; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; padding: 4px; }
     .tr-item.cancelled .tr-main,
     .tr-item.cancelled .tr-meta { text-decoration: line-through; opacity: .55; }
 
+    /* رأس المال */
     .cap-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
-    .cap-title { margin: 0; font-size: 27px; font-weight: 900; line-height: 1.1; text-align: right; }
-    .cap-desc { color: #676d68; font-size: 13px; line-height: 1.55; text-align: right; margin-top: 7px; }
+    .cap-title { margin: 0; font-size: 22px; font-weight: 900; line-height: 1.15; text-align: right; }
+    .cap-desc { color: #676d68; font-size: 12px; line-height: 1.55; text-align: right; margin-top: 6px; }
     .cap-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .cap-stat { background: #fff; border: 1px solid #e7e2d8; border-radius: 16px; padding: 13px 8px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.02); }
-    .cap-stat .lbl { color: #6f7470; font-size: 11.5px; font-weight: 700; margin-bottom: 7px; }
-    .cap-stat .val { font-size: 15.5px; font-weight: 900; line-height: 1.3; color: #161b18; }
+    .cap-stat { background: #fff; border: 1px solid #e7e2d8; border-radius: 15px; padding: 11px 8px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.02); }
+    .cap-stat .lbl { color: #6f7470; font-size: 11px; font-weight: 700; margin-bottom: 5px; }
+    .cap-stat .val { font-size: 13px; font-weight: 900; line-height: 1.35; color: #161b18; direction: ltr; unicode-bidi: isolate; text-align: center; }
     .cap-stat .val.danger { color: var(--danger); }
-    .cap-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 20px; padding: 17px 16px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
-    .cap-card-title { margin: 0 0 10px; font-size: 17.5px; font-weight: 900; text-align: right; color: #161b18; }
+    .cap-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 18px; padding: 15px; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
+    .cap-card-title { margin: 0 0 9px; font-size: 15.5px; font-weight: 900; text-align: right; color: #161b18; }
 
-    .mode-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 4px 0 10px; direction: ltr; }
-    .mode-btn { border: none; border-radius: 13px; padding: 11.5px 9px; font-weight: 800; font-size: 13px; cursor: pointer; background: #f2ede3; color: #1b221e; direction: rtl; }
+    .mode-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 9px; direction: ltr; }
+    .mode-btn { border: none; border-radius: 12px; padding: 10px 8px; font-weight: 800; font-size: 12px; cursor: pointer; background: #f2ede3; color: #1b221e; direction: rtl; }
     .mode-btn.active { background: var(--primary); color: #fff; }
 
-    .cap-submit { width: 100%; margin-top: 14px; padding: 13px; border-radius: 15px; font-size: 14px; font-weight: 900; }
-    .ledger-item { display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 4px; border-bottom: 1px solid #ece7dd; }
+    .cap-submit { width: 100%; margin-top: 12px; padding: 11.5px; border-radius: 14px; font-size: 13px; font-weight: 900; }
+    .ledger-item { display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 3px; border-bottom: 1px solid #ece7dd; }
     .ledger-item:last-child { border-bottom: none; }
-    .ledger-amt { font-size: 16.5px; font-weight: 900; text-align: right; direction: ltr; unicode-bidi: plaintext; }
+    .ledger-amt { font-size: 14px; font-weight: 900; text-align: left; direction: ltr; unicode-bidi: isolate; }
     .ledger-amt.pos { color: #143f2f; }
     .ledger-amt.neg { color: var(--danger); }
-    .ledger-meta { color: #7a7d79; font-size: 11.5px; margin-top: 3px; text-align: right; }
-    .ledger-action { background: none; border: none; color: #7a7d79; font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 5px 7px; white-space: nowrap; }
+    .ledger-meta { color: #7a7d79; font-size: 11px; margin-top: 2px; text-align: right; }
+    .ledger-action { background: none; border: none; color: #7a7d79; font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 4px 6px; white-space: nowrap; }
     .ledger-item.cancelled .ledger-amt,
     .ledger-item.cancelled .ledger-meta { text-decoration: line-through; opacity: .5; }
 
-    .actions-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 9px; }
-    .act-btn { border: none; border-radius: 13px; padding: 10.5px 6px; font-weight: 800; font-size: 11.5px; cursor: pointer; background: var(--primary-soft); color: var(--primary); white-space: nowrap; }
+    /* العقود والعملاء */
+    .actions-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 9px 0 8px; }
+    .act-btn { border: none; border-radius: 12px; padding: 9.5px 6px; font-weight: 800; font-size: 11px; cursor: pointer; background: var(--primary-soft); color: var(--primary); white-space: nowrap; }
     .act-btn.primary { background: var(--primary); color: #fff; }
     .search-row { display: flex; flex-direction: row; gap: 8px; align-items: center; }
-    .search-btn { background: #e6ebe6; color: var(--primary); border: none; border-radius: 14px; padding: 10.5px 17px; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-    .search-input { flex: 1; min-width: 0; padding: 10.5px 14px; border-radius: 14px; border: 1px solid #e2dcd1; background: #fff; font-size: 13px; text-align: right; color: var(--text); }
+    .search-btn { background: #e6ebe6; color: var(--primary); border: none; border-radius: 13px; padding: 9.5px 15px; font-weight: 800; font-size: 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .search-input { flex: 1; min-width: 0; padding: 9.5px 13px; border-radius: 13px; border: 1px solid #e2dcd1; background: #fff; font-size: 12.5px; text-align: right; color: var(--text); }
     .search-input::placeholder { color: #9c978e; }
 
-    .filter-chips { display: flex; flex-direction: row; gap: 8px; overflow-x: auto; padding: 10px 0 3px; scrollbar-width: none; }
+    .filter-chips { display: flex; flex-direction: row; gap: 7px; overflow-x: auto; padding: 9px 0 2px; scrollbar-width: none; }
     .filter-chips::-webkit-scrollbar { display: none; }
-    .filter-chip { border: none; background: #fff; color: var(--text); border-radius: 999px; padding: 8px 15px; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,.04); }
+    .filter-chip { border: none; background: #fff; color: var(--text); border-radius: 999px; padding: 7px 13px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,.04); }
     .filter-chip.active { background: var(--primary); color: #fff; }
 
-    .contract-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 15px; cursor: pointer; }
+    .contract-card { background: var(--surface); border: 1px solid var(--border); border-radius: 17px; padding: 13px 14px; cursor: pointer; }
     .contract-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .contract-title { font-size: 16px; font-weight: 900; color: var(--text); text-align: right; }
-    .contract-sub { color: var(--muted); font-size: 11.5px; margin-top: 2px; text-align: right; direction: ltr; unicode-bidi: plaintext; }
-    .contract-sub-wrap { display: flex; justify-content: flex-end; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 2px; color: var(--muted); font-size: 11.5px; }
-    .status-pill { background: var(--primary-soft); color: #2b6cb0; font-weight: 800; font-size: 11px; padding: 4px 11px; border-radius: 999px; white-space: nowrap; }
+    .contract-title { font-size: 14.5px; font-weight: 900; color: var(--text); text-align: right; }
+    .contract-sub { color: var(--muted); font-size: 11px; direction: ltr; unicode-bidi: isolate; text-align: left; }
+    .contract-sub-wrap { display: flex; justify-content: flex-start; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 2px; color: var(--muted); font-size: 11px; text-align: right; }
+    .status-pill { background: var(--primary-soft); color: #2b6cb0; font-weight: 800; font-size: 10.5px; padding: 3.5px 10px; border-radius: 999px; white-space: nowrap; }
     .status-pill.danger { background: #fdecea; color: var(--danger); }
     .status-pill.done { background: #e3f3ea; color: var(--primary); }
     .contract-meta { display: flex; justify-content: space-between; align-items: flex-end; gap: 9px; margin-top: 4px; }
-    .contract-paid { font-size: 14px; font-weight: 900; text-align: right; }
-    .contract-next { color: var(--muted); font-size: 12px; margin-top: 2px; text-align: right; }
-    .contract-count { color: var(--muted); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+    .contract-paid { font-size: 12.5px; font-weight: 900; text-align: right; }
+    .contract-next { color: var(--muted); font-size: 11px; margin-top: 2px; text-align: right; }
+    .contract-count { color: var(--muted); font-size: 11.5px; font-weight: 700; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
 
     .cust-head { display: flex; flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .cust-title { margin: 0; font-size: 27px; font-weight: 900; line-height: 1.1; text-align: right; color: #161b18; }
-    .cust-sub { color: #7a7d79; font-size: 13px; margin-top: 4px; text-align: right; font-weight: 600; }
-    .cust-add-btn { background: var(--primary); color: #fff; border: none; border-radius: 14px; padding: 10.5px 17px; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-    .cust-hint { color: #7a7d79; font-size: 11.5px; margin-top: 8px; text-align: right; line-height: 1.5; }
-    .customer-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 20px; padding: 16px 18px; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
+    .cust-title { margin: 0; font-size: 22px; font-weight: 900; line-height: 1.15; text-align: right; color: #161b18; }
+    .cust-sub { color: #7a7d79; font-size: 12px; margin-top: 3px; text-align: right; font-weight: 600; }
+    .cust-add-btn { background: var(--primary); color: #fff; border: none; border-radius: 13px; padding: 9.5px 15px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .cust-hint { color: #7a7d79; font-size: 11px; margin-top: 7px; text-align: right; line-height: 1.5; }
+    .customer-card { background: #fff; border: 1px solid #e7e2d8; border-radius: 18px; padding: 14px 15px; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
     .cust-card-row { display: flex; flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .rating-pill { background: #eef1ef; color: #39413c; font-weight: 800; font-size: 11.5px; padding: 5px 14px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
-    .cust-name { font-size: 16.5px; font-weight: 900; text-align: right; color: #161b18; }
-    .cust-phone { color: #7a7d79; font-size: 13px; margin-top: 3px; text-align: right; direction: ltr; unicode-bidi: plaintext; }
-    .cust-bottom { display: flex; flex-direction: row; justify-content: space-between; align-items: center; margin-top: 12px; gap: 9px; }
-    .cust-rem { font-size: 15.5px; font-weight: 900; color: #161b18; direction: rtl; }
-    .cust-active { color: #7a7d79; font-size: 13px; font-weight: 600; }
+    .rating-pill { background: #eef1ef; color: #39413c; font-weight: 800; font-size: 11px; padding: 4px 12px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+    .cust-name { font-size: 14.5px; font-weight: 900; text-align: right; color: #161b18; }
+    .cust-phone { color: #7a7d79; font-size: 12px; margin-top: 2px; text-align: left; direction: ltr; unicode-bidi: isolate; }
+    .cust-bottom { display: flex; flex-direction: row; justify-content: space-between; align-items: center; margin-top: 10px; gap: 9px; }
+    .cust-rem { font-size: 13.5px; font-weight: 900; color: #161b18; direction: ltr; unicode-bidi: isolate; text-align: left; }
+    .cust-active { color: #7a7d79; font-size: 12px; font-weight: 600; text-align: right; }
 
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none; z-index: 50; }
     .drawer { position: fixed; top: 0; bottom: 0; right: 0; width: min(320px, 90vw); background: var(--surface); z-index: 60; transform: translateX(100%); transition: .2s; display: flex; flex-direction: column; }
     .drawer.open { transform: translateX(0); }
     .drawer-body { padding: 14px; overflow-y: auto; flex: 1; }
-    .drawer-section { font-size: 11px; color: var(--muted); margin: 11px 0 4px; padding-right: 9px; }
-    .drawer-link { width: 100%; background: none; border: none; border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--text); cursor: pointer; text-align: right; }
+    .drawer-section { font-size: 10.5px; color: var(--muted); margin: 10px 0 4px; padding-right: 9px; text-align: right; }
+    .drawer-link { width: 100%; background: none; border: none; border-radius: 12px; padding: 9px 11px; display: flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 700; color: var(--text); cursor: pointer; text-align: right; }
     .drawer-link.active { background: var(--primary); color: #fff; }
     .drawer-footer { border-top: 1px solid var(--border); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; }
 
     .nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 7px 0; z-index: 25; }
-    .nav button { background: none; border: none; font-size: 11px; color: var(--muted); font-weight: 700; cursor: pointer; }
+    .nav button { background: none; border: none; font-size: 10.5px; color: var(--muted); font-weight: 700; cursor: pointer; }
     .nav button.active { color: var(--primary); }
 
-    .fab { position: fixed; bottom: 76px; left: 15px; width: 54px; height: 54px; border-radius: 50%; background: var(--primary); color: #fff; border: none; font-size: 20px; cursor: pointer; z-index: 25; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+    .fab { position: fixed; bottom: 76px; left: 15px; width: 52px; height: 52px; border-radius: 50%; background: var(--primary); color: #fff; border: none; font-size: 19px; cursor: pointer; z-index: 25; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
 
-    label { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin: 10px 0 5px; text-align: right; }
-    input, select, textarea { width: 100%; padding: 10.5px 13px; border-radius: 13.5px; border: 1px solid #e2dcd1; background: #fff; font-size: 13px; text-align: right; }
-    .btn { border: none; border-radius: 12px; padding: 10px 12px; font-weight: 800; cursor: pointer; font-size: 13px; }
+    label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text); margin: 9px 0 4px; text-align: right; }
+    input, select, textarea { width: 100%; padding: 9.5px 12px; border-radius: 12.5px; border: 1px solid #e2dcd1; background: #fff; font-size: 12.5px; text-align: right; }
+    .btn { border: none; border-radius: 12px; padding: 9.5px 12px; font-weight: 800; cursor: pointer; font-size: 12.5px; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-soft { background: var(--primary-soft); color: var(--primary); }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
@@ -306,9 +311,10 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; place-items: center; z-index: 70; padding: 15px; }
-    .modal { background: var(--surface); border-radius: 18px; width: min(540px, 100%); max-height: 85vh; overflow-y: auto; padding: 16px; }
-    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .modal { background: var(--surface); border-radius: 18px; width: min(540px, 100%); max-height: 85vh; overflow-y: auto; padding: 15px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11px; }
     th, td { padding: 6px 5px; border-bottom: 1px solid var(--border); text-align: right; }
+    td.num-td, th.num-td { text-align: left; direction: ltr; unicode-bidi: isolate; }
   </style>
 </head>
 <body>
@@ -316,8 +322,8 @@
     <div class="brand">
       <div class="logo">ق</div>
       <div>
-        <div style="font-weight:900;font-size:15px;line-height:1.1" id="storeName">الهدي</div>
-        <div class="muted" style="font-size:10.5px">قسط بوك</div>
+        <div style="font-weight:900;font-size:14px;line-height:1.1;text-align:right" id="storeName">الهدي</div>
+        <div class="muted" style="font-size:10px;text-align:right">قسط بوك</div>
       </div>
     </div>
     <div style="display:flex;gap:7px;align-items:center">
@@ -342,11 +348,11 @@
   <aside class="drawer" id="drawer">
     <div class="drawer-body">
       <div class="row" style="padding-top:0">
-        <button class="icon-btn" style="border:2px solid #9ec5ff;border-radius:13px;padding:7px 12px" onclick="openDrawer(false)">✕</button>
+        <button class="icon-btn" style="border:2px solid #9ec5ff;border-radius:13px;padding:6px 11px" onclick="openDrawer(false)">✕</button>
         <div class="brand">
           <div style="text-align:left">
-            <div style="font-weight:900;font-size:15px" id="drawerStoreName">الهدي</div>
-            <div class="muted" style="font-size:10.5px">قسط بوك</div>
+            <div style="font-weight:900;font-size:14px" id="drawerStoreName">الهدي</div>
+            <div class="muted" style="font-size:10px">قسط بوك</div>
           </div>
           <div class="logo">ق</div>
         </div>
@@ -366,7 +372,7 @@
   <script>
     const KEY = 'qest_book_v35';
     const fmtNum = n => Number(n || 0).toLocaleString('en-US');
-    const fmt = n => fmtNum(n) + ' ج.م';
+    const fmt = n => `<span class="num">${fmtNum(n)} ج.م</span>`;
     const today = () => new Date().toISOString().slice(0, 10);
     const RATING_LABELS = { new: 'جديد', excellent: 'ممتاز', committed: 'ملتزم', average: 'متوسط', defaulted: 'متعثر' };
     const EXPENSE_TYPES = ['إعلانات', 'شحن وتوصيل', 'مواصلات', 'اشتراكات', 'إيجار', 'مصاريف تشغيل', 'رسوم دفع وتحويل', 'صيانة', 'أخرى'];
@@ -378,7 +384,7 @@
       if (!iso) return '';
       const [y, m, d] = iso.split('-').map(Number);
       if (!y || !m || !d) return iso;
-      return `${d} ${MONTHS_AR[m - 1] || ''} ${y}`;
+      return `<span class="num">${d}</span> ${MONTHS_AR[m - 1] || ''} <span class="num">${y}</span>`;
     }
 
     function makeSchedule(startStr, months, total) {
@@ -474,7 +480,7 @@
     function closeModal() { document.getElementById('modal').style.display = 'none'; }
 
     function showTip(txt) {
-      document.getElementById('modalBody').innerHTML = `<div class="row" style="padding-top:0"><strong>توضيح</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div style="line-height:1.6">${txt}</div>`;
+      document.getElementById('modalBody').innerHTML = `<div class="row" style="padding-top:0"><strong>توضيح</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><div style="line-height:1.6;text-align:right">${txt}</div>`;
       document.getElementById('modal').style.display = 'grid';
     }
     function openSupportModal() {
@@ -482,7 +488,7 @@
       document.getElementById('modal').style.display = 'grid';
     }
     function openRescheduleModal() {
-      document.getElementById('modalBody').innerHTML = `<div class="row" style="padding-top:0"><strong>تأجيل قسط أو إعادة جدولة</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><label>اختر العقد</label><select id="rsC">${state.contracts.map(c=>`<option value="${c.id}">${c.customer} — ${c.product}</option>`).join('')}</select><label>ترحيل الأقساط المتبقية (بالأيام)</label><input id="rsDays" type="number" value="30" /><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="applyReschedule()">تطبيق الترحيل</button>`;
+      document.getElementById('modalBody').innerHTML = `<div class="row" style="padding-top:0"><strong>تأجيل قسط أو إعادة جدولة</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><label>اختر العقد</label><select id="rsC">${state.contracts.map(c=>`<option value="${c.id}">${c.customer} — ${c.product}</option>`).join('')}</select><label>ترحيل الأقساط المتبقية (بالأيام)</label><input id="rsDays" class="calc-input num-left" type="number" value="30" /><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="applyReschedule()">تطبيق الترحيل</button>`;
       document.getElementById('modal').style.display = 'grid';
     }
     function applyReschedule() {
@@ -505,7 +511,7 @@
       document.getElementById('modalBody').innerHTML = `
         <div class="row" style="padding-top:0"><strong>تعديل بيانات العميل</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>
         <label>اسم العميل</label><input id="edCustName" value="${c.customer || ''}" />
-        <label>رقم الموبايل</label><input id="edCustPhone" value="${c.phone || ''}" />
+        <label>رقم الموبايل</label><input id="edCustPhone" class="calc-input num-left" value="${c.phone || ''}" />
         <label>حالة العقد</label>
         <select id="edCustStatus">
           <option value="active" ${c.status==='active'?'selected':''}>نشط</option>
@@ -539,7 +545,7 @@
         <div class="row"><span>إجمالي الأقساط</span><strong>${fmt(c.total)}</strong></div>
         <div class="row"><span>المدفوع</span><strong>${fmt(c.paid)}</strong></div>
         <div class="row"><span>المتبقي</span><strong>${fmt(rem)}</strong></div>
-        <table style="margin-top:10px"><thead><tr><th>#</th><th>التاريخ</th><th>القسط</th><th>المدفوع</th><th>الحالة</th></tr></thead><tbody>${(c.schedule||[]).map(s=>`<tr><td>${s.num}</td><td>${formatDateAr(s.date)}</td><td>${fmt(s.amount)}</td><td>${fmt(s.paid||0)}</td><td>${s.status==='paid'?'مدفوع':'لسه'}</td></tr>`).join('')}</tbody></table>
+        <table style="margin-top:10px"><thead><tr><th class="num-td">#</th><th class="num-td">التاريخ</th><th class="num-td">القسط</th><th class="num-td">المدفوع</th><th>الحالة</th></tr></thead><tbody>${(c.schedule||[]).map(s=>`<tr><td class="num-td">${s.num}</td><td class="num-td">${s.date}</td><td class="num-td">${fmtNum(s.amount)}</td><td class="num-td">${fmtNum(s.paid||0)}</td><td>${s.status==='paid'?'مدفوع':'لسه'}</td></tr>`).join('')}</tbody></table>
       `;
       document.getElementById('modal').style.display = 'grid';
     }
@@ -550,7 +556,7 @@
       const phoneDigits = String(c.phone || '').replace(/\D/g, '');
       const waPhone = phoneDigits.startsWith('2') ? phoneDigits : '2' + phoneDigits;
       const msg = nxt
-        ? `أهلاً ${c.customer}، تذكير بقسط ${c.product} (${state.store.name || 'الهدي'}): قيمة القسط ${fmt(nxt.amount - (nxt.paid||0))} بتاريخ ${formatDateAr(nxt.date)}.`
+        ? `أهلاً ${c.customer}، تذكير بقسط ${c.product} (${state.store.name || 'الهدي'}): قيمة القسط ${fmtNum(nxt.amount - (nxt.paid||0))} ج.م بتاريخ ${nxt.date}.`
         : `أهلاً ${c.customer}، تم سداد عقد ${c.product} بالكامل.`;
       window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank');
     }
@@ -567,9 +573,9 @@
       const c = state.contracts.find(x => x.id === contractId); if (!c) return;
       const s = (c.schedule || []).find(x => x.num === instNum); if (!s) return;
       document.getElementById('modalBody').innerHTML = `
-        <div class="row" style="padding-top:0"><strong>تغيير ميعاد القسط رقم ${instNum}</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>
+        <div class="row" style="padding-top:0"><strong>تغيير ميعاد القسط رقم <span class="num">${instNum}</span></strong><button class="icon-btn" onclick="closeModal()">✕</button></div>
         <label>التاريخ الجديد</label>
-        <input id="newInstDate" type="date" value="${s.date}" />
+        <input id="newInstDate" class="calc-input num-left" type="date" value="${s.date}" />
         <button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="applyInstallmentDate('${contractId}', ${instNum})">حفظ الميعاد</button>
       `;
       document.getElementById('modal').style.display = 'grid';
@@ -656,7 +662,7 @@
       const cu = state.customers.find(x => x.id === cuId); if (!cu) return;
       const custContracts = state.contracts.filter(c => c.customerId === cu.id || c.customer === cu.name);
       document.getElementById('modalBody').innerHTML = `
-        <div class="row" style="padding-top:0"><div><strong>${cu.name}</strong><div class="muted">${cu.phone} · رقم قومي: ${cu.nid || 'غير مسجل'}</div></div><button class="icon-btn" onclick="closeModal()">✕</button></div>
+        <div class="row" style="padding-top:0"><div><strong>${cu.name}</strong><div class="muted"><span class="num">${cu.phone}</span> · رقم قومي: <span class="num">${cu.nid || 'غير مسجل'}</span></div></div><button class="icon-btn" onclick="closeModal()">✕</button></div>
         <label>تقييم العميل</label>
         <select onchange="setCustomerRating('${cu.id}', this.value)">
           <option value="new" ${cu.rating==='new'?'selected':''}>جديد</option>
@@ -665,7 +671,7 @@
           <option value="average" ${cu.rating==='average'?'selected':''}>متوسط</option>
           <option value="defaulted" ${cu.rating==='defaulted'?'selected':''}>متعثر</option>
         </select>
-        <div style="margin-top:14px"><strong>عقود العميل (${custContracts.length})</strong>${custContracts.map(c=>`<div class="row"><div><strong>${c.product}</strong><div class="muted">باقي ${fmt(Math.max(c.total-c.paid,0))}</div></div><button class="btn btn-soft btn-sm" onclick="closeModal();openSchedule('${c.id}')">الأقساط</button></div>`).join('')}</div>
+        <div style="margin-top:14px;text-align:right"><strong>عقود العميل (<span class="num">${custContracts.length}</span>)</strong>${custContracts.map(c=>`<div class="row"><div><strong>${c.product}</strong><div class="muted">باقي ${fmt(Math.max(c.total-c.paid,0))}</div></div><button class="btn btn-soft btn-sm" onclick="closeModal();openSchedule('${c.id}')">الأقساط</button></div>`).join('')}</div>
       `;
       document.getElementById('modal').style.display = 'grid';
     }
@@ -700,9 +706,9 @@
       const lastDate = sched[sched.length - 1]?.date || startDate;
 
       box.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <strong style="font-size:13px">ملخص العقد قبل الحفظ</strong>
-          <span class="muted">${months} قسط · من ${formatDateAr(firstDate)} إلى ${formatDateAr(lastDate)}</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+          <strong style="font-size:12px">ملخص العقد قبل الحفظ</strong>
+          <span class="muted"><span class="num">${months}</span> قسط · <span class="num">${firstDate}</span> ← <span class="num">${lastDate}</span></span>
         </div>
         <div class="nc-preview-grid">
           <div class="nc-stat"><div class="k">المقدم</div><div class="v">${fmt(effDown)}</div></div>
@@ -750,11 +756,11 @@
       const lines = [
         `عرض تقسيط — ${state.store.name || 'الهدي'}`,
         calc.product ? `المنتج: ${calc.product}` : '',
-        `سعر الكاش: ${fmt(calc.cash)}`,
-        `المقدم: ${fmt(res.down)}`,
+        `سعر الكاش: ${fmtNum(calc.cash)} ج.م`,
+        `المقدم: ${fmtNum(res.down)} ج.م`,
         `المدة: ${calc.months} شهر`,
-        `القسط الشهري: ${fmt(res.monthly)}`,
-        `الإجمالي بعد المقدم: ${fmt(res.total)}`
+        `القسط الشهري: ${fmtNum(res.monthly)} ج.م`,
+        `الإجمالي بعد المقدم: ${fmtNum(res.total)} ج.م`
       ].filter(Boolean).join('\n');
       const showToast = () => {
         const el = document.getElementById('calcCopyToast');
@@ -787,7 +793,7 @@
             <div class="calc-res-box"><div class="k">الإجمالي بعد المقدم</div><div class="v">${fmt(res.total)}</div></div>
             ${res.realProfit !== null ? `<div class="calc-res-box" style="grid-column:span 2"><div class="k">الربح الفعلي التقديري</div><div class="v green">${fmt(res.realProfit)}</div></div>` : ''}
           </div>
-          <button type="button" class="btn btn-primary" style="width:100%;margin-top:11px;padding:11px;border-radius:13px" onclick="copyCalcOffer()">نسخ العرض للعميل</button>
+          <button type="button" class="btn btn-primary" style="width:100%;margin-top:10px;padding:10px;border-radius:12px" onclick="copyCalcOffer()">نسخ العرض للعميل</button>
         ` : `<div class="calc-res-empty">اكتب سعر الكاش</div>`;
       }
 
@@ -943,7 +949,13 @@
             <div class="cd-back-row"><button class="cd-back-link" onclick="go('contracts')">← كل العقود</button></div>
             <h1 class="cd-product-title">${c.product}</h1>
             <div class="cd-status-row"><span class="cd-badge ${badgeClass}">${badgeText}</span></div>
-            <div class="cd-meta">${c.customer} · ${c.phone} · من ${startLabel}</div>
+            <div class="cd-meta">
+              <span>${c.customer}</span>
+              <span>·</span>
+              <span class="num">${c.phone}</span>
+              <span>·</span>
+              <span>من ${startLabel}</span>
+            </div>
             <button class="cd-edit-link" onclick="openEditCustomerModal('${c.id}')">عدّل اسم العميل أو رقمه</button>
             <div class="cd-actions">
               <button class="cd-btn-wa" onclick="sendWhatsAppReminder('${c.id}')"><span>💬</span><span>تذكير واتساب</span></button>
@@ -963,18 +975,17 @@
             <h2 class="cd-sched-title">جدول الأقساط</h2>
             ${(c.schedule || []).map(s => {
               const isPaid = s.status === 'paid';
-              const due = Math.max(s.amount - (s.paid || 0), 0);
               return `
                 <div class="cd-inst-row">
                   <div class="cd-inst-top">
-                    <span class="cd-inst-state ${isPaid ? 'paid' : ''}">${isPaid ? 'مدفوع' : 'لسه'}</span>
-                    <div class="cd-inst-right">
+                    <div class="cd-inst-left">
+                      <span class="cd-inst-num ${isPaid ? 'paid' : ''}">${s.num}</span>
                       <div>
                         <div class="cd-inst-amt">${fmt(s.amount)}</div>
-                        <div class="cd-inst-date">${formatDateAr(s.date)}</div>
+                        <div class="cd-inst-date">${s.date}</div>
                       </div>
-                      <span class="cd-inst-num ${isPaid ? 'paid' : ''}">${s.num}</span>
                     </div>
+                    <span class="cd-inst-state ${isPaid ? 'paid' : ''}">${isPaid ? 'مدفوع' : 'لسه'}</span>
                   </div>
                   ${!isPaid ? `
                     <button class="cd-pay-btn" onclick="payInstallmentRow('${c.id}', ${s.num})">سجّل الدفع</button>
@@ -1002,7 +1013,7 @@
               <button type="button" class="calc-basis-btn ${calc.basis==='remaining'?'active':''}" onclick="setCalcBasis('remaining')">الباقي بعد المقدم</button>
               <button type="button" class="calc-basis-btn ${calc.basis==='cash'?'active':''}" onclick="setCalcBasis('cash')">سعر الكاش كله</button>
             </div>
-            <div class="calc-example">مثال: جهاز 10,000 ونسبة 12% يبقى سعره بالتقسيط 11,200، والمقدم بيتخصم منه.</div>
+            <div class="calc-example">مثال: جهاز <span class="num">10,000</span> ونسبة <span class="num">12%</span> يبقى سعره بالتقسيط <span class="num">11,200</span>، والمقدم بيتخصم منه.</div>
 
             <div class="calc-field-lbl">المنتج (اختياري)</div>
             <input class="calc-input" placeholder="مثلًا: ثلاجة 16 قدم" value="${calc.product || ''}" oninput="onCalcFieldInput('product', this.value)" />
@@ -1041,7 +1052,7 @@
 
           <div class="calc-card">
             <h2 class="calc-sec-title">قارن المدد</h2>
-            <div class="calc-hint" style="margin:0 0 12px">اكتب نسبتك لكل مدة مرة واحدة وهتتحفظ على جهازك. نفس سعر الكاش والمقدم اللي فوق.</div>
+            <div class="calc-hint" style="margin:0 0 10px">اكتب نسبتك لكل مدة مرة واحدة وهتتحفظ على جهازك. نفس سعر الكاش والمقدم اللي فوق.</div>
             <div class="cmp-head"><div>الإجمالي</div><div>القسط</div><div>النسبة %</div><div>المدة</div></div>
             ${COMPARE_MONTHS.map(m => {
               const rVal = calc.rates[m] ?? '';
@@ -1050,7 +1061,7 @@
                   <div class="cmp-cell" id="cmpTotal_${m}">—</div>
                   <div class="cmp-cell" id="cmpMonthly_${m}">—</div>
                   <div><input class="cmp-rate-input" id="cmpRate_${m}" type="number" step="0.1" value="${rVal}" oninput="onCalcRateInput(${m}, this.value, ${Number(calc.months)===m})" /></div>
-                  <div class="cmp-months">${m} شهر</div>
+                  <div class="cmp-months"><span class="num">${m}</span> شهر</div>
                 </div>
               `;
             }).join('')}
@@ -1071,22 +1082,22 @@
             <div class="exp-cap-row"><button class="pill-link" onclick="go('capital')">رأس المال ←</button></div>
           </div>
           <div class="exp-stats">
-            <div class="exp-stat"><div class="lbl">أكبر بند الشهر ده</div><div class="val">${topLabel}</div></div>
+            <div class="exp-stat"><div class="lbl">أكبر بند الشهر ده</div><div class="val" style="text-align:right;direction:rtl">${topLabel}</div></div>
             <div class="exp-stat"><div class="lbl">مصروفات الشهر ده</div><div class="val red">${fmt(expTotal)}</div></div>
           </div>
           <div class="exp-card">
             <h2 class="exp-card-title">مصروف جديد</h2>
             <label>النوع</label>
             <select id="expType"><option value="">اختار...</option>${EXPENSE_TYPES.map(t => `<option value="${t}">${t}</option>`).join('')}</select>
-            <label>المبلغ</label><input id="expAmt" type="number" />
-            <label>التاريخ</label><input id="expDate" type="date" value="${today()}" />
+            <label>المبلغ</label><input id="expAmt" class="calc-input num-left" type="number" />
+            <label>التاريخ</label><input id="expDate" class="calc-input num-left" type="date" value="${today()}" />
             <label>اتدفع من خزنة</label>
             <select id="expVault">${state.vaults.filter(x => !x.hidden).map(x => `<option value="${x.id}">${x.name}</option>`).join('')}</select>
             <label>ملاحظة (اختياري)</label><input id="expNote" placeholder="مثلًا: إعلان فيسبوك الأسبوع ده" />
             <button class="btn btn-primary exp-submit" onclick="saveExpense()">سجّل المصروف</button>
           </div>
           <div class="exp-card">
-            <h2 class="exp-card-title">سجل المصروفات (${state.expenses.length})</h2>
+            <h2 class="exp-card-title">سجل المصروفات (<span class="num">${state.expenses.length}</span>)</h2>
             ${state.expenses.length ? state.expenses.map(e => `
               <div class="exp-item ${e.cancelled ? 'cancelled' : ''}">
                 <div><div class="exp-main">- ${fmt(e.amount)} · ${e.type}</div><div class="exp-meta">${formatDateAr(e.date)} · ${vaultName(e.vaultId)}${e.note ? ' · ' + e.note : ''}</div></div>
@@ -1108,7 +1119,7 @@
             <div class="vaults-cap-row"><button class="pill-link" onclick="go('capital')">رأس المال ←</button></div>
           </div>
           <div class="vaults-grid">
-            <div class="vault-card total"><div style="font-size:12.5px;font-weight:700;opacity:.95;text-align:right">إجمالي السيولة</div><div class="vault-bal">${fmt(liqTotal)}</div></div>
+            <div class="vault-card total"><div style="font-size:11.5px;font-weight:700;opacity:.95;text-align:right">إجمالي السيولة</div><div class="vault-bal">${fmt(liqTotal)}</div></div>
             ${primaryVault ? `<div class="vault-card"><div class="vault-top"><div class="vault-name">${primaryVault.name}</div><span class="vault-type">${vaultTypeBadge(primaryVault.type)}</span></div><div class="vault-bal">${fmt(primaryVault.balance)}</div><div class="vault-sub">الخزنة الأساسية</div></div>` : ''}
             ${otherVaults.map(x => `<div class="vault-card"><div class="vault-top"><div class="vault-name">${x.name}</div><span class="vault-type">${vaultTypeBadge(x.type)}</span></div><div class="vault-bal">${fmt(x.balance)}</div><button class="vault-link" onclick="toggleVaultHidden('${x.id}')">${x.hidden ? 'رجّعها' : 'اخفيها من الاختيارات'}</button></div>`).join('')}
           </div>
@@ -1116,8 +1127,8 @@
             <h2 class="vault-form-title">تحويل بين الخزن</h2>
             <label>من</label><select id="trFrom">${vaultOptions}</select>
             <label>إلى</label><select id="trTo">${state.vaults.map((x, idx) => `<option value="${x.id}" ${idx===5?'selected':''}>${x.name}</option>`).join('')}</select>
-            <label>المبلغ</label><input id="trAmt" type="number" />
-            <label>التاريخ</label><input id="trDate" type="date" value="${today()}" />
+            <label>المبلغ</label><input id="trAmt" class="calc-input num-left" type="number" />
+            <label>التاريخ</label><input id="trDate" class="calc-input num-left" type="date" value="${today()}" />
             <label>ملاحظة (اختياري)</label><input id="trNote" placeholder="مثلًا: سحبت من إنستاباي للدرج" />
             <button class="btn btn-primary vault-submit" onclick="doTransferInline()">سجّل التحويل</button>
           </div>
@@ -1129,7 +1140,7 @@
           </div>
           <div class="vault-form-card">
             <h2 class="vault-form-title">سجل التحويلات</h2>
-            ${state.transfers.length ? state.transfers.map(t => `<div class="tr-item ${t.cancelled ? 'cancelled' : ''}"><div><div class="tr-main">${fmt(t.amount)} ${t.from} ← ${t.to}${t.note && !t.cancelled ? ' ' + t.note : ''}</div><div class="tr-meta">${formatDateAr(t.date)}${t.note ? ' · ' + t.note : ''}</div></div><button class="tr-cancel-btn" onclick="toggleTransferCancel('${t.id}')">${t.cancelled ? 'اتلغى' : 'إلغاء'}</button></div>`).join('') : `<div class="muted">لا توجد تحويلات مسجلة بعد.</div>`}
+            ${state.transfers.length ? state.transfers.map(t => `<div class="tr-item ${t.cancelled ? 'cancelled' : ''}"><button class="tr-cancel-btn" onclick="toggleTransferCancel('${t.id}')">${t.cancelled ? 'اتلغى' : 'إلغاء'}</button><div style="flex:1"><div class="tr-main">${fmt(t.amount)} ${t.from} ← ${t.to}${t.note && !t.cancelled ? ' ' + t.note : ''}</div><div class="tr-meta">${formatDateAr(t.date)}${t.note ? ' · ' + t.note : ''}</div></div></div>`).join('') : `<div class="muted">لا توجد تحويلات مسجلة بعد.</div>`}
           </div>
         `;
       } else if (state.tab === 'capital') {
@@ -1142,7 +1153,7 @@
           <div class="cap-stats">
             <div class="cap-stat"><div class="lbl">إجمالي رأس المال</div><div class="val">${fmtNum(capTotal)}<br>ج.م</div></div>
             <div class="cap-stat"><div class="lbl">إجمالي الإيداع</div><div class="val">${fmtNum(state.capital.deposited)}<br>ج.م</div></div>
-            <div class="cap-stat"><div class="lbl">إجمالي السحب</div><div class="val danger">${fmt(state.capital.withdrawn)}</div></div>
+            <div class="cap-stat"><div class="lbl">إجمالي السحب</div><div class="val danger">${fmtNum(state.capital.withdrawn)}<br>ج.م</div></div>
           </div>
           <div class="cap-card">
             <h2 class="cap-card-title">حركة جديدة</h2>
@@ -1150,15 +1161,15 @@
               <button type="button" class="mode-btn ${state.capMode==='withdraw'?'active':''}" onclick="state.capMode='withdraw';render()">سحب (خدت فلوس)</button>
               <button type="button" class="mode-btn ${state.capMode==='deposit'?'active':''}" onclick="state.capMode='deposit';render()">إيداع (حطيت فلوس)</button>
             </div>
-            <label>المبلغ</label><input id="capAmt" type="number" />
-            <label>التاريخ</label><input id="capDate" type="date" value="${today()}" />
+            <label>المبلغ</label><input id="capAmt" class="calc-input num-left" type="number" />
+            <label>التاريخ</label><input id="capDate" class="calc-input num-left" type="date" value="${today()}" />
             <label>الخزنة</label><select id="capVault">${state.vaults.filter(x=>!x.hidden).map(x=>`<option value="${x.id}">${x.name}</option>`).join('')}</select>
             <label>ملاحظة (اختياري)</label><input id="capNote" placeholder="مثلًا: رأس مال البداية، أو سحب شخصي" />
             <button class="btn btn-primary cap-submit" onclick="saveCapitalTx()">سجّل الحركة</button>
           </div>
           <div class="cap-card">
-            <h2 class="cap-card-title">سجل الحركات (${state.ledger.length === 10 ? ledgerCount : state.ledger.length})</h2>
-            ${state.ledger.map(l => { const isPos = l.type === 'deposit'; return `<div class="ledger-item ${l.cancelled ? 'cancelled' : ''}"><div><div class="ledger-amt ${isPos ? 'pos' : 'neg'}">${isPos ? '+' : '-'} ${fmt(l.amount)}</div><div class="ledger-meta">${formatDateAr(l.date)}${l.note ? ' · ' + l.note : ''}</div></div><button class="ledger-action" onclick="toggleLedgerCancel('${l.id}')">${l.cancelled ? 'اتلغت' : 'إلغاء'}</button></div>`; }).join('')}
+            <h2 class="cap-card-title">سجل الحركات (<span class="num">${state.ledger.length === 10 ? ledgerCount : state.ledger.length}</span>)</h2>
+            ${state.ledger.map(l => { const isPos = l.type === 'deposit'; return `<div class="ledger-item ${l.cancelled ? 'cancelled' : ''}"><button class="ledger-action" onclick="toggleLedgerCancel('${l.id}')">${l.cancelled ? 'اتلغت' : 'إلغاء'}</button><div style="flex:1"><div class="ledger-amt ${isPos ? 'pos' : 'neg'}">${isPos ? '+' : '-'} ${fmtNum(l.amount)} ج.م</div><div class="ledger-meta">${formatDateAr(l.date)}${l.note ? ' · ' + l.note : ''}</div></div></div>`; }).join('')}
           </div>
         `;
       } else if (state.tab === 'customers') {
@@ -1167,8 +1178,8 @@
         const custs = state.customers.filter(c => (!cq || `${c.name} ${c.phone} ${c.nid || ''}`.toLowerCase().includes(cq)) && (state.customerRatingFilter === 'all' || c.rating === state.customerRatingFilter));
         v.innerHTML = `
           <div>
-            <div class="cust-head"><div><h1 class="cust-title">العملاء</h1><div class="cust-sub">${state.customers.length} عميل · المتأخرين الأول</div></div><button class="cust-add-btn" onclick="go('new-contract')">+ عقد جديد</button></div>
-            <div class="search-row" style="margin-top:12px"><button class="search-btn" onclick="render()">بحث</button><input class="search-input" placeholder="دوّر بالاسم أو الموبايل أو الرقم القومي" value="${state.customerSearchQuery}" oninput="state.customerSearchQuery=this.value" onkeydown="if(event.key==='Enter')render()" /></div>
+            <div class="cust-head"><div><h1 class="cust-title">العملاء</h1><div class="cust-sub"><span class="num">${state.customers.length}</span> عميل · المتأخرين الأول</div></div><button class="cust-add-btn" onclick="go('new-contract')">+ عقد جديد</button></div>
+            <div class="search-row" style="margin-top:11px"><button class="search-btn" onclick="render()">بحث</button><input class="search-input" placeholder="دوّر بالاسم أو الموبايل أو الرقم القومي" value="${state.customerSearchQuery}" oninput="state.customerSearchQuery=this.value" onkeydown="if(event.key==='Enter')render()" /></div>
             <div class="cust-hint">قبل ما تقسط لحد جديد، دوّر برقمه القومي: لو اتعامل معاك قبل كده هتلاقي تقييمه.</div>
             <div class="filter-chips">
               <button class="filter-chip ${state.customerRatingFilter==='all'?'active':''}" onclick="state.customerRatingFilter='all';render()">الكل (${counts.all})</button>
@@ -1178,15 +1189,15 @@
               <button class="filter-chip ${state.customerRatingFilter==='defaulted'?'active':''}" onclick="state.customerRatingFilter='defaulted';render()">متعثر (${counts.defaulted})</button>
             </div>
           </div>
-          ${custs.length ? custs.map(cu => { const cList = state.contracts.filter(c => c.customerId === cu.id || c.customer === cu.name); const activeCount = cList.filter(c => c.status !== 'completed').length; const remTotal = cList.reduce((s, c) => s + Math.max(c.total - c.paid, 0), 0); return `<div class="customer-card" onclick="openCustomerModal('${cu.id}')"><div class="cust-card-row"><div><div class="cust-name">${cu.name}</div><div class="cust-phone">${cu.phone}</div></div><span class="rating-pill">${RATING_LABELS[cu.rating] || 'جديد'}</span></div><div class="cust-bottom"><div class="cust-active">${activeCount} عقد شغّال</div><div class="cust-rem">الباقي ${fmt(remTotal)}</div></div></div>`; }).join('') : `<div class="empty-card">مفيش عملاء مطابقين للبحث أو الفلتر.</div>`}
+          ${custs.length ? custs.map(cu => { const cList = state.contracts.filter(c => c.customerId === cu.id || c.customer === cu.name); const activeCount = cList.filter(c => c.status !== 'completed').length; const remTotal = cList.reduce((s, c) => s + Math.max(c.total - c.paid, 0), 0); return `<div class="customer-card" onclick="openCustomerModal('${cu.id}')"><div class="cust-card-row"><div><div class="cust-name">${cu.name}</div><div class="cust-phone">${cu.phone}</div></div><span class="rating-pill">${RATING_LABELS[cu.rating] || 'جديد'}</span></div><div class="cust-bottom"><div class="cust-active"><span class="num">${activeCount}</span> عقد شغّال</div><div class="cust-rem">الباقي ${fmt(remTotal)}</div></div></div>`; }).join('') : `<div class="empty-card">مفيش عملاء مطابقين للبحث أو الفلتر.</div>`}
         `;
       } else if (state.tab === 'contracts') {
         const q = state.searchQuery.trim().toLowerCase();
         const filtered = state.contracts.filter(c => (!q || `${c.customer} ${c.phone} ${c.nid || ''} ${c.product}`.toLowerCase().includes(q)) && (state.contractFilter === 'all' || (state.contractFilter === 'active' && c.status === 'active') || (state.contractFilter === 'overdue' && hasOverdue(c, now)) || (state.contractFilter === 'lawyer' && c.status === 'lawyer') || (state.contractFilter === 'completed' && c.status === 'completed')));
         v.innerHTML = `
           <div>
-            <h1 style="margin:0;font-size:25px;font-weight:900">العقود والعملاء</h1>
-            <div class="muted" style="font-size:12.5px;margin-top:2px">${state.contracts.length} عقد مسجّل</div>
+            <h1 style="margin:0;font-size:22px;font-weight:900;text-align:right">العقود والعملاء</h1>
+            <div class="muted" style="font-size:11.5px;margin-top:2px;text-align:right"><span class="num">${state.contracts.length}</span> عقد مسجّل</div>
             <div class="actions-3"><button class="act-btn" onclick="go('import')">نقل عقود قديمة</button><button class="act-btn" onclick="exportSheet('contracts')">تصدير Excel</button><button class="act-btn primary" onclick="go('new-contract')">+ عقد جديد</button></div>
             <div class="search-row"><button class="search-btn" onclick="render()">بحث</button><input class="search-input" placeholder="دوّر بالاسم أو الموبايل أو الرقم القومي أو المنتج" value="${state.searchQuery}" oninput="state.searchQuery=this.value" onkeydown="if(event.key==='Enter')render()" /></div>
             <div class="filter-chips">
@@ -1201,13 +1212,13 @@
         `;
       } else if (state.tab === 'collections') {
         v.innerHTML = `
-          <div class="col-header"><h1 style="margin:0;font-size:24px;font-weight:900">التحصيل</h1><div class="col-actions"><button class="col-pill" onclick="exportSheet('overdue')">المتأخرات Excel</button><button class="col-pill" onclick="exportSheet('payments')">التحصيلات Excel</button></div></div>
-          <div class="col-sec-title">المتأخرين (${overdueList.length})</div>
-          ${overdueList.length ? overdueList.map(x=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><strong>${x.customer}</strong><div class="muted">${x.product} · ${x.date}</div></div><button class="btn btn-primary btn-sm" onclick="quickCollect('${x.contractId}',${x.amount})">تحصيل ${fmt(x.amount)}</button></div>`).join('') : `<div class="empty-card">مفيش حد متأخر. عاش!</div>`}
-          <div class="col-sec-title">النهارده واليومين الجايين (${upcomingList.length})</div>
-          ${upcomingList.length ? upcomingList.map(x=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><strong>${x.customer}</strong><div class="muted">${x.product} · ${x.date}</div></div><button class="btn btn-primary btn-sm" onclick="quickCollect('${x.contractId}',${x.amount})">تحصيل ${fmt(x.amount)}</button></div>`).join('') : `<div class="empty-card">مفيش أقساط مستحقة في اليومين الجايين.</div>`}
-          <div class="card"><strong>تسجيل دفعة يدوية</strong><label>العقد</label><select id="payC">${state.contracts.map(c=>`<option value="${c.id}">${c.customer} — باقي ${fmt(Math.max(c.total-c.paid,0))}</option>`).join('')}</select><label>الخزنة</label><select id="payV">${state.vaults.filter(x=>!x.hidden).map(x=>`<option value="${x.id}">${x.name}</option>`).join('')}</select><label>المبلغ</label><input id="payA" type="number" /><button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="payInstallment()">سجّل الدفعة</button></div>
-          <div class="card"><strong>سجل التحصيلات (${state.payments.length})</strong>${state.payments.length ? state.payments.map(p=>`<div class="row"><div><strong>${p.customer}</strong><div class="muted">${p.date} · ${p.vault||'الخزنة (كاش)'}</div></div><strong>+ ${fmt(p.amount)}</strong></div>`).join('') : `<div class="muted" style="margin-top:7px">لا توجد تحصيلات مسجلة بعد.</div>`}</div>
+          <div class="col-header"><h1 style="margin:0;font-size:21px;font-weight:900">التحصيل</h1><div class="col-actions"><button class="col-pill" onclick="exportSheet('overdue')">المتأخرات Excel</button><button class="col-pill" onclick="exportSheet('payments')">التحصيلات Excel</button></div></div>
+          <div class="col-sec-title">المتأخرين (<span class="num">${overdueList.length}</span>)</div>
+          ${overdueList.length ? overdueList.map(x=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><strong>${x.customer}</strong><div class="muted">${x.product} · <span class="num">${x.date}</span></div></div><button class="btn btn-primary btn-sm" onclick="quickCollect('${x.contractId}',${x.amount})">تحصيل ${fmt(x.amount)}</button></div>`).join('') : `<div class="empty-card">مفيش حد متأخر. عاش!</div>`}
+          <div class="col-sec-title">النهارده واليومين الجايين (<span class="num">${upcomingList.length}</span>)</div>
+          ${upcomingList.length ? upcomingList.map(x=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><strong>${x.customer}</strong><div class="muted">${x.product} · <span class="num">${x.date}</span></div></div><button class="btn btn-primary btn-sm" onclick="quickCollect('${x.contractId}',${x.amount})">تحصيل ${fmt(x.amount)}</button></div>`).join('') : `<div class="empty-card">مفيش أقساط مستحقة في اليومين الجايين.</div>`}
+          <div class="card"><strong>تسجيل دفعة يدوية</strong><label>العقد</label><select id="payC">${state.contracts.map(c=>`<option value="${c.id}">${c.customer} — باقي ${fmtNum(Math.max(c.total-c.paid,0))} ج.م</option>`).join('')}</select><label>الخزنة</label><select id="payV">${state.vaults.filter(x=>!x.hidden).map(x=>`<option value="${x.id}">${x.name}</option>`).join('')}</select><label>المبلغ</label><input id="payA" class="calc-input num-left" type="number" /><button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="payInstallment()">سجّل الدفعة</button></div>
+          <div class="card"><strong>سجل التحصيلات (<span class="num">${state.payments.length}</span>)</strong>${state.payments.length ? state.payments.map(p=>`<div class="row"><strong class="num">+ ${fmtNum(p.amount)} ج.م</strong><div style="text-align:right"><strong>${p.customer}</strong><div class="muted"><span class="num">${p.date}</span> · ${p.vault||'الخزنة (كاش)'}</div></div></div>`).join('') : `<div class="muted" style="margin-top:7px">لا توجد تحصيلات مسجلة بعد.</div>`}</div>
         `;
       } else if (state.tab === 'export') {
         const cards = [
@@ -1218,7 +1229,7 @@
           { kind: 'expenses', title: 'المصروفات', desc: 'كل المصروفات بالبند والخزنة.' },
           { kind: 'capital', title: 'حركة رأس المال', desc: 'الإضافات والسحب من رأس المال.' }
         ];
-        v.innerHTML = `<div><h1 style="margin:0;font-size:24px;font-weight:900">تصدير Excel</h1></div>${cards.map(c=>`<div class="export-card"><div class="export-head"><span>${c.title}</span><span>📄</span></div><div class="export-desc">${c.desc}</div><button class="export-link" onclick="exportSheet('${c.kind}')">تنزيل ملف Excel ↓</button></div>`).join('')}`;
+        v.innerHTML = `<div><h1 style="margin:0;font-size:21px;font-weight:900;text-align:right">تصدير Excel</h1></div>${cards.map(c=>`<div class="export-card"><div class="export-head"><span>📄</span><span>${c.title}</span></div><div class="export-desc">${c.desc}</div><button class="export-link" onclick="exportSheet('${c.kind}')">تنزيل ملف Excel ↓</button></div>`).join('')}`;
       } else if (state.tab === 'new-contract') {
         const selCu = state.customers.find(x => x.id === state.preselectedCustomerId);
         const basis = state.newContractBasis || 'remaining';
@@ -1237,12 +1248,12 @@
             <input id="ncName" value="${selCu ? selCu.name : ''}" placeholder="الاسم الثلاثي" />
 
             <div class="grid-2">
-              <div><label>الموبايل *</label><input id="ncPhone" value="${selCu ? selCu.phone : ''}" placeholder="01xxxxxxxxx" /></div>
-              <div><label>موبايل ضامن (اختياري)</label><input id="ncGuarantor" placeholder="01xxxxxxxxx" /></div>
+              <div><label>الموبايل *</label><input id="ncPhone" class="calc-input num-left" value="${selCu ? selCu.phone : ''}" placeholder="01xxxxxxxxx" /></div>
+              <div><label>موبايل ضامن (اختياري)</label><input id="ncGuarantor" class="calc-input num-left" placeholder="01xxxxxxxxx" /></div>
             </div>
 
             <label>الرقم القومي</label>
-            <input id="ncNid" value="${selCu ? (selCu.nid || '') : ''}" placeholder="14 رقم" />
+            <input id="ncNid" class="calc-input num-left" value="${selCu ? (selCu.nid || '') : ''}" placeholder="14 رقم" />
 
             <label>المنتج *</label>
             <input id="ncProd" placeholder="مثال: غسالة توشيبا 9 كيلو" oninput="calcContractPreview()" />
@@ -1254,18 +1265,18 @@
             </div>
 
             <div class="grid-3">
-              <div><label>الكاش *</label><input id="ncCash" type="number" min="0" oninput="calcContractPreview()" /></div>
-              <div><label>التكلفة</label><input id="ncCost" type="number" min="0" oninput="calcContractPreview()" /></div>
-              <div><label>المقدم</label><input id="ncDown" type="number" min="0" value="0" oninput="calcContractPreview()" /></div>
+              <div><label>الكاش *</label><input id="ncCash" class="calc-input num-left" type="number" min="0" oninput="calcContractPreview()" /></div>
+              <div><label>التكلفة</label><input id="ncCost" class="calc-input num-left" type="number" min="0" oninput="calcContractPreview()" /></div>
+              <div><label>المقدم</label><input id="ncDown" class="calc-input num-left" type="number" min="0" value="0" oninput="calcContractPreview()" /></div>
             </div>
 
             <div class="grid-2">
-              <div><label>الزيادة %</label><input id="ncRate" type="number" step="0.1" value="25" oninput="calcContractPreview()" /></div>
-              <div><label>عدد الشهور</label><input id="ncMonths" type="number" min="1" value="12" oninput="calcContractPreview()" /></div>
+              <div><label>الزيادة %</label><input id="ncRate" class="calc-input num-left" type="number" step="0.1" value="25" oninput="calcContractPreview()" /></div>
+              <div><label>عدد الشهور</label><input id="ncMonths" class="calc-input num-left" type="number" min="1" value="12" oninput="calcContractPreview()" /></div>
             </div>
 
             <div class="grid-2">
-              <div><label>تاريخ أول قسط</label><input id="ncStartDate" type="date" value="2027-01-23" onchange="calcContractPreview()" /></div>
+              <div><label>تاريخ أول قسط</label><input id="ncStartDate" class="calc-input num-left" type="date" value="2027-01-23" onchange="calcContractPreview()" /></div>
               <div><label>خزنة استلام المقدم</label><select id="ncVault">${state.vaults.filter(x=>!x.hidden).map(x=>`<option value="${x.id}">${x.name}</option>`).join('')}</select></div>
             </div>
 
@@ -1275,53 +1286,53 @@
             <div class="nc-preview" id="ncPreviewBox"></div>
             <div class="nc-error" id="ncError" style="display:none"></div>
 
-            <button class="btn btn-primary" style="width:100%;margin-top:12px;padding:12px" onclick="saveContract()">حفظ العقد</button>
+            <button class="btn btn-primary" style="width:100%;margin-top:12px;padding:11px" onclick="saveContract()">حفظ العقد</button>
           </div>
         `;
         calcContractPreview();
       } else if (state.tab === 'import') {
-        v.innerHTML = `<div class="card"><h2>نقل العقود القديمة</h2><label>العميل</label><input id="imName" /><label>الموبايل</label><input id="imPhone" /><label>المنتج</label><input id="imProd" /><div class="grid-3"><div><label>الإجمالي</label><input id="imTotal" type="number" /></div><div><label>المدفوع</label><input id="imPaid" type="number" value="0" /></div><div><label>الشهور</label><input id="imMonths" type="number" value="12" /></div></div><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="saveImportedContract()">إضافة</button></div>`;
+        v.innerHTML = `<div class="card"><h2>نقل العقود القديمة</h2><label>العميل</label><input id="imName" /><label>الموبايل</label><input id="imPhone" class="calc-input num-left" /><label>المنتج</label><input id="imProd" /><div class="grid-3"><div><label>الإجمالي</label><input id="imTotal" class="calc-input num-left" type="number" /></div><div><label>المدفوع</label><input id="imPaid" class="calc-input num-left" type="number" value="0" /></div><div><label>الشهور</label><input id="imMonths" class="calc-input num-left" type="number" value="12" /></div></div><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="saveImportedContract()">إضافة</button></div>`;
       } else if (state.tab === 'pricing') {
-        v.innerHTML = `<div class="card"><h2>الأسعار والاشتراك</h2><div class="muted">العقود المسجلة: ${state.contracts.length} · العملاء: ${state.customers.length}</div></div>`;
+        v.innerHTML = `<div class="card"><h2>الأسعار والاشتراك</h2><div class="muted">العقود المسجلة: <span class="num">${state.contracts.length}</span> · العملاء: <span class="num">${state.customers.length}</span></div></div>`;
       } else if (state.tab === 'tutorials') {
         v.innerHTML = `<div class="card"><h2>فيديوهات الشرح</h2><div class="muted">1. فتح عقد جديد وتوليد الأقساط<br>2. تحصيل الأقساط ومتابعة المتأخرات<br>3. إدارة الخزن ورأس المال والمصروفات<br>4. تصدير التقارير إلى Excel</div></div>`;
       } else if (state.tab === 'settings') {
-        v.innerHTML = `<div class="card"><h2>بيانات المحل</h2><label>اسم المحل</label><input id="stName" value="${state.store.name||''}" /><label>الموبايل</label><input id="stPhone" value="${state.store.phone||''}" /><label>العنوان</label><input id="stAddr" value="${state.store.address||''}" /><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="saveStoreSettings()">حفظ</button></div>`;
+        v.innerHTML = `<div class="card"><h2>بيانات المحل</h2><label>اسم المحل</label><input id="stName" value="${state.store.name||''}" /><label>الموبايل</label><input id="stPhone" class="calc-input num-left" value="${state.store.phone||''}" /><label>العنوان</label><input id="stAddr" value="${state.store.address||''}" /><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="saveStoreSettings()">حفظ</button></div>`;
       } else {
         v.innerHTML = `
           <div>
-            <h1 style="margin:0;font-size:24px;font-weight:900">لوحة التحكم</h1>
-            <div class="muted" style="font-size:12px">الأربعاء، 30 ديسمبر</div>
+            <h1 style="margin:0;font-size:21px;font-weight:900;text-align:right">لوحة التحكم</h1>
+            <div class="muted" style="font-size:11.5px;text-align:right">الأربعاء، <span class="num">30</span> ديسمبر</div>
             <div class="quick-grid">
-              <div class="quick-item primary" onclick="go('new-contract')"><span style="font-size:16px">+</span><span>عقد جديد</span></div>
-              <div class="quick-item" onclick="go('collections')"><span style="font-size:15px">🕒</span><span>سجّل دفعة</span></div>
-              <div class="quick-item" onclick="go('calculator')"><span style="font-size:15px">🧮</span><span>احسب قسط</span></div>
-              <div class="quick-item" onclick="go('vaults')"><span style="font-size:15px">💳</span><span>الخزن</span></div>
+              <div class="quick-item primary" onclick="go('new-contract')"><span style="font-size:15px">+</span><span>عقد جديد</span></div>
+              <div class="quick-item" onclick="go('collections')"><span style="font-size:14px">🕒</span><span>سجّل دفعة</span></div>
+              <div class="quick-item" onclick="go('calculator')"><span style="font-size:14px">🧮</span><span>احسب قسط</span></div>
+              <div class="quick-item" onclick="go('vaults')"><span style="font-size:14px">💳</span><span>الخزن</span></div>
             </div>
           </div>
           <div class="hero-green">
-            <div style="font-size:12.5px;opacity:.92">المحصّل الشهر ده</div>
-            <div style="font-size:32px;font-weight:900;margin:4px 0">${fmt(totalPaid)}</div>
-            <div style="font-size:11.5px;opacity:.85">مفيش تحصيل في نفس الأيام الشهر اللي فات</div>
+            <div style="font-size:12px;opacity:.92;text-align:right">المحصّل الشهر ده</div>
+            <div style="font-size:26px;font-weight:900;margin:4px 0;direction:ltr;unicode-bidi:isolate;text-align:left">${fmtNum(totalPaid)} ج.م</div>
+            <div style="font-size:11px;opacity:.85;text-align:right">مفيش تحصيل في نفس الأيام الشهر اللي فات</div>
             <div class="row" style="border-color:rgba(255,255,255,.16);margin-top:10px;padding-bottom:0">
-              <div><div style="font-size:11px;opacity:.82">عقود جديدة الشهر ده</div><strong style="font-size:14.5px">${state.contracts.length}</strong> <span style="font-size:10.5px;opacity:.75">الشهر اللي فات 0</span></div>
-              <div style="text-align:left"><div style="font-size:11px;opacity:.82">مبيعات الشهر ده</div><strong style="font-size:14.5px">${fmt(totalCashSales)}</strong></div>
+              <div><div style="font-size:10.5px;opacity:.82">عقود جديدة الشهر ده</div><strong class="num" style="font-size:13.5px">${state.contracts.length}</strong> <span style="font-size:10px;opacity:.75">الشهر اللي فات <span class="num">0</span></span></div>
+              <div style="text-align:left"><div style="font-size:10.5px;opacity:.82">مبيعات الشهر ده</div><strong class="num" style="font-size:13.5px">${fmtNum(totalCashSales)} ج.م</strong></div>
             </div>
           </div>
           <div class="card">
-            <div class="row" style="padding:8px 0"><strong style="font-size:16.5px">${fmt(dueToday)}</strong><div style="display:flex;align-items:center;gap:8px"><div style="text-align:right"><div style="font-weight:800;font-size:13px">مستحق النهارده</div><div class="muted">30 ديسمبر 2026</div></div><span class="dot gold"></span></div></div>
-            <div class="row" style="padding:8px 0"><strong style="font-size:16.5px">${fmt(dueWeek)}</strong><div style="display:flex;align-items:center;gap:8px"><div style="text-align:right"><div style="font-weight:800;font-size:13px">مستحق خلال أسبوع</div><div class="muted">${dueWeekCount} قسط</div></div><span class="dot green"></span></div></div>
-            <div class="row" style="padding:8px 0"><strong style="font-size:16.5px">${fmt(overdueAmt)}</strong><div style="display:flex;align-items:center;gap:8px"><div style="text-align:right"><div style="font-weight:800;font-size:13px">متأخر</div><div class="muted">${overdueAmt?'يحتاج متابعة':'مفيش متأخرات 👏'}</div></div><span class="dot red"></span></div></div>
+            <div class="row" style="padding:7px 0"><strong style="font-size:14.5px">${fmt(dueToday)}</strong><div style="display:flex;align-items:center;gap:8px"><div style="text-align:right"><div style="font-weight:800;font-size:12.5px">مستحق النهارده</div><div class="muted"><span class="num">30</span> ديسمبر <span class="num">2026</span></div></div><span class="dot gold"></span></div></div>
+            <div class="row" style="padding:7px 0"><strong style="font-size:14.5px">${fmt(dueWeek)}</strong><div style="display:flex;align-items:center;gap:8px"><div style="text-align:right"><div style="font-weight:800;font-size:12.5px">مستحق خلال أسبوع</div><div class="muted"><span class="num">${dueWeekCount}</span> قسط</div></div><span class="dot green"></span></div></div>
+            <div class="row" style="padding:7px 0"><strong style="font-size:14.5px">${fmt(overdueAmt)}</strong><div style="display:flex;align-items:center;gap:8px"><div style="text-align:right"><div style="font-weight:800;font-size:12.5px">متأخر</div><div class="muted">${overdueAmt?'يحتاج متابعة':'مفيش متأخرات 👏'}</div></div><span class="dot red"></span></div></div>
           </div>
-          <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><button class="pill-link" style="background:none;padding:0" onclick="go('collections')">كل التحصيل ←</button><strong style="font-size:15px">كلّم مين النهارده</strong></div><div class="muted" style="margin-top:7px">${callList.length?callList.map(x=>`<div class="row"><strong>${fmt(x.amt)}</strong><span>${x.customer} · ${x.tag}</span></div>`).join(''):'مفيش حد عليه قسط النهارده ولا متأخر.'}</div></div>
-          <div class="card"><strong style="font-size:15px">آخر الدفعات</strong><div class="muted" style="margin-top:7px">${state.payments.length?state.payments.slice(0,5).map(p=>`<div class="row"><strong>+ ${fmt(p.amount)}</strong><span>${p.customer} · ${p.date}</span></div>`).join(''):'لسه مفيش دفعات.'}</div></div>
-          <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><button class="pill-link" style="background:none;padding:0" onclick="go('capital')">رأس المال ←</button><strong style="font-size:15px">فلوسك فين</strong></div><div class="progress"><div class="seg-green" style="width:${inContractsPct}%"></div><div class="seg-gold" style="width:${Math.max(0,100-inContractsPct)}%"></div></div><div class="row"><strong>${fmt(capTotal)}</strong><span>إجمالي رأس المال</span></div><div class="row"><strong>${fmt(workingCap)}</strong><span>رأس المال العامل <button class="qmark" onclick="showTip('إجمالي تكلفة الأجهزة/المنتجات في العقود النشطة.')">?</button></span></div><div class="row"><strong>${fmt(liqTotal)}</strong><span>السيولة المتاحة <button class="qmark" onclick="showTip('مجموع أرصدة الخزن والمحافظ المتاحة.')">?</button></span></div><div class="row"><strong>${profitRatio}%</strong><span>نسبة الربح من رأس المال العامل</span></div></div>
-          <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><button class="pill-link" style="background:none;padding:0" onclick="go('expenses')">المصروفات ←</button><strong style="font-size:15px">أرباحك من أول ما بدأت</strong></div><div class="row"><strong>${fmt(0)}</strong><span>أرباح محققة</span></div><div class="row"><strong>${fmt(expAllTimeTotal)}</strong><span>المصروفات</span></div><div class="row"><strong>${fmt(0-expAllTimeTotal)}</strong><span>صافي الربح</span></div><div class="row"><strong>${fmt(expProfit)}</strong><span>أرباح متوقعة لسه</span></div></div>
-          <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><button class="pill-link" style="background:none;padding:0" onclick="go('contracts')">${state.contracts.length} عقد نشط ←</button><strong style="font-size:15px">أقساطك</strong></div><div class="progress"><div class="seg-green" style="width:${collectedPct}%"></div></div><div class="row"><strong>${fmt(totalInst)}</strong><span>إجمالي الأقساط</span></div><div class="row"><strong>${fmt(totalPaid)}</strong><span>المحصّل</span></div><div class="row"><strong>${fmt(totalInst-totalPaid)}</strong><span>الباقي</span></div><div class="row"><strong>${fmt(totalDown)}</strong><span>المقدمات المدفوعة</span></div></div>
-          <div class="card"><strong style="font-size:15px">الباقي حسب التأخير</strong><div class="progress"><div class="seg-green" style="width:100%"></div></div><div class="row"><strong>${fmt(notDueAmt)} <span class="muted">(${notDueCount} قسط)</span></strong><span><span class="dot green"></span> لسه ما جاش معاده</span></div></div>
-          <div class="card"><strong style="font-size:15px">التحصيل آخر 6 شهور</strong><div class="chart-6">${last6.map(m=>`<div class="bar-col"><div class="bar-val">${m.amt?fmtNum(m.amt):''}</div><div class="bar-fill green" style="height:${Math.max(4,(m.amt/max6)*82)}px"></div></div>`).join('')}</div><div class="bar-labels-6">${last6.map(m=>`<div>${m.label}</div>`).join('')}</div></div>
-          <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><span class="muted">أقساط لسه ما اتدفعتش، توقع مش مضمون</span><strong style="font-size:15px">المتوقع الـ 3 شهور الجايين</strong></div><div class="chart-3">${forecastMonths.map(m=>`<div class="bar-col"><div class="bar-val">${fmt(m.amt)}</div><div class="bar-fill gold" style="height:${Math.max(6,(m.amt/max3)*110)}px"></div></div>`).join('')}</div><div class="bar-labels-3">${forecastMonths.map(m=>`<div>${m.label}</div>`).join('')}</div></div>
-          <div><h2 style="margin:4px 0 9px;font-size:17px;font-weight:900">حاجات تقدر تعملها في قسط بوك</h2><div class="tools-grid"><button class="tool-tile" onclick="window.print()"><span>اطبع أو احفظ PDF</span><span class="tool-ico">🖨️</span></button><button class="tool-tile" onclick="go('import')"><span>انقل عقودك القديمة</span><span class="tool-ico">⬇️</span></button><button class="tool-tile" onclick="go('calculator')"><span>حاسبة التسعير</span><span class="tool-ico">🧮</span></button><button class="tool-tile" onclick="openRescheduleModal()"><span>أجّل قسط أو أعد الجدولة</span><span class="tool-ico">📅</span></button><button class="tool-tile" onclick="go('tutorials')"><span>فيديوهات الشرح</span><span class="tool-ico">▶️</span></button><button class="tool-tile" onclick="go('export')"><span>تصدير Excel</span><span class="tool-ico">📄</span></button></div></div>
+          <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">كلّم مين النهارده</strong><button class="pill-link" style="background:none;padding:0" onclick="go('collections')">كل التحصيل ←</button></div><div class="muted" style="margin-top:7px">${callList.length?callList.map(x=>`<div class="row"><strong>${fmt(x.amt)}</strong><span>${x.customer} · ${x.tag}</span></div>`).join(''):'مفيش حد عليه قسط النهارده ولا متأخر.'}</div></div>
+          <div class="card"><strong style="font-size:14px;display:block;text-align:right">آخر الدفعات</strong><div class="muted" style="margin-top:7px">${state.payments.length?state.payments.slice(0,5).map(p=>`<div class="row"><strong class="num">+ ${fmtNum(p.amount)} ج.م</strong><span>${p.customer} · <span class="num">${p.date}</span></span></div>`).join(''):'لسه مفيش دفعات.'}</div></div>
+          <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">فلوسك فين</strong><button class="pill-link" style="background:none;padding:0" onclick="go('capital')">رأس المال ←</button></div><div class="progress"><div class="seg-green" style="width:${inContractsPct}%"></div><div class="seg-gold" style="width:${Math.max(0,100-inContractsPct)}%"></div></div><div class="row"><strong>${fmt(capTotal)}</strong><span>إجمالي رأس المال</span></div><div class="row"><strong>${fmt(workingCap)}</strong><span>رأس المال العامل <button class="qmark" onclick="showTip('إجمالي تكلفة الأجهزة/المنتجات في العقود النشطة.')">?</button></span></div><div class="row"><strong>${fmt(liqTotal)}</strong><span>السيولة المتاحة <button class="qmark" onclick="showTip('مجموع أرصدة الخزن والمحافظ المتاحة.')">?</button></span></div><div class="row"><strong class="num">${profitRatio}%</strong><span>نسبة الربح من رأس المال العامل</span></div></div>
+          <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">أرباحك من أول ما بدأت</strong><button class="pill-link" style="background:none;padding:0" onclick="go('expenses')">المصروفات ←</button></div><div class="row"><strong>${fmt(0)}</strong><span>أرباح محققة</span></div><div class="row"><strong>${fmt(expAllTimeTotal)}</strong><span>المصروفات</span></div><div class="row"><strong class="num">${fmtNum(0-expAllTimeTotal)} ج.م</strong><span>صافي الربح</span></div><div class="row"><strong>${fmt(expProfit)}</strong><span>أرباح متوقعة لسه</span></div></div>
+          <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:14px">أقساطك</strong><button class="pill-link" style="background:none;padding:0" onclick="go('contracts')"><span class="num">${state.contracts.length}</span> عقد نشط ←</button></div><div class="progress"><div class="seg-green" style="width:${collectedPct}%"></div></div><div class="row"><strong>${fmt(totalInst)}</strong><span>إجمالي الأقساط</span></div><div class="row"><strong>${fmt(totalPaid)}</strong><span>المحصّل</span></div><div class="row"><strong>${fmt(totalInst-totalPaid)}</strong><span>الباقي</span></div><div class="row"><strong>${fmt(totalDown)}</strong><span>المقدمات المدفوعة</span></div></div>
+          <div class="card"><strong style="font-size:14px;display:block;text-align:right">الباقي حسب التأخير</strong><div class="progress"><div class="seg-green" style="width:100%"></div></div><div class="row"><strong>${fmt(notDueAmt)} <span class="muted">(<span class="num">${notDueCount}</span> قسط)</span></strong><span><span class="dot green"></span> لسه ما جاش معاده</span></div></div>
+          <div class="card"><strong style="font-size:14px;display:block;text-align:right">التحصيل آخر 6 شهور</strong><div class="chart-6">${last6.map(m=>`<div class="bar-col"><div class="bar-val">${m.amt?fmtNum(m.amt):''}</div><div class="bar-fill green" style="height:${Math.max(4,(m.amt/max6)*78)}px"></div></div>`).join('')}</div><div class="bar-labels-6">${last6.map(m=>`<div>${m.label}</div>`).join('')}</div></div>
+          <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><strong style="font-size:14px">المتوقع الـ 3 شهور الجايين</strong><span class="muted">أقساط لسه ما اتدفعتش، توقع مش مضمون</span></div><div class="chart-3">${forecastMonths.map(m=>`<div class="bar-col"><div class="bar-val">${fmtNum(m.amt)}</div><div class="bar-fill gold" style="height:${Math.max(6,(m.amt/max3)*105)}px"></div></div>`).join('')}</div><div class="bar-labels-3">${forecastMonths.map(m=>`<div>${m.label}</div>`).join('')}</div></div>
+          <div><h2 style="margin:4px 0 8px;font-size:15.5px;font-weight:900;text-align:right">حاجات تقدر تعملها في قسط بوك</h2><div class="tools-grid"><button class="tool-tile" onclick="window.print()"><span>اطبع أو احفظ PDF</span><span class="tool-ico">🖨️</span></button><button class="tool-tile" onclick="go('import')"><span>انقل عقودك القديمة</span><span class="tool-ico">⬇️</span></button><button class="tool-tile" onclick="go('calculator')"><span>حاسبة التسعير</span><span class="tool-ico">🧮</span></button><button class="tool-tile" onclick="openRescheduleModal()"><span>أجّل قسط أو أعد الجدولة</span><span class="tool-ico">📅</span></button><button class="tool-tile" onclick="go('tutorials')"><span>فيديوهات الشرح</span><span class="tool-ico">▶️</span></button><button class="tool-tile" onclick="go('export')"><span>تصدير Excel</span><span class="tool-ico">📄</span></button></div></div>
         `;
       }
     }
